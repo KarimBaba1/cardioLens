@@ -1,0 +1,4784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f766e">
+<title>CardioLens | Interactive Research Presentation</title>
+
+<style>
+
+/* ============================================================
+   CARDIOLENS — INTERACTIVE RESEARCH PRESENTATION
+   UFCE3P-30-3 | AY26/27
+   Self-contained HTML / CSS / JavaScript
+   ============================================================ */
+
+:root {
+    --bg: #e8eff3;
+    --paper: #f7fafc;
+    --white: #ffffff;
+    --ink: #102b3d;
+    --muted: #526b7b;
+    --line: #d9e5eb;
+    --teal: #0f766e;
+    --teal-dark: #115e59;
+    --teal-light: #d9f4ef;
+    --mint: #99f6e4;
+    --blue: #2563a8;
+    --blue-light: #e7f0fc;
+    --slate: #38586e;
+    --amber: #94600b;
+    --amber-light: #fff3d7;
+    --risk: #b91c1c;
+    --risk-light: #feecec;
+    --shadow: 0 15px 50px rgba(15, 45, 65, .12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+}
+
+button, a {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible, a:focus-visible {
+    outline: 3px solid #14b8a6;
+    outline-offset: 4px;
+}
+
+button:disabled {
+    opacity: .35;
+    cursor: default;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+a {
+    color: var(--teal);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Main stage ---------- */
+
+#stage {
+    height: calc(100dvh - 66px);
+    display: grid;
+    place-items: center;
+    padding: 12px;
+}
+
+#deck {
+    width: min(
+        calc(100vw - 24px),
+        calc((100dvh - 90px) * 16 / 9)
+    );
+    aspect-ratio: 16 / 9;
+    position: relative;
+    background: var(--paper);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    container-type: inline-size;
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    padding: 2.3cqw 4cqw 1.8cqw;
+    background:
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(13,148,136,.055),
+            transparent 43%
+        ),
+        var(--paper);
+}
+
+.slide.active {
+    display: flex;
+    animation: reveal .32s ease-out;
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        transform: translateY(9px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-top,
+.slide-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1cqw;
+}
+
+.slide-top {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: .9cqw;
+    margin-bottom: 1.5cqw;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: .65cqw;
+    color: var(--teal-dark);
+    font-size: 1.45cqw;
+    font-weight: 800;
+    letter-spacing: -.04em;
+}
+
+.brand svg {
+    width: 2.1cqw;
+    height: 2.1cqw;
+}
+
+.section {
+    flex: 1;
+    text-align: right;
+    color: var(--muted);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-size: .93cqw;
+    font-weight: 700;
+}
+
+.counter {
+    font-size: 1.05cqw;
+    font-weight: 700;
+    color: var(--teal);
+    padding-left: 1cqw;
+    border-left: 1px solid var(--line);
+}
+
+.slide-bottom {
+    margin-top: auto;
+    padding-top: .9cqw;
+    border-top: 1px solid var(--line);
+    font-size: .87cqw;
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.slide-bottom .source {
+    flex: 1;
+}
+
+.slide-bottom .footer-label {
+    white-space: nowrap;
+    color: var(--teal-dark);
+    font-weight: 600;
+}
+
+.content {
+    min-height: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.3cqw;
+    padding-bottom: 1.2cqw;
+}
+
+h1,h2,h3,p {
+    margin: 0;
+}
+
+h1 {
+    font-size: 3.05cqw;
+    line-height: 1.12;
+    letter-spacing: -.045em;
+    font-weight: 750;
+}
+
+h2 {
+    font-size: 2.1cqw;
+    line-height: 1.2;
+    letter-spacing: -.03em;
+}
+
+h3 {
+    font-size: 1.45cqw;
+    line-height: 1.3;
+}
+
+p, li {
+    font-size: 1.38cqw;
+    line-height: 1.48;
+}
+
+ul {
+    margin: .5cqw 0;
+    padding-left: 1.6cqw;
+}
+
+li {
+    margin-bottom: .5cqw;
+}
+
+.subtitle {
+    margin-top: .65cqw;
+    color: var(--muted);
+    font-size: 1.36cqw;
+    line-height: 1.4;
+}
+
+.heading {
+    margin-bottom: 1cqw;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.teal {
+    color: var(--teal);
+}
+
+.big {
+    font-size: 3.65cqw;
+    font-weight: 800;
+    letter-spacing: -.055em;
+    line-height: 1.1;
+}
+
+.small {
+    font-size: 1.12cqw;
+    line-height: 1.45;
+}
+
+.center {
+    text-align: center;
+}
+
+.grid2,
+.grid3,
+.grid4,
+.split {
+    display: grid;
+    gap: 1.2cqw;
+    align-items: stretch;
+}
+
+.grid2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.split {
+    grid-template-columns: 1.65fr 1fr;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 1.1cqw;
+    padding: 1.45cqw;
+    box-shadow: 0 .3cqw .8cqw rgba(15,45,65,.035);
+    min-width: 0;
+}
+
+.card h3 {
+    margin-bottom: .6cqw;
+}
+
+.card p + p {
+    margin-top: .6cqw;
+}
+
+.card.featured {
+    background: var(--teal-light);
+    border-color: #a7dcd3;
+}
+
+.card.dark {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: white;
+}
+
+.card.dark .muted {
+    color: #c7dce7;
+}
+
+.card.dark .teal {
+    color: var(--mint);
+}
+
+.callout {
+    background: var(--teal-light);
+    border-left: .34cqw solid var(--teal);
+    padding: 1cqw 1.35cqw;
+    border-radius: .15cqw .8cqw .8cqw .15cqw;
+    font-size: 1.36cqw;
+    line-height: 1.45;
+    color: var(--teal-dark);
+    font-weight: 600;
+}
+
+.warning {
+    background: var(--amber-light);
+    color: var(--amber);
+    border-color: #e8b95c;
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    gap: .4cqw;
+    border-radius: 100px;
+    padding: .35cqw .75cqw;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    font-weight: 700;
+    font-size: .95cqw;
+    line-height: 1.35;
+}
+
+.tag.analysis {
+    color: var(--amber);
+    background: var(--amber-light);
+}
+
+.tag.blue {
+    color: var(--blue);
+    background: var(--blue-light);
+}
+
+.tag.risk {
+    color: var(--risk);
+    background: var(--risk-light);
+}
+
+.tags {
+    display: flex;
+    gap: .6cqw;
+    flex-wrap: wrap;
+}
+
+.number {
+    font-size: 2.8cqw;
+    font-weight: 800;
+    letter-spacing: -.05em;
+    color: var(--teal);
+    margin-bottom: .4cqw;
+}
+
+.label {
+    color: var(--muted);
+    font-size: 1.1cqw;
+    font-weight: 600;
+}
+
+.divider {
+    height: 1px;
+    background: var(--line);
+    margin: 1cqw 0;
+}
+
+/* ---------- Tables ---------- */
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 1.23cqw;
+    line-height: 1.35;
+}
+
+th {
+    text-align: left;
+    color: var(--muted);
+    font-size: 1.05cqw;
+    font-weight: 700;
+    padding: .75cqw .85cqw;
+    background: #edf3f6;
+}
+
+td {
+    padding: .85cqw;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+}
+
+tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+tr.highlight {
+    background: #e3f5f1;
+    color: var(--teal-dark);
+    font-weight: 650;
+}
+
+.table-card {
+    padding: .5cqw;
+    overflow: hidden;
+}
+
+.numeric {
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* ---------- Title and closing slides ---------- */
+
+.cover {
+    background:
+        radial-gradient(
+            circle at 85% 30%,
+            rgba(45,212,191,.20),
+            transparent 40%
+        ),
+        linear-gradient(125deg,#102b3d,#123f50);
+    color: white;
+}
+
+.cover .brand,
+.cover .counter,
+.cover .footer-label {
+    color: var(--mint);
+}
+
+.cover .section,
+.cover .slide-bottom,
+.cover .subtitle {
+    color: #cbe1e9;
+}
+
+.cover .slide-top,
+.cover .slide-bottom,
+.cover .counter {
+    border-color: rgba(255,255,255,.2);
+}
+
+.cover-title {
+    font-size: 7.2cqw;
+    font-weight: 800;
+    letter-spacing: -.075em;
+    line-height: 1;
+}
+
+.cover-title span {
+    color: var(--mint);
+}
+
+.cover-subtitle {
+    font-size: 2.1cqw;
+    color: #e0eff3;
+    max-width: 65cqw;
+    line-height: 1.35;
+}
+
+.team {
+    font-size: 1.25cqw;
+    line-height: 1.8;
+    color: #d5e8ee;
+}
+
+.cover .tag {
+    background: rgba(153,246,228,.13);
+    color: var(--mint);
+    border: 1px solid rgba(153,246,228,.35);
+}
+
+.pulse {
+    width: 100%;
+    height: 5.4cqw;
+    overflow: visible;
+}
+
+.pulse path {
+    fill: none;
+    stroke: #5eead4;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1400;
+    animation: pulseDraw 2s ease-out;
+}
+
+@keyframes pulseDraw {
+    from { stroke-dashoffset: 1400; }
+    to { stroke-dashoffset: 0; }
+}
+
+/* ---------- Interactive charts ---------- */
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: .5cqw;
+    flex-wrap: wrap;
+}
+
+.pill {
+    background: white;
+    color: var(--slate);
+    border: 1px solid var(--line);
+    border-radius: .6cqw;
+    padding: .48cqw .95cqw;
+    font-size: 1.05cqw;
+    font-weight: 650;
+}
+
+.pill:hover,
+.pill.selected {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: white;
+}
+
+.chart {
+    width: 100%;
+    display: block;
+    overflow: visible;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.chart text {
+    font-family: inherit;
+    fill: var(--muted);
+    font-size: 17px;
+}
+
+.chart .strong {
+    fill: var(--ink);
+    font-weight: 700;
+}
+
+.chart .bar {
+    animation: barEnter .65s ease-out;
+    transform-origin: left;
+    transform-box: fill-box;
+}
+
+@keyframes barEnter {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+.metric-chart {
+    height: 21cqw;
+}
+
+.learning-chart {
+    height: 24cqw;
+}
+
+.interval-chart {
+    height: 20cqw;
+}
+
+.progress-row {
+    display: grid;
+    grid-template-columns: 16cqw 1fr 5.5cqw;
+    gap: 1cqw;
+    align-items: center;
+    margin: 1.25cqw 0;
+    font-size: 1.25cqw;
+}
+
+.track {
+    width: 100%;
+    height: 1.55cqw;
+    background: #e4edf2;
+    border-radius: .4cqw;
+    overflow: hidden;
+}
+
+.fill {
+    height: 100%;
+    background: var(--teal);
+    border-radius: .4cqw;
+}
+
+.active .fill {
+    animation: barEnter .7s ease-out;
+}
+
+.fill.slate {
+    background: #7895a7;
+}
+
+.fill.blue {
+    background: var(--blue);
+}
+
+/* ---------- Target calculator ---------- */
+
+.targets {
+    display: flex;
+    gap: .8cqw;
+    margin: 1.2cqw 0;
+}
+
+.target {
+    flex: 1;
+    font-size: 2cqw;
+    font-weight: 750;
+    padding: 1cqw;
+    border: 2px solid #cbdde4;
+    background: white;
+    color: var(--ink);
+    border-radius: .8cqw;
+}
+
+.target.selected,
+.target:hover {
+    color: white;
+    background: var(--teal);
+    border-color: var(--teal);
+}
+
+.flow {
+    display: flex;
+    gap: .75cqw;
+    align-items: center;
+    justify-content: center;
+}
+
+.flow-item {
+    flex: 1;
+    text-align: center;
+    padding: 1cqw .65cqw;
+    border-radius: .75cqw;
+    background: #e9f2f5;
+    font-weight: 650;
+    font-size: 1.15cqw;
+}
+
+.flow-arrow {
+    color: var(--teal);
+    font-size: 1.8cqw;
+}
+
+.demo-link {
+    display: block;
+    border: 1px solid var(--line);
+    border-radius: .85cqw;
+    background: white;
+    padding: 1.35cqw;
+    color: var(--ink);
+    transition: .18s;
+}
+
+.demo-link:hover {
+    text-decoration: none;
+    transform: translateY(-3px);
+    border-color: var(--teal);
+    box-shadow: 0 .4cqw 1cqw rgba(15,118,110,.12);
+}
+
+.demo-link strong {
+    display: block;
+    font-size: 1.45cqw;
+    color: var(--teal-dark);
+    margin-bottom: .5cqw;
+}
+
+.demo-link span {
+    font-size: 1.12cqw;
+    color: var(--muted);
+}
+
+/* ============================================================
+   CARDIOLENS V2.1 — INTERACTIVE TARGET RISK CALCULATOR
+   Slide 15 only
+   ============================================================ */
+
+.target-v21 {
+    display: flex;
+    flex-direction: column;
+    gap: .85cqw;
+}
+
+.target-v21 .card {
+    padding: 1.15cqw 1.35cqw;
+}
+
+.target-v21 .grid2 {
+    gap: 1.1cqw;
+}
+
+.target-v21 .targets {
+    margin: .7cqw 0;
+    gap: .65cqw;
+}
+
+.target-v21 .target {
+    padding: .65cqw;
+    font-size: 1.8cqw;
+    border-radius: .65cqw;
+    transition:
+        background .2s ease,
+        color .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+}
+
+.target-v21 .target:hover {
+    transform: translateY(-2px);
+}
+
+.target-v21 .target.selected {
+    box-shadow: 0 .3cqw .7cqw rgba(15,118,110,.18);
+}
+
+.target-v21 .target-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5cqw;
+    margin-bottom: .65cqw;
+}
+
+.target-v21 .target-heading h3 {
+    margin: 0;
+}
+
+.target-v21 .target-heading .tag {
+    font-size: .86cqw;
+}
+
+/* ---------- Risk relationship ---------- */
+
+.target-v21 .risk-relationship {
+    display: grid;
+    grid-template-columns: 1fr .65fr 1fr;
+    gap: .65cqw;
+    align-items: center;
+    background: #edf5f7;
+    padding: .75cqw;
+    border-radius: .75cqw;
+    margin: .65cqw 0;
+    border: 1px solid #dbe9ed;
+}
+
+.target-v21 .risk-side {
+    text-align: center;
+}
+
+.target-v21 .risk-caption {
+    font-size: .93cqw;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: .25cqw;
+}
+
+.target-v21 .risk-original {
+    color: var(--slate);
+    font-size: 1.22cqw;
+    font-weight: 750;
+    line-height: 1.25;
+}
+
+.target-v21 .risk-selected {
+    color: var(--teal);
+    font-size: 2.4cqw;
+    font-weight: 800;
+    letter-spacing: -.05em;
+    line-height: 1.05;
+}
+
+.target-v21 .risk-arrow {
+    font-size: 2.25cqw;
+    color: var(--teal);
+    font-weight: 750;
+    text-align: center;
+    line-height: 1;
+}
+
+.target-v21 .risk-arrow-label {
+    display: block;
+    font-size: .75cqw;
+    color: var(--muted);
+    font-weight: 600;
+    margin-top: .3cqw;
+}
+
+.target-v21.searching .risk-arrow-icon {
+    display: inline-block;
+    animation: bidirectionalMove 1.2s ease-in-out infinite;
+}
+
+@keyframes bidirectionalMove {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-.4cqw);
+    }
+
+    75% {
+        transform: translateX(.4cqw);
+    }
+}
+
+/* ---------- Action buttons ---------- */
+
+.target-v21 .calculator-actions {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: .65cqw;
+    margin-top: .75cqw;
+}
+
+.target-v21 .search-demo-button,
+.target-v21 .open-calculator-button {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: .35cqw;
+    font-weight: 700;
+    font-size: 1cqw;
+    border-radius: .6cqw;
+    padding: .8cqw .4cqw;
+    text-decoration: none;
+    transition:
+        background .2s ease,
+        transform .2s ease,
+        box-shadow .2s ease;
+}
+
+.target-v21 .search-demo-button {
+    background: var(--teal);
+    border: 1px solid var(--teal);
+    color: white;
+}
+
+.target-v21 .search-demo-button:hover {
+    background: var(--teal-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 .3cqw .7cqw rgba(15,118,110,.18);
+}
+
+.target-v21 .open-calculator-button {
+    border: 1px solid #a8cdc8;
+    color: var(--teal-dark);
+    background: white;
+}
+
+.target-v21 .open-calculator-button:hover {
+    background: var(--teal-light);
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+/* ---------- Adjustable inputs ---------- */
+
+.target-v21 .factor-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .6cqw;
+    margin: .55cqw 0 .75cqw;
+}
+
+.target-v21 .factor-item {
+    padding: .68cqw .75cqw;
+    background: #e9f6f3;
+    border: 1px solid #c7e7df;
+    border-radius: .6cqw;
+    display: flex;
+    align-items: center;
+    gap: .6cqw;
+    color: var(--teal-dark);
+    font-weight: 650;
+    font-size: 1.08cqw;
+    position: relative;
+    overflow: hidden;
+    transition:
+        background .25s ease,
+        border-color .25s ease;
+}
+
+.target-v21 .factor-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35cqw;
+    font-weight: 800;
+    color: var(--teal);
+    line-height: 1;
+}
+
+.target-v21 .factor-item.fixed {
+    background: #edf2f8;
+    border-color: #d6e2ee;
+    color: #34546d;
+}
+
+.target-v21 .lock-icon {
+    width: 1.1cqw;
+    height: 1.1cqw;
+    color: #56748c;
+    flex-shrink: 0;
+}
+
+.target-v21 .factor-group-label {
+    font-size: 1.05cqw;
+    color: var(--muted);
+    font-weight: 700;
+    margin-top: .35cqw;
+}
+
+.target-v21.searching .factor-item.adjustable {
+    border-color: #4eb8a9;
+    background: #d5f4ed;
+}
+
+.target-v21.searching .factor-item.adjustable::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        110deg,
+        transparent 25%,
+        rgba(255,255,255,.75) 50%,
+        transparent 75%
+    );
+    transform: translateX(-100%);
+    animation: scanFactor 1.1s ease-in-out infinite;
+}
+
+.target-v21.searching .factor-item.adjustable:nth-child(2)::after {
+    animation-delay: .15s;
+}
+
+.target-v21.searching .factor-item.adjustable:nth-child(3)::after {
+    animation-delay: .3s;
+}
+
+.target-v21.searching .factor-item.adjustable:nth-child(4)::after {
+    animation-delay: .45s;
+}
+
+@keyframes scanFactor {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(100%);
+    }
+}
+
+.target-v21.searching .factor-item.adjustable .factor-icon {
+    animation: factorMove .75s ease-in-out infinite;
+}
+
+@keyframes factorMove {
+    0%, 100% {
+        transform: translateY(-2px);
+    }
+
+    50% {
+        transform: translateY(2px);
+    }
+}
+
+/* ---------- Technical information ---------- */
+
+.target-v21 .technical-details {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45cqw;
+    margin-top: .6cqw;
+}
+
+.target-v21 .technical-details .tag {
+    font-size: .87cqw;
+    padding: .32cqw .6cqw;
+}
+
+/* ---------- Interactive workflow ---------- */
+
+.target-v21 .workflow-v21 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: .65cqw;
+}
+
+.target-v21 .workflow-step {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: .7cqw;
+    padding: .7cqw .8cqw;
+    min-width: 0;
+    border: 1px solid #d6e4ea;
+    background: #edf3f6;
+    border-radius: .7cqw;
+    color: var(--slate);
+    font-size: 1.07cqw;
+    font-weight: 700;
+    text-align: left;
+    transition: all .25s ease;
+}
+
+.target-v21 .workflow-step:hover {
+    border-color: var(--teal);
+    transform: translateY(-2px);
+}
+
+.target-v21 .workflow-number {
+    width: 1.8cqw;
+    height: 1.8cqw;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: white;
+    font-weight: 750;
+    font-size: .96cqw;
+    color: var(--muted);
+    flex-shrink: 0;
+}
+
+.target-v21 .workflow-step.current {
+    background: var(--teal);
+    color: white;
+    border-color: var(--teal);
+    box-shadow: 0 .3cqw .75cqw rgba(15,118,110,.15);
+}
+
+.target-v21 .workflow-step.current .workflow-number {
+    background: white;
+    color: var(--teal-dark);
+}
+
+.target-v21 .workflow-step.completed {
+    background: #d9f4ef;
+    border-color: #a7dcd3;
+    color: var(--teal-dark);
+}
+
+.target-v21 .workflow-step.completed .workflow-number {
+    background: var(--teal);
+    color: white;
+}
+
+.target-v21 .workflow-track {
+    height: .38cqw;
+    background: #dce8ec;
+    border-radius: 100px;
+    overflow: hidden;
+}
+
+.target-v21 .workflow-progress {
+    width: 25%;
+    height: 100%;
+    background: var(--teal);
+    border-radius: 100px;
+    transition: width .65s ease;
+}
+
+.target-v21 .workflow-description {
+    background: #e4f5f1;
+    border: 1px solid #c7e8df;
+    border-radius: .65cqw;
+    display: flex;
+    align-items: center;
+    gap: .85cqw;
+    padding: .65cqw .9cqw;
+    min-height: 3.65cqw;
+}
+
+.target-v21 .workflow-description-icon {
+    font-size: 1.5cqw;
+    font-weight: 800;
+    color: var(--teal);
+    flex-shrink: 0;
+}
+
+.target-v21 .workflow-description-text {
+    color: var(--teal-dark);
+    font-weight: 600;
+    font-size: 1.08cqw;
+    line-height: 1.4;
+}
+
+.target-v21 .preview-disclaimer {
+    color: var(--muted);
+    font-size: .98cqw;
+    line-height: 1.35;
+    text-align: center;
+}
+
+.target-v21 .preview-disclaimer strong {
+    color: var(--teal-dark);
+}
+
+/* ---------- Reduced motion and PDF ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .target-v21 *,
+    .target-v21 *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+@media print {
+    .target-v21 *,
+    .target-v21 *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .target-v21 .search-demo-button,
+    .target-v21 .open-calculator-button {
+        box-shadow: none;
+    }
+}
+
+/* ---------- Navigation ---------- */
+
+#toolbar {
+    position: fixed;
+    inset: auto 0 0;
+    height: 66px;
+    background: white;
+    border-top: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 20px;
+    gap: 12px;
+    z-index: 20;
+}
+
+.nav-button {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: white;
+    color: var(--ink);
+    padding: 9px 13px;
+    font-size: 13px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.nav-button:hover:not(:disabled) {
+    background: var(--teal-light);
+    color: var(--teal-dark);
+}
+
+.nav-button.primary {
+    color: white;
+    background: var(--teal);
+    border-color: var(--teal);
+}
+
+.nav-button.primary:hover:not(:disabled) {
+    background: var(--teal-dark);
+    color: white;
+}
+
+#progress {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    max-width: 450px;
+    gap: 5px;
+}
+
+.progress-step {
+    flex: 1;
+    border: 0;
+    border-radius: 5px;
+    height: 8px;
+    padding: 0;
+    background: #dce7ed;
+    transition: .2s;
+}
+
+.progress-step.visited {
+    background: #85c9bd;
+}
+
+.progress-step.current {
+    background: var(--teal);
+    height: 13px;
+}
+
+.progress-step:hover {
+    background: var(--teal-dark);
+}
+
+#pageNumber {
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#timer {
+    font-weight: 700;
+    color: var(--teal);
+    min-width: 55px;
+    text-align: center;
+}
+
+/* ---------- Notes and overview ---------- */
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(8,27,40,.65);
+    backdrop-filter: blur(5px);
+    padding: 5vh 5vw;
+    display: grid;
+    place-items: center;
+}
+
+.panel {
+    background: white;
+    width: min(1100px, 95vw);
+    max-height: 90vh;
+    overflow: auto;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: var(--shadow);
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.panel-header h2 {
+    font-size: 25px;
+}
+
+#notesText {
+    font-size: 21px;
+    line-height: 1.75;
+    white-space: pre-line;
+    color: #29485b;
+}
+
+#notesText p {
+    font-size: inherit;
+}
+
+#overviewGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
+    gap: 12px;
+}
+
+.overview-item {
+    text-align: left;
+    background: #f4f8fa;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    padding: 18px;
+    min-height: 105px;
+    border-radius: 12px;
+    font-weight: 650;
+    font-size: 15px;
+}
+
+.overview-item span {
+    display: block;
+    color: var(--teal);
+    font-size: 22px;
+    margin-bottom: 7px;
+}
+
+.overview-item:hover,
+.overview-item.current {
+    background: var(--teal-light);
+    border-color: var(--teal);
+}
+
+#help {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 18px;
+    line-height: 1.6;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 850px) {
+    #toolbar {
+        gap: 6px;
+        padding: 6px;
+    }
+
+    .nav-button {
+        padding: 8px;
+        font-size: 11px;
+    }
+
+    #progress {
+        display: none;
+    }
+
+    #printButton {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* ---------- PDF export ---------- */
+
+@page {
+    size: 16in 9in;
+    margin: 0;
+}
+
+@media print {
+    html, body {
+        background: white;
+        overflow: visible;
+        height: auto;
+        margin: 0;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    #toolbar,
+    .overlay {
+        display: none !important;
+    }
+
+    #stage {
+        display: block;
+        padding: 0;
+        height: auto;
+    }
+
+    #deck {
+        width: 16in;
+        height: auto;
+        aspect-ratio: auto;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+        container-type: inline-size;
+    }
+
+    .slide,
+    .slide.active {
+        position: relative;
+        inset: auto;
+        display: flex !important;
+        width: 16in;
+        height: 9in;
+        break-after: page;
+        overflow: hidden;
+        animation: none;
+    }
+
+    .slide:last-child {
+        break-after: auto;
+    }
+
+    * {
+        animation: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<main id="stage">
+    <div id="deck"></div>
+</main>
+
+<nav id="toolbar" aria-label="Presentation controls">
+
+    <button class="nav-button" id="prevButton">
+        ← Previous
+    </button>
+
+    <span id="pageNumber" aria-live="polite">01 / 19</span>
+
+    <div id="progress" aria-label="Slide navigation"></div>
+
+    <button class="nav-button" id="overviewButton">
+        Overview · G
+    </button>
+
+    <button class="nav-button" id="notesButton">
+        Notes · N
+    </button>
+
+    <button class="nav-button" id="timerButton">
+        Timer · T
+    </button>
+
+    <span id="timer" hidden>00:00</span>
+
+    <button class="nav-button" id="printButton">
+        PDF
+    </button>
+
+    <button class="nav-button" id="fullscreenButton">
+        Full screen · F
+    </button>
+
+    <button class="nav-button primary" id="nextButton">
+        Next →
+    </button>
+
+</nav>
+
+<div class="overlay" id="notesOverlay" hidden>
+    <section class="panel" role="dialog"
+             aria-modal="true" aria-labelledby="notesTitle">
+
+        <div class="panel-header">
+            <h2 id="notesTitle">Speaker notes</h2>
+            <button class="nav-button" data-close>
+                Close ✕
+            </button>
+        </div>
+
+        <div id="notesText"></div>
+
+        <div id="help">
+            Press N or Esc to close.
+            Arrow keys change slides while viewing notes.
+            Notes are visible on this screen.
+        </div>
+    </section>
+</div>
+
+<div class="overlay" id="overviewOverlay" hidden>
+    <section class="panel" role="dialog"
+             aria-modal="true" aria-labelledby="overviewTitle">
+
+        <div class="panel-header">
+            <h2 id="overviewTitle">Presentation overview</h2>
+            <button class="nav-button" data-close>
+                Close ✕
+            </button>
+        </div>
+
+        <div id="overviewGrid"></div>
+
+        <div class="small" style="margin-top:18px;font-size:14px">
+            ← → Navigate · Space Next · F Full screen ·
+            N Notes · G Overview · T Timer · Home / End
+        </div>
+    </section>
+</div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   PROJECT DATA
+   All experimental numbers are from the supplied project brief.
+   ============================================================ */
+
+const models = [
+    {
+        name: "Logistic Regression",
+        auc: .690,
+        precision: .219,
+        recall: .348,
+        f1: .269,
+        color: "#0f766e"
+    },
+    {
+        name: "Framingham",
+        auc: .684,
+        precision: .229,
+        recall: .543,
+        f1: .323,
+        color: "#2563a8"
+    },
+    {
+        name: "Fine-tuned Qwen",
+        auc: .680,
+        precision: .217,
+        recall: .435,
+        f1: .290,
+        color: "#477a82"
+    },
+    {
+        name: "Random Forest",
+        auc: .676,
+        precision: .245,
+        recall: .261,
+        f1: .253,
+        color: "#648597"
+    },
+    {
+        name: "Zero-shot Qwen",
+        auc: .591,
+        precision: .187,
+        recall: .435,
+        f1: .261,
+        color: "#92a9b5"
+    }
+];
+
+const intervalData = [
+    ["Framingham", .695, .641, .748],
+    ["Recalibrated", .695, .641, .748],
+    ["Logistic Regression", .697, .646, .748],
+    ["Hybrid", .697, .645, .748]
+];
+
+const learningData = [
+    [296, .667],
+    [741, .689],
+    [1483, .695],
+    [2966, .697]
+];
+
+const featureData = [
+    ["Age + sex", .678],
+    ["Framingham inputs", .704],
+    ["10 measurements", .697],
+    ["All 15 measurements", .697]
+];
+
+const appURL = "http://127.0.0.1:8000";
+
+const logo = `
+<svg viewBox="0 0 48 48" aria-hidden="true">
+    <path d="M24 41
+             C19 36 5 27 5 15
+             C5 4 18 2 24 11
+             C30 2 43 4 43 15
+             C43 27 29 36 24 41Z"
+          fill="currentColor" opacity=".16"/>
+    <path d="M24 41
+             C19 36 5 27 5 15
+             C5 4 18 2 24 11
+             C30 2 43 4 43 15
+             C43 27 29 36 24 41Z"
+          stroke="currentColor"
+          stroke-width="2.6" fill="none"/>
+    <path d="M4 23 H14 L19 16 L24 31
+             L29 20 L33 23 H44"
+          fill="none" stroke="currentColor"
+          stroke-width="2.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+</svg>`;
+
+const pulse = `
+<svg class="pulse" viewBox="0 0 1200 100"
+     preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 55 H230 L270 55 L290 30
+             L310 72 L335 8 L360 92 L390 40
+             L410 55 H730 L758 55 L778 30
+             L798 72 L823 8 L848 92
+             L878 40 L898 55 H1200"/>
+</svg>`;
+
+const refs = {
+    han: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10865411/",
+    ada: "https://arxiv.org/html/2505.24655v1",
+    weng: "https://doi.org/10.1371/journal.pone.0174944",
+    hk: "https://www.hkmj.org/system/files/hkmj1804sp4p8.pdf",
+    crisps: "https://pubmed.ncbi.nlm.nih.gov/26350809/",
+    jiao: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4188120/",
+    framingham: "https://doi.org/10.1161/CIRCULATIONAHA.107.699579",
+    dca: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10243069/"
+};
+
+function ref(url, label) {
+    return `<a href="${url}" target="_blank"
+               rel="noopener noreferrer">${label} ↗</a>`;
+}
+
+function stat(value, label) {
+    return `
+        <div class="card">
+            <div class="number">${value}</div>
+            <div class="label">${label}</div>
+        </div>`;
+}
+
+function heading(title, subtitle = "") {
+    return `
+        <div class="heading">
+            <h1>${title}</h1>
+            ${subtitle ?
+                `<p class="subtitle">${subtitle}</p>` : ""}
+        </div>`;
+}
+
+function analysisTag() {
+    return `<span class="tag analysis">
+                ADDITIONAL ANALYSIS
+            </span>`;
+}
+
+function pad(value) {
+    return String(value).padStart(2, "0");
+}
+
+/* ============================================================
+   SLIDE CONTENT
+   ============================================================ */
+
+const slides = [
+
+/* ----------------------- SLIDE 01 ----------------------- */
+
+{
+    title: "CardioLens",
+    section: "Research presentation",
+    cover: true,
+
+    html: `
+        <div>
+            <span class="tag">
+                UFCE3P-30-3 · AY26/27
+            </span>
+        </div>
+
+        <div class="cover-title">
+            Cardio<span>Lens</span>
+        </div>
+
+        <p class="cover-subtitle">
+            A 10-year coronary heart disease
+            risk screening assistant
+        </p>
+
+        ${pulse}
+
+        <div class="team">
+            <strong>Essentials and Applications of AI</strong><br>
+            BABA Karim &nbsp; · &nbsp;
+            WONG Chun Yan &nbsp; · &nbsp;
+            WONG Yau Wai &nbsp; · &nbsp;
+            ZHANG Yaohui
+        </div>
+
+        <div>
+            <span class="tag">
+                Academic prototype — Not for clinical use
+            </span>
+        </div>
+    `,
+
+    source: "CardioLens · Group project",
+
+    notes: `Good afternoon. Our project is CardioLens, a 10-year coronary heart disease risk screening assistant.
+
+Doctors already use a fixed formula, the Framingham Risk Score. AI and large language models are now promoted as better tools.
+
+We asked a simple question: are they really better?
+
+We tested four AI methods against the formula on the same patients. These included two machine learning models and a large language model, both before and after task-specific training.
+
+We then built CardioLens on the evidence. It displays predicted risk, contributing factors, what-if scenarios and a plain-language summary.
+
+Our main finding is that, on the public Framingham dataset, no AI method demonstrated a clear advantage over the formula.
+
+This is an academic prototype, not a clinical system.`
+},
+
+/* ----------------------- SLIDE 02 ----------------------- */
+
+{
+    title: "The research question",
+    section: "Research motivation",
+
+    html: `
+        ${heading(
+            "Is AI really better than the doctors’ formula?",
+            "A controlled comparison of traditional risk scoring, machine learning and LLMs."
+        )}
+
+        <div class="grid2">
+
+            <div class="card">
+                <span class="tag blue">BASELINE</span>
+
+                <h2 style="margin-top:1.1cqw">
+                    Framingham Risk Score
+                </h2>
+
+                <ul>
+                    <li>Established clinical formula</li>
+                    <li>Fixed mathematical relationship</li>
+                    <li>No training on our dataset required</li>
+                    <li>Limited explanation of individual factors</li>
+                </ul>
+            </div>
+
+            <div class="card featured">
+                <span class="tag">CHALLENGERS</span>
+
+                <h2 style="margin-top:1.1cqw">
+                    Artificial intelligence
+                </h2>
+
+                <ul>
+                    <li>Logistic Regression</li>
+                    <li>Random Forest</li>
+                    <li>Zero-shot large language model</li>
+                    <li>Fine-tuned large language model</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="callout">
+            Same patients. Same outcome. A shared evaluation
+            set for all five methods.
+        </div>
+    `,
+
+    source: "CardioLens · Research question and experimental design",
+
+    notes: `The motivation for this project is not simply to demonstrate that we can use AI.
+
+We wanted to investigate whether AI actually provides a measurable advantage over an established mathematical formula.
+
+A traditional risk equation uses predefined relationships between risk factors. Machine learning learns relationships from observed examples. A large language model introduces a different approach by processing representations of patient information through a pretrained neural network.
+
+However, a more complicated method is not automatically a better predictor.
+
+We therefore compare the methods on a common group of patients rather than comparing numbers obtained from different datasets.
+
+There is also an important distinction between prediction and explanation. Even when a language model does not improve prediction, it may still have a separate role in communicating results.
+
+That distinction becomes central to our application design.`
+},
+
+/* ----------------------- SLIDE 03 ----------------------- */
+
+{
+    title: "Why Hong Kong matters",
+    section: "Local relevance",
+
+    html: `
+        ${heading(
+            "A risk formula may not travel well",
+            "A model developed in one population may give misleading estimates in another."
+        )}
+
+        <div class="grid2">
+
+            <div class="card dark">
+                <div class="tag">HONG KONG · 2018</div>
+
+                <div class="big teal" style="margin:1.1cqw 0">
+                    66,820
+                </div>
+
+                <h3>Older Chinese adults</h3>
+
+                <p class="muted">
+                    A Hong Kong study reported that
+                    Framingham overestimated cardiovascular
+                    risk, even after recalibration.
+                </p>
+            </div>
+
+            <div class="card">
+                <span class="tag blue">CRISPS COHORT</span>
+
+                <h2 style="margin:1.1cqw 0">
+                    Population-specific performance
+                </h2>
+
+                <p>
+                    A local validation study found that
+                    Framingham required recalibration for men.
+                </p>
+
+                <p class="muted">
+                    Results can differ across populations
+                    and patient groups.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="callout">
+            Before adding complex AI, ask whether the existing
+            formula needs local validation and adjustment.
+        </div>
+    `,
+
+    source: `Source:
+        ${ref(refs.hk, "Hong Kong Medical Journal, 2018")}
+        · ${ref(refs.crisps, "Hong Kong CRISPS validation study")}
+        · ${ref(refs.jiao, "Jiao et al., 2014")}`,
+
+    notes: `Why is this question relevant to Hong Kong?
+
+The Framingham equation originated from a historical American population. A formula that works reasonably well in its original setting may not give accurate absolute risk estimates in another population.
+
+A study published in the Hong Kong Medical Journal reported overestimation among older Chinese adults, even following recalibration. The study also had limitations involving available predictors and cardiovascular incidence information.
+
+A separate CRISPS validation study found that recalibration was needed for men.
+
+Another Hong Kong primary-care study compared cardiovascular risk functions in patients with diabetes. It showed that different formulas could produce different absolute estimates. However, that cross-sectional comparison could not establish which formula was most accurate against future clinical events.
+
+These studies do not show that every Chinese patient receives an incorrect estimate. They show why population-specific validation matters.
+
+Our own project does not validate CardioLens on contemporary Hong Kong patients. Instead, we investigate the principle of recalibration using our available dataset.`
+},
+
+/* ----------------------- SLIDE 04 ----------------------- */
+
+{
+    title: "Data and fair testing",
+    section: "Experimental design",
+
+    html: `
+        ${heading(
+            "A fair comparison starts with the data",
+            "Kaggle Framingham Heart Study · TenYearCHD"
+        )}
+
+        <div class="grid4">
+            ${stat("4,238", "Patients")}
+            ${stat("15", "Measurements")}
+            ${stat("≈15%", "CHD event rate")}
+            ${stat("582", "Rows with missing data")}
+        </div>
+
+        <div class="card">
+            <div class="flow">
+
+                <div class="flow-item">
+                    Training<br>
+                    <strong>70% · 2,966</strong>
+                </div>
+
+                <span class="flow-arrow">→</span>
+
+                <div class="flow-item">
+                    Validation<br>
+                    <strong>15%</strong>
+                </div>
+
+                <span class="flow-arrow">→</span>
+
+                <div class="flow-item">
+                    Testing<br>
+                    <strong>15% · 636</strong>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="grid3">
+
+            <div class="card">
+                <h3>Stratified split</h3>
+                <p class="small">
+                    Preserve class proportions.
+                    Random seed: 42.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Prevent leakage</h3>
+                <p class="small">
+                    Training-only median imputation.
+                    No test labels in LLM prompts.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Independent testing</h3>
+                <p class="small">
+                    Select classification thresholds
+                    using validation data only.
+                </p>
+            </div>
+
+        </div>
+    `,
+
+    source: "Source: data/raw/framingham.csv · CardioLens experiment design",
+
+    notes: `Our dataset contains 4,238 patients, with 15 measurements and the target variable TenYearCHD.
+
+The target records whether a coronary heart disease event occurred within ten years.
+
+The measurements include age, sex, education, smoking, cigarettes per day, blood pressure medication, previous stroke, hypertension, diabetes, total cholesterol, systolic and diastolic blood pressure, BMI, heart rate and glucose.
+
+Approximately 15 percent of patients experienced the outcome. This creates a class imbalance, meaning that the majority of patients did not experience an event.
+
+There were 582 rows with missing measurements. Glucose accounted for 388 missing values, education for 105, blood pressure medication for 53 and total cholesterol for 50.
+
+We used median values calculated only from the training data to avoid leaking information from the test set.
+
+The data was divided into training, validation and testing partitions using a stratified split and random seed 42.
+
+Training data was used to develop the models. Validation data was used to select thresholds. Test data was reserved for evaluation.
+
+In particular, test labels were not included in the LLM prompts or fine-tuning examples.`
+},
+
+/* ----------------------- SLIDE 05 ----------------------- */
+
+{
+    title: "Five prediction methods",
+    section: "Model development",
+
+    html: `
+        ${heading(
+            "Five methods, different levels of complexity",
+            "From a fixed equation to a fine-tuned seven-billion-parameter language model."
+        )}
+
+        <div class="card table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Method</th>
+                        <th>Approach</th>
+                        <th>Environment / training</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>M1</td>
+                        <td><strong>Framingham</strong></td>
+                        <td>2008 BMI formula</td>
+                        <td>Laptop · No training</td>
+                    </tr>
+                    <tr class="highlight">
+                        <td>M2</td>
+                        <td>Logistic Regression</td>
+                        <td>Supervised ML · App model</td>
+                        <td>Laptop · ≈1 second</td>
+                    </tr>
+                    <tr>
+                        <td>M3</td>
+                        <td>Random Forest</td>
+                        <td>Decision-tree ensemble</td>
+                        <td>Laptop</td>
+                    </tr>
+                    <tr>
+                        <td>M4</td>
+                        <td>Qwen2.5-7B-Instruct</td>
+                        <td>Zero-shot · 4-bit</td>
+                        <td>Colab · T4 GPU</td>
+                    </tr>
+                    <tr>
+                        <td>M5</td>
+                        <td>Fine-tuned Qwen</td>
+                        <td>QLoRA · r=16 · α=32</td>
+                        <td>Colab · T4 · ≈100 min</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="callout">
+            Does substantially greater computational effort
+            produce better predictions?
+        </div>
+
+        <p class="small muted">
+            Important: the Framingham BMI equation predicts
+            general CVD, a broader outcome than CHD.
+        </p>
+    `,
+
+    source: `Source: CardioLens model configuration ·
+        ${ref(refs.framingham, "D’Agostino et al., 2008")}`,
+
+    notes: `We compared five prediction methods.
+
+The baseline is the BMI-based Framingham equation published in 2008. It is a fixed formula, so it does not require training on our dataset.
+
+Logistic Regression is a supervised machine learning method. It estimates the probability of an event from a weighted combination of the input measurements. It is also the method used for prediction in our application.
+
+Random Forest combines multiple decision trees and can capture nonlinear relationships.
+
+For the language model experiments, we used Qwen2.5-7B-Instruct in a four-bit configuration.
+
+The zero-shot version uses the model without training it on our Framingham examples. This does not mean the model is completely untrained; it has already undergone general pretraining.
+
+The fine-tuned version uses QLoRA, which updates a relatively small set of additional trainable parameters instead of updating the entire model. Our configuration used rank 16 and alpha 32. The best checkpoint was at epoch two out of three.
+
+The computational difference is substantial. Logistic Regression took approximately one second on a laptop, while the reported LLM fine-tuning time was approximately 100 minutes on a Colab T4 GPU.
+
+These times describe different environments and are not a controlled hardware benchmark.
+
+Finally, the Framingham baseline predicts general cardiovascular disease, which is a broader endpoint than our CHD target. This is an important limitation of the comparison.`
+},
+
+/* ----------------------- SLIDE 06 ----------------------- */
+
+{
+    title: "Understanding AUC",
+    section: "Evaluation metrics",
+
+    html: `
+        ${heading(
+            "What does AUC actually measure?",
+            "How well does a model rank patients who experience an event above those who do not?"
+        )}
+
+        <div class="grid3">
+
+            <div class="card center">
+                <div class="number" style="color:#7895a7">
+                    0.500
+                </div>
+                <h3>Coin toss</h3>
+                <p class="small muted">
+                    No useful ranking ability.
+                </p>
+            </div>
+
+            <div class="card featured center">
+                <div class="number">≈0.700</div>
+                <h3>Moderate discrimination</h3>
+                <p class="small muted">
+                    The approximate level reached by
+                    our leading methods.
+                </p>
+            </div>
+
+            <div class="card center">
+                <div class="number">1.000</div>
+                <h3>Perfect ranking</h3>
+                <p class="small muted">
+                    All event cases rank above
+                    all non-event cases.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="card">
+            <h3>Three different evaluation questions</h3>
+
+            <div class="grid3" style="margin-top:1cqw">
+                <p>
+                    <strong class="teal">Discrimination</strong><br>
+                    Who ranks higher?
+                </p>
+                <p>
+                    <strong class="teal">Calibration</strong><br>
+                    Are probabilities accurate?
+                </p>
+                <p>
+                    <strong class="teal">Clinical utility</strong><br>
+                    Would decisions improve?
+                </p>
+            </div>
+        </div>
+
+        <div class="callout">
+            AUC is not classification accuracy,
+            and it does not establish clinical usefulness.
+        </div>
+    `,
+
+    source: `Source: ROC-AUC definition ·
+        ${ref(refs.dca, "Vickers et al., decision curve analysis, 2023")}`,
+
+    notes: `Before looking at the results, we need to understand our main evaluation metric.
+
+ROC-AUC measures discrimination. Imagine selecting a patient who experienced a CHD event and another patient who did not. AUC describes how often the model ranks the event patient higher, accounting for tied scores.
+
+An AUC of 0.5 represents chance-level ranking, while an AUC of 1 represents perfect ranking.
+
+An AUC around 0.70 indicates moderate discrimination. It does not mean that 70 percent of patients receive a correct diagnosis.
+
+We also calculated precision, recall and F1. Precision asks how many patients classified as positive actually experienced an event. Recall asks how many event cases were successfully identified. F1 balances precision and recall.
+
+These metrics depend on a classification threshold, while ROC-AUC considers ranking across thresholds.
+
+Another concept is calibration. A model can rank patients well but still systematically overestimate or underestimate their absolute risks.
+
+Finally, clinical utility asks whether using a model improves practical decisions after accounting for consequences.
+
+Decision curve analysis is one possible method for investigating clinical utility. We did not conduct that analysis in this project, so our results should not be interpreted as evidence of clinical benefit.`
+},
+
+/* ----------------------- SLIDE 07 ----------------------- */
+
+{
+    title: "Main experimental results",
+    section: "Primary results",
+
+    html: `
+        ${heading(
+            "No clear winner over Framingham",
+            "294 shared test patients · 46 observed CHD events"
+        )}
+
+        <div class="split">
+
+            <div class="card">
+
+                <div class="controls" id="metricControls">
+                    <button class="pill selected"
+                            data-metric="auc">ROC-AUC</button>
+                    <button class="pill"
+                            data-metric="precision">Precision</button>
+                    <button class="pill"
+                            data-metric="recall">Recall</button>
+                    <button class="pill"
+                            data-metric="f1">F1</button>
+                </div>
+
+                <div id="metricChart"></div>
+
+            </div>
+
+            <div class="card dark">
+                <div class="tag">KEY FINDING</div>
+
+                <div class="big teal"
+                     id="metricValue"
+                     style="margin:1cqw 0">
+                    0.690
+                </div>
+
+                <h3 id="metricWinner">
+                    Logistic Regression
+                </h3>
+
+                <p class="muted small" id="metricInsight">
+                    Highest observed AUC, but only slightly
+                    above Framingham at 0.684.
+                </p>
+
+                <div class="divider"
+                     style="background:#36566a"></div>
+
+                <p class="small muted">
+                    Fine-tuned Qwen: 0.680 AUC<br>
+                    Zero-shot Qwen: 0.591 AUC
+                </p>
+            </div>
+
+        </div>
+
+        <div class="callout">
+            Fine-tuning improves Qwen, but it does not
+            demonstrate an advantage over simple ML.
+        </div>
+    `,
+
+    source: "Source: results/comparison/common.csv · Shared test patients",
+
+    notes: `This is our main experimental comparison.
+
+Although the complete test set contains 636 patients, the LLM experiments used a stratified subset of 300 patients.
+
+To ensure that we compare the methods on the same patients, we selected the 294 cases for which all five methods produced scores. Among these patients, 46 experienced CHD events.
+
+Logistic Regression achieved the highest observed AUC, 0.690. The Framingham equation achieved 0.684. The fine-tuned LLM achieved 0.680, followed by Random Forest at 0.676.
+
+The zero-shot model was clearly weaker, with an AUC of 0.591.
+
+The small difference between the leading methods should not be interpreted as convincing superiority, especially because there are only 46 event cases.
+
+Demonstration: select Precision. Random Forest has the highest observed precision at 0.245.
+
+Select Recall. Framingham has the highest recall at 0.543.
+
+Select F1. Framingham again has the highest result at 0.323.
+
+Return to ROC-AUC.
+
+These comparisons show why there is no single winner across all metrics.
+
+The separate LLM evaluation also reported a validation AUC of 0.751 and test AUC of 0.680 for the fine-tuned model. The zero-shot version reported 0.707 on validation and 0.590 on its test evaluation.
+
+The latter differs slightly from 0.591 in the shared-patient comparison because the evaluation sets differ.
+
+The validation-to-test decline is a warning about potential overfitting or sampling variability. It is not sufficient to establish the exact cause.`
+},
+
+/* ----------------------- SLIDE 08 ----------------------- */
+
+{
+    title: "Statistical uncertainty",
+    section: "Additional analysis",
+
+    html: `
+        ${heading(
+            "The observed difference is uncertain",
+            "Full test set · 636 patients · 97 CHD events"
+        )}
+
+        <div class="tags">
+            ${analysisTag()}
+            <span class="tag blue">95% AUC RANGES</span>
+        </div>
+
+        <div class="split">
+
+            <div class="card" id="intervalChart"></div>
+
+            <div class="card featured">
+                <h3>ML vs Framingham</h3>
+
+                <div class="number"
+                     style="margin:1cqw 0">
+                    +0.002
+                </div>
+
+                <p>Observed AUC difference</p>
+
+                <div class="divider"></div>
+
+                <h3>95% bootstrap range</h3>
+
+                <h2>−0.024 to +0.030</h2>
+
+                <p class="small muted">
+                    2,000 bootstrap samples.
+                    The range includes zero.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="callout">
+            No statistically clear improvement was detected.
+            This does not prove that the models are equivalent.
+        </div>
+    `,
+
+    source: "Source: Additional analysis · hybrid_test.py · Pending repository submission",
+
+    notes: `The primary comparison shows that the leading models are close. But how confident can we be about those differences?
+
+For this additional analysis, we used the full test set of 636 patients, containing 97 events. This analysis does not include the LLMs.
+
+The original Framingham equation achieved an AUC of 0.695. Logistic Regression achieved 0.697.
+
+The observed difference is positive 0.002.
+
+The team reports a bootstrap analysis using 2,000 samples. The resulting 95 percent range for the difference extends from negative 0.024 to positive 0.030.
+
+Because this range includes zero, the results are compatible with either method performing somewhat better.
+
+The horizontal intervals show uncertainty around the individual AUC estimates. The more relevant comparison is the bootstrap range for the difference between the methods.
+
+We should not conclude that the models are statistically identical. Demonstrating formal equivalence would require a predefined equivalence margin and an appropriate statistical procedure.
+
+The defensible conclusion is that our experiment did not detect a statistically clear improvement.
+
+Also notice that these figures differ slightly from the previous slide because this analysis uses the full test set rather than the shared LLM subset.
+
+These additional experiments are reported in our project brief and should be reproduced from committed scripts before the final presentation.`
+},
+
+/* ----------------------- SLIDE 09 ----------------------- */
+
+{
+    title: "Learning curve",
+    section: "Additional analysis",
+
+    html: `
+        ${heading(
+            "Would more patients solve the problem?",
+            "Logistic Regression improves initially, then the learning curve flattens."
+        )}
+
+        <div class="tags">
+            ${analysisTag()}
+        </div>
+
+        <div class="split">
+
+            <div class="card" id="learningChart"></div>
+
+            <div class="card">
+                <div class="number">0.697</div>
+                <h3>Using all 2,966 training patients</h3>
+
+                <div class="divider"></div>
+
+                <p>
+                    At 1,483 training patients,
+                    the AUC had already reached
+                    <strong>0.695</strong>.
+                </p>
+
+                <div class="divider"></div>
+
+                <p class="muted small">
+                    The Framingham reference is 0.695
+                    on the full test set.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="callout">
+            More records of the same type produced little
+            additional improvement within the tested range.
+        </div>
+    `,
+
+    source: "Source: Additional analysis · learning_curve.py · Pending repository submission",
+
+    notes: `One possible explanation for our results is that the dataset is too small.
+
+To investigate this, the team trained Logistic Regression using progressively larger subsets of the training data.
+
+With 296 training patients, the test AUC was 0.667.
+
+With 741 training patients, the result improved to 0.689.
+
+At 1,483 patients, it reached 0.695, and using all 2,966 training patients produced an AUC of 0.697.
+
+The largest improvement happened earlier in the learning curve. Increasing the training sample from approximately 1,500 patients to the full training set resulted in only a small additional improvement.
+
+The dashed horizontal line represents the Framingham formula.
+
+This pattern suggests diminishing returns for Logistic Regression within our available dataset.
+
+It does not prove that substantially larger datasets would never improve performance. We only tested the available sample sizes, one modelling approach in this experiment and the recorded input measurements.
+
+It would also be useful to repeat the experiment across different random training subsets and assess the variability of each point.`
+},
+
+/* ----------------------- SLIDE 10 ----------------------- */
+
+{
+    title: "Feature analysis",
+    section: "Additional analysis",
+
+    html: `
+        ${heading(
+            "Age and sex explain much of the ranking",
+            "How much discrimination remains when we remove other measurements?"
+        )}
+
+        <div class="tags">
+            ${analysisTag()}
+        </div>
+
+        <div class="split">
+
+            <div class="card" id="featureChart"></div>
+
+            <div class="card featured">
+                <div class="number">0.678</div>
+                <h3>Age and sex alone</h3>
+
+                <div class="divider"></div>
+
+                <p>
+                    Seven Framingham inputs reached
+                    <strong>0.704</strong>.
+                </p>
+
+                <p>
+                    All 15 measurements reached
+                    <strong>0.697</strong>.
+                </p>
+
+                <p class="small muted">
+                    More available inputs did not
+                    automatically improve ranking.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="callout">
+            The formula has a home advantage: it originated
+            from the same underlying Framingham study.
+        </div>
+    `,
+
+    source: "Source: Additional analysis · feature_test.py · results/comparison/by_group.csv",
+
+    notes: `Our second explanation is that the available measurements already contain most of the information captured by the Framingham formula.
+
+We therefore compared Logistic Regression models using different groups of features.
+
+Using only age and sex produced an AUC of 0.678. That is already close to the result obtained using all available measurements.
+
+Using the seven Framingham inputs produced an AUC of 0.704.
+
+Adding total cholesterol, cigarettes per day and glucose produced 0.697. The full set of 15 measurements also produced 0.697.
+
+This does not mean that cholesterol, smoking or blood pressure are medically unimportant. It means that, in this specific experiment, additional measurements did not improve overall discrimination beyond the smaller feature set.
+
+There is another consideration. Our dataset is derived from the Framingham Heart Study, which is also the source population of the original formula. This may give the formula an advantage in this comparison.
+
+The group analysis provides supporting evidence. Among patients aged 55 and above, the reported AUCs are approximately 0.49 to 0.55.
+
+Restricting the age range reduces the amount of separation that age can provide. The remaining measurements may not be sufficiently informative in this sample.
+
+These observations suggest limitations in the available predictive information, but they do not establish an absolute performance ceiling.`
+},
+
+/* ----------------------- SLIDE 11 ----------------------- */
+
+{
+    title: "Hybrid models and recalibration",
+    section: "Additional analysis",
+
+    html: `
+        ${heading(
+            "Can we improve the formula without complex AI?",
+            "Recalibration changes the probability estimates without changing the ranking."
+        )}
+
+        <div class="tags">
+            ${analysisTag()}
+            <span class="tag blue">636 TEST PATIENTS</span>
+        </div>
+
+        <div class="card table-card">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th class="numeric">AUC</th>
+                        <th class="numeric">Mean predicted risk</th>
+                        <th class="numeric">Observed CHD rate</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Original Framingham</td>
+                        <td class="numeric">0.695</td>
+                        <td class="numeric">12.3%</td>
+                        <td class="numeric">15.3%</td>
+                    </tr>
+                    <tr class="highlight">
+                        <td>Recalibrated Framingham</td>
+                        <td class="numeric">0.695</td>
+                        <td class="numeric">14.9%</td>
+                        <td class="numeric">15.3%</td>
+                    </tr>
+                    <tr>
+                        <td>Logistic Regression</td>
+                        <td class="numeric">0.697</td>
+                        <td class="numeric">14.8%</td>
+                        <td class="numeric">15.3%</td>
+                    </tr>
+                    <tr>
+                        <td>Hybrid: Framingham + ML</td>
+                        <td class="numeric">0.697</td>
+                        <td class="numeric">14.8%</td>
+                        <td class="numeric">15.3%</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+        <div class="grid2">
+            <div class="card featured">
+                <h3>Recalibration</h3>
+                <p class="small">
+                    Moves the average prediction closer
+                    to the observed event rate.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Hybrid model</h3>
+                <p class="small">
+                    No observed AUC improvement over
+                    Logistic Regression alone.
+                </p>
+            </div>
+        </div>
+    `,
+
+    source: "Source: Additional analysis · hybrid_test.py · Pending repository submission",
+
+    notes: `We also investigated two possible ways of improving the original formula.
+
+The first approach was to combine the Framingham score with machine learning using all 15 measurements.
+
+The hybrid model achieved an AUC of 0.697, exactly the same reported AUC as Logistic Regression alone. We did not observe an additional improvement.
+
+The second approach was recalibration.
+
+The original Framingham formula produced an average predicted risk of 12.3 percent. The observed CHD event rate was 15.3 percent.
+
+After recalibration, the average prediction changed to 14.9 percent, while the AUC remained 0.695.
+
+This illustrates the difference between discrimination and calibration.
+
+A monotonic adjustment can change the numerical probabilities without changing the ordering of patients.
+
+Logistic Regression and the hybrid model both produced a mean predicted risk of 14.8 percent.
+
+The recalibrated formula therefore achieved a similarly close average prediction without requiring a more complicated model.
+
+However, agreement between average predicted and observed risks does not establish good calibration across all risk levels.
+
+We must also remember that the original Framingham equation predicts a broader cardiovascular outcome than our CHD label.
+
+Before treating this as a confirmed result, the team should reproduce the analysis and verify that the recalibration parameters were estimated independently of the test set.`
+},
+
+/* ----------------------- SLIDE 12 ----------------------- */
+
+{
+    title: "Responsible AI and patient groups",
+    section: "Responsible AI",
+
+    html: `
+        ${heading(
+            "Performance is not consistent across groups",
+            "Full-test-set comparison of recall and discrimination."
+        )}
+
+        <div class="card table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient group</th>
+                        <th>Patients / events</th>
+                        <th>LR recall</th>
+                        <th>LR AUC</th>
+                        <th>Framingham recall</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Women</td>
+                        <td>371 / 42</td>
+                        <td><strong>0.21</strong></td>
+                        <td>0.676</td>
+                        <td>0.32</td>
+                    </tr>
+                    <tr>
+                        <td>Men</td>
+                        <td>265 / 55</td>
+                        <td><strong>0.47</strong></td>
+                        <td>0.691</td>
+                        <td>0.76</td>
+                    </tr>
+                    <tr>
+                        <td>Age &lt; 45 †</td>
+                        <td>213 / 15</td>
+                        <td>0.07</td>
+                        <td>0.762</td>
+                        <td>0.20</td>
+                    </tr>
+                    <tr>
+                        <td>Age 55+</td>
+                        <td>200 / 49</td>
+                        <td>0.55</td>
+                        <td><strong>0.550</strong></td>
+                        <td>0.71</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="grid2">
+
+            <div class="card featured">
+                <h3>Uneven recall</h3>
+                <p class="small">
+                    The displayed models identify a smaller
+                    proportion of event cases among women.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Small subgroups</h3>
+                <p class="small">
+                    † Only 15 events below age 45.
+                    These estimates are not reliable.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="callout warning">
+            Group differences require investigation.
+            They do not establish fairness or its absence.
+        </div>
+    `,
+
+    source: "Source: results/comparison/by_group.csv · LR = Logistic Regression",
+
+    notes: `An overall performance score can hide important differences between groups.
+
+We therefore examined results separately for women, men and selected age groups.
+
+For Logistic Regression, recall was 0.21 among women and 0.47 among men.
+
+For the Framingham equation, recall was 0.32 among women and 0.76 among men.
+
+At the chosen classification thresholds, a smaller proportion of event cases was identified among women.
+
+Notice that AUC and recall tell different stories. Logistic Regression has relatively similar AUC values for women and men, yet the recall values differ considerably.
+
+This can occur because recall depends on the classification threshold and the distribution of predicted risks.
+
+Among patients aged 55 and above, Logistic Regression achieved an AUC of only 0.550.
+
+The under-45 group appears to have a higher AUC, but this subgroup contains only 15 events. The estimate is marked as unreliable.
+
+We should not claim that the system has passed a fairness evaluation. Nor can these numbers alone establish the cause of group differences.
+
+A responsible next step would examine uncertainty, calibration within groups, threshold selection and whether the data adequately represents the intended population.`
+},
+
+/* ----------------------- SLIDE 13 ----------------------- */
+
+{
+    title: "Published research",
+    section: "Related work",
+
+    html: `
+        ${heading(
+            "How do our findings compare with larger studies?",
+            "Published evidence shows that model complexity alone does not guarantee better results."
+        )}
+
+        <div class="grid3">
+
+            <div class="card">
+
+                <span class="tag blue">
+                    HAN ET AL. · 2024
+                </span>
+
+                <h3 style="margin-top:1cqw">
+                    GPT-4 · UK Biobank
+                </h3>
+
+                <div class="number">47,468</div>
+
+                <p class="small">Participants</p>
+
+                <div class="divider"></div>
+
+                <p>GPT-4: <strong>0.725</strong></p>
+                <p>Framingham: <strong>0.728</strong></p>
+                <p>ACC/AHA: <strong>0.733</strong></p>
+
+            </div>
+
+            <div class="card featured">
+
+                <span class="tag">
+                    ADACVD · 2025 PREPRINT
+                </span>
+
+                <h3 style="margin-top:1cqw">
+                    Fine-tuned LLM
+                </h3>
+
+                <div class="divider"></div>
+
+                <p>
+                    Outperformed established clinical
+                    scores in its benchmark.
+                </p>
+
+                <p>
+                    Matched strong tabular ML using
+                    base risk factors.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <span class="tag blue">
+                    WENG ET AL. · 2017
+                </span>
+
+                <h3 style="margin-top:1cqw">
+                    UK primary care
+                </h3>
+
+                <div class="number">≈378k</div>
+
+                <p class="small">Patients</p>
+
+                <div class="divider"></div>
+
+                <p>Neural network: <strong>0.764</strong></p>
+                <p>ACC/AHA: <strong>0.728</strong></p>
+
+            </div>
+
+        </div>
+
+        <div class="callout">
+            Compare the patterns, not the raw AUC values:
+            cohorts, inputs and clinical outcomes differ.
+        </div>
+    `,
+
+    source: `Source:
+        ${ref(refs.han, "Han et al., iScience")}
+        · ${ref(refs.ada, "Lübeck et al., AdaCVD v1")}
+        · ${ref(refs.weng, "Weng et al., PLOS ONE")}`,
+
+    notes: `We compared the pattern in our results with external research.
+
+Han and colleagues published a study evaluating GPT-4 for ten-year cardiovascular risk prediction using the UK Biobank and Korean KoGES cohorts.
+
+Among 47,468 UK Biobank participants, GPT-4 achieved an AUC of 0.725, Framingham achieved 0.728 and ACC/AHA achieved 0.733.
+
+In the Korean cohort, GPT-4 achieved 0.664 compared with 0.674 for ACC/AHA.
+
+These findings are consistent with our observation that an LLM does not automatically outperform established clinical formulas.
+
+A more recent study, AdaCVD, takes a different approach. The authors extensively fine-tuned a language model using UK Biobank information.
+
+Their preprint reports that the model outperformed established clinical scores while matching strong tabular machine learning when using base risk factors.
+
+This supports an important distinction between general-purpose language models and task-specific fine-tuning.
+
+However, there is also evidence that machine learning can outperform established formulas.
+
+Weng and colleagues studied approximately 378,000 UK patients. Their best neural network achieved an AUC of 0.764 compared with 0.728 for the ACC/AHA algorithm.
+
+Therefore, the literature does not support a universal conclusion that AI is either always better or always worse.
+
+The datasets, clinical endpoints, input measurements and evaluation designs are different. We use these studies to contextualise our findings, not to create a direct leaderboard.`
+},
+
+/* ----------------------- SLIDE 14 ----------------------- */
+
+{
+    title: "What AI needs",
+    section: "Research interpretation",
+
+    html: `
+        ${heading(
+            "What could give AI a stronger advantage?",
+            "More informative data may matter more than a more complicated algorithm."
+        )}
+
+        <div class="grid3">
+
+            <div class="card">
+                <span class="tag blue">SCALE</span>
+
+                <h2 style="margin:1cqw 0">
+                    More patients
+                </h2>
+
+                <p>
+                    Hundreds of thousands of records
+                    and many more observed events.
+                </p>
+            </div>
+
+            <div class="card featured">
+                <span class="tag">RICHNESS</span>
+
+                <h2 style="margin:1cqw 0">
+                    30+ factors
+                </h2>
+
+                <p>
+                    Medical history, kidney disease,
+                    medications, family history,
+                    ethnicity and deprivation.
+                </p>
+            </div>
+
+            <div class="card">
+                <span class="tag blue">TIME</span>
+
+                <h2 style="margin:1cqw 0">
+                    Repeated visits
+                </h2>
+
+                <p>
+                    Longitudinal records may capture
+                    changes that a single baseline
+                    measurement cannot show.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="card dark">
+            <h3>Example from published research</h3>
+
+            <div class="flow" style="margin-top:1cqw">
+                <div class="center" style="flex:1">
+                    <div class="big">0.728</div>
+                    <p class="small muted">ACC/AHA</p>
+                </div>
+
+                <span class="flow-arrow" style="color:#99f6e4">
+                    →
+                </span>
+
+                <div class="center" style="flex:1">
+                    <div class="big teal">0.764</div>
+                    <p class="small muted">Neural network</p>
+                </div>
+            </div>
+        </div>
+    `,
+
+    source: `Source:
+        ${ref(refs.weng, "Weng et al., 2017")}
+        · ${ref(refs.ada, "AdaCVD, 2025 preprint")}`,
+
+    notes: `What makes some large-scale studies different from our experiment?
+
+The first difference is scale. A much larger population provides more observed events and allows models to learn from a wider variety of patient profiles.
+
+The second difference is the richness of the measurements.
+
+Our dataset contains 15 measurements. Larger clinical databases can provide more than 30 factors, including additional diagnoses, medication history, kidney disease, atrial fibrillation, rheumatoid arthritis, family history, ethnicity and socioeconomic circumstances.
+
+The third difference is time.
+
+Our project primarily uses baseline measurements. Electronic health records may include repeated visits and changes in patient characteristics.
+
+These differences provide additional opportunities for machine learning to identify useful relationships.
+
+The study by Weng and colleagues illustrates that improvements are possible, although the gain in AUC was still moderate.
+
+AdaCVD also highlights the potential value of heterogeneous patient information and flexible input formats.
+
+Access is a practical limitation. Hospital and general-practitioner records are generally protected, and resources such as the UK Biobank require research approval.
+
+Our conclusion is not that a particular dataset size guarantees success. Rather, adding meaningful information and validating across diverse populations may be more useful than simply increasing model complexity.`
+},
+
+/* ----------------------- SLIDE 15 ----------------------- */
+
+{
+    title: "Bidirectional target risk calculator",
+    section: "Application innovation · PR #9",
+
+    html: `
+        ${heading(
+            "What must change to reach a target risk?",
+            "From manual what-if sliders to interactive counterfactual exploration."
+        )}
+
+        <div class="target-v21" id="targetCalculatorV21">
+
+            <div class="grid2">
+
+                <!-- LEFT: INTERACTIVE TARGET SELECTION -->
+
+                <div class="card">
+
+                    <div class="target-heading">
+
+                        <span class="tag">
+                            WONG Yau Wai · PR #9
+                        </span>
+
+                        <span class="tag blue">
+                            CONCEPT PREVIEW
+                        </span>
+
+                    </div>
+
+                    <h3>Select a hypothetical target risk</h3>
+
+                    <div class="targets"
+                         role="group"
+                         aria-label="Select a hypothetical target risk">
+
+                        <button class="target selected"
+                                data-target="10"
+                                aria-pressed="true">
+                            10%
+                        </button>
+
+                        <button class="target"
+                                data-target="20"
+                                aria-pressed="false">
+                            20%
+                        </button>
+
+                        <button class="target"
+                                data-target="30"
+                                aria-pressed="false">
+                            30%
+                        </button>
+
+                    </div>
+
+                    <div class="risk-relationship">
+
+                        <div class="risk-side">
+
+                            <div class="risk-caption">
+                                Original risk
+                            </div>
+
+                            <div class="risk-original">
+                                Patient prediction
+                            </div>
+
+                        </div>
+
+                        <div class="risk-arrow">
+
+                            <span class="risk-arrow-icon">
+                                ⇄
+                            </span>
+
+                            <span class="risk-arrow-label">
+                                Bidirectional
+                            </span>
+
+                        </div>
+
+                        <div class="risk-side">
+
+                            <div class="risk-caption">
+                                Target risk
+                            </div>
+
+                            <div class="risk-selected"
+                                 id="selectedRiskV21">
+                                10%
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="calculator-actions">
+
+                        <button class="search-demo-button"
+                                id="demonstrateSearchV21">
+
+                            ▶ Demonstrate search
+
+                        </button>
+
+                        <a class="open-calculator-button"
+                           href="${appURL}/?example=2"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           title="Open CardioLens with a higher-risk example">
+
+                            Open live calculator ↗
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- RIGHT: MODEL INPUT EXPLORATION -->
+
+                <div class="card">
+
+                    <div class="target-heading">
+
+                        <h3>Model input exploration</h3>
+
+                        <span class="tag">
+                            ML ONLY
+                        </span>
+
+                    </div>
+
+                    <div class="factor-group-label">
+                        Adjustable model inputs
+                    </div>
+
+                    <div class="factor-grid">
+
+                        <div class="factor-item adjustable">
+
+                            <span class="factor-icon">↕</span>
+
+                            Systolic BP
+
+                        </div>
+
+                        <div class="factor-item adjustable">
+
+                            <span class="factor-icon">↕</span>
+
+                            Cholesterol
+
+                        </div>
+
+                        <div class="factor-item adjustable">
+
+                            <span class="factor-icon">↕</span>
+
+                            BMI
+
+                        </div>
+
+                        <div class="factor-item adjustable">
+
+                            <span class="factor-icon">⇄</span>
+
+                            Smoking
+
+                        </div>
+
+                    </div>
+
+                    <div class="factor-group-label">
+                        Fixed inputs — never changed
+                    </div>
+
+                    <div class="factor-grid">
+
+                        <div class="factor-item fixed">
+
+                            <svg class="lock-icon"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <rect x="4" y="10"
+                                      width="16" height="11"
+                                      rx="2"/>
+
+                                <path d="M7 10V7a5 5 0 0 1 10 0v3"/>
+
+                                <path d="M12 14v3"/>
+
+                            </svg>
+
+                            Age
+
+                        </div>
+
+                        <div class="factor-item fixed">
+
+                            <svg class="lock-icon"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2"
+                                 stroke-linecap="round"
+                                 stroke-linejoin="round"
+                                 aria-hidden="true">
+
+                                <rect x="4" y="10"
+                                      width="16" height="11"
+                                      rx="2"/>
+
+                                <path d="M7 10V7a5 5 0 0 1 10 0v3"/>
+
+                                <path d="M12 14v3"/>
+
+                            </svg>
+
+                            Sex
+
+                        </div>
+
+                    </div>
+
+                    <div class="technical-details">
+
+                        <span class="tag">
+                            Logistic Regression
+                        </span>
+
+                        <span class="tag blue">
+                            No Ollama required
+                        </span>
+
+                        <span class="tag risk">
+                            Above 50%: warning
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- INTERACTIVE ALGORITHM WORKFLOW -->
+
+            <div class="workflow-v21"
+                 role="group"
+                 aria-label="Counterfactual search workflow">
+
+                <button class="workflow-step current"
+                        data-stage="0"
+                        aria-pressed="true">
+
+                    <span class="workflow-number">01</span>
+
+                    Select target
+
+                </button>
+
+                <button class="workflow-step"
+                        data-stage="1"
+                        aria-pressed="false">
+
+                    <span class="workflow-number">02</span>
+
+                    Search scenarios
+
+                </button>
+
+                <button class="workflow-step"
+                        data-stage="2"
+                        aria-pressed="false">
+
+                    <span class="workflow-number">03</span>
+
+                    Compare results
+
+                </button>
+
+                <button class="workflow-step"
+                        data-stage="3"
+                        aria-pressed="false">
+
+                    <span class="workflow-number">04</span>
+
+                    Apply scenario
+
+                </button>
+
+            </div>
+
+            <!-- VISUAL WORKFLOW PROGRESS -->
+
+            <div class="workflow-track"
+                 aria-hidden="true">
+
+                <div class="workflow-progress"
+                     id="workflowProgressV21">
+                </div>
+
+            </div>
+
+            <!-- DYNAMIC EXPLANATION -->
+
+            <div class="workflow-description"
+                 aria-live="polite">
+
+                <span class="workflow-description-icon"
+                      id="workflowIconV21"
+                      aria-hidden="true">
+                    ◎
+                </span>
+
+                <div class="workflow-description-text"
+                     id="workflowTextV21">
+
+                    Select a hypothetical 10% target.
+                    The search direction depends on the
+                    original model prediction.
+
+                </div>
+
+            </div>
+
+            <!-- RESPONSIBLE AI DISCLAIMER -->
+
+            <div class="preview-disclaimer">
+
+                <strong>Concept preview only.</strong>
+
+                Actual predictions require the live app.
+                Model responses are not proven treatment effects.
+
+            </div>
+
+        </div>
+    `,
+
+    source: "Source: CardioLens · WONG Yau Wai · Pull request #9 · 17 December 2026",
+
+    notes: `I will now introduce my individual contribution to CardioLens: the bidirectional target risk calculator and dynamic risk comparison.
+
+The original what-if sliders answer a forward question: if we change a measurement, how does the model prediction change?
+
+My feature reverses this question.
+
+Instead of manually adjusting several measurements, the user can select a hypothetical target risk of 10 percent, 20 percent or 30 percent.
+
+[INTERACTION: Select the 20 percent target.]
+
+The selected target is now displayed on the right-hand side of the relationship diagram.
+
+The double-headed arrow represents bidirectional exploration. The required direction depends on whether the selected target is above or below the original model prediction.
+
+[INTERACTION: Click Demonstrate search.]
+
+The algorithm can be explained in four stages.
+
+First, the user selects a target risk.
+
+Second, the actual application explores combinations of four adjustable inputs: systolic blood pressure, total cholesterol, BMI and smoking status.
+
+Notice that age and sex remain fixed. These are not modified during the search.
+
+Third, the application uses the Logistic Regression prediction endpoint to compare candidate scenarios and identify the prediction closest to the selected target.
+
+The application displays the predicted risk difference and the changes to the input measurements.
+
+Fourth, the user can apply the selected hypothetical scenario to the original form for further exploration.
+
+[INTERACTION: Click individual workflow stages if more explanation is needed.]
+
+This is a simple form of counterfactual explanation. Instead of only explaining why a model produced a particular output, we explore what alternative inputs could change that output.
+
+The feature uses the existing machine learning prediction endpoint. It does not depend on the language model or Ollama.
+
+I also implemented a visual warning banner when predicted risk exceeds 50 percent.
+
+From a technical perspective, the calculator generates multiple prediction requests and compares the results against the selected target.
+
+The animation displayed on this presentation slide is an illustration of the algorithm, not a real calculation.
+
+The actual calculator runs in our CardioLens application, which I will demonstrate next.
+
+It is important to emphasise that changing inputs in a prediction model does not establish the real-world effect of treatment. These scenarios illustrate model behaviour, not medical recommendations.
+
+[INTERACTION: Click Open live calculator, or continue to Slide 16 for the full demonstration.]`
+},
+
+/* ----------------------- SLIDE 16 ----------------------- */
+
+{
+    title: "Live demonstration",
+    section: "CardioLens application",
+
+    html: `
+        ${heading(
+            "Live demonstration",
+            "From patient information to prediction, explanation and scenario exploration."
+        )}
+
+        <div class="grid3">
+
+            <a class="demo-link"
+               href="${appURL}/?example=0"
+               target="_blank" rel="noopener">
+                <strong>Lower-risk example ↗</strong>
+                <span>Open the first demonstration case</span>
+            </a>
+
+            <a class="demo-link"
+               href="${appURL}/?example=1"
+               target="_blank" rel="noopener">
+                <strong>Average example ↗</strong>
+                <span>Inspect the prediction and factors</span>
+            </a>
+
+            <a class="demo-link"
+               href="${appURL}/?example=2"
+               target="_blank" rel="noopener">
+                <strong>Higher-risk example ↗</strong>
+                <span>Explore target-risk scenarios</span>
+            </a>
+
+        </div>
+
+        <div class="grid2">
+
+            <a class="demo-link"
+               href="${appURL}/?example=1&summary=1"
+               target="_blank" rel="noopener">
+                <strong>Plain-language summary ↗</strong>
+                <span>Ollama or template fallback</span>
+            </a>
+
+            <a class="demo-link"
+               href="${appURL}/#evidence"
+               target="_blank" rel="noopener">
+                <strong>Model evidence ↗</strong>
+                <span>Compare methods and patient groups</span>
+            </a>
+
+        </div>
+
+        <div class="card dark">
+            <h3>Demonstration sequence</h3>
+
+            <p class="muted" style="margin-top:.6cqw">
+                Input validation → Risk prediction →
+                Factor explanation → What-if sliders →
+                Target calculator → Summary → Evidence
+            </p>
+        </div>
+
+        <div class="callout warning">
+            The live application requires a running local backend.
+            Offline fallback: explain the workflow using this slide
+            and the target calculator preview.
+        </div>
+    `,
+
+    source: "Source: CardioLens application · DEMO.md · Local server: 127.0.0.1:8000",
+
+    notes: `We will now demonstrate the working application.
+
+Start with the average example and explain how patient information is entered and validated.
+
+Generate the ten-year risk estimate. Point out that Logistic Regression produces the numerical prediction.
+
+Show the factor explanation and describe how individual measurements move the model estimate relative to an average patient.
+
+Next, demonstrate the manual what-if sliders. Change an input and observe how the estimate responds.
+
+Now introduce the target risk calculator.
+
+Choose a hypothetical target from the available options. Allow the application to search for scenarios. Show the original risk, closest model estimate and changed inputs.
+
+Explain which inputs remain fixed. Demonstrate the comparison and apply the selected scenario.
+
+Where appropriate, demonstrate the opposite direction using another target or example patient. Only report values actually produced by the application.
+
+Next, request the plain-language summary. Explain that the language model communicates the prediction rather than calculating it.
+
+If Ollama is unavailable, acknowledge that the application is using its template fallback.
+
+Finally, open the evidence section to show the model comparison and subgroup results.
+
+Remind the audience that the example cases are for demonstration only.
+
+If the backend is unavailable, do not invent outputs. Return to the previous slide and explain the implemented workflow and limitations.`
+},
+
+/* ----------------------- SLIDE 17 ----------------------- */
+
+{
+    title: "Limitations and ethics",
+    section: "Critical evaluation",
+
+    html: `
+        ${heading(
+            "What our system cannot establish",
+            "A working prototype is not the same as a clinically validated medical tool."
+        )}
+
+        <div class="grid2">
+
+            <div class="card">
+                <h3>Dataset limitations</h3>
+                <p>
+                    Historical US population from the
+                    1950s–1960s. Results cannot be
+                    assumed to transfer to Hong Kong today.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Prediction uncertainty</h3>
+                <p>
+                    Moderate AUC around 0.69.
+                    Only 46–97 test events.
+                    Small differences are uncertain.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Experimental limitations</h3>
+                <p>
+                    Broader CVD baseline versus CHD outcome.
+                    LLM testing used a 300-patient subset
+                    and a 4-bit model.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Responsible use</h3>
+                <p>
+                    Uneven subgroup performance.
+                    What-if results show associations,
+                    not treatment effects.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="callout warning">
+            Academic prototype only. Not for clinical use,
+            diagnosis or treatment decisions.
+        </div>
+    `,
+
+    source: "Source: CardioLens · Experimental limitations and responsible AI assessment",
+
+    notes: `It is important to be clear about what this system can and cannot establish.
+
+First, the dataset is historical. It comes from an American population studied decades ago, and we cannot assume that its relationships are representative of contemporary Hong Kong patients.
+
+Second, discrimination is moderate. The leading methods achieve AUC values around 0.69, and the relatively small number of observed events creates uncertainty.
+
+Third, the baseline formula and our target do not describe exactly the same outcome. The BMI-based Framingham equation predicts general cardiovascular disease, while our dataset label concerns coronary heart disease.
+
+Fourth, the language model evaluation was restricted to a smaller patient subset and used a four-bit model. Different models, training configurations and larger samples could produce different results.
+
+Fifth, the patient-group findings show potentially important differences in performance. Further assessment is necessary before making any fairness claims.
+
+Finally, factor explanations and what-if scenarios describe how the statistical model responds to inputs. They cannot establish causal treatment effects.
+
+Even the plain-language summary may contain inaccuracies, so the language model should not be treated as an independent medical authority.
+
+Further work would require independent validation, appropriate calibration assessment, investigation of subgroup performance and evaluation of practical clinical utility.
+
+CardioLens is an academic prototype and should not be used for medical decisions.`
+},
+
+/* ----------------------- SLIDE 18 ----------------------- */
+
+{
+    title: "Conclusion",
+    section: "Key findings",
+
+    html: `
+        ${heading(
+            "Use simple ML to predict. Use the LLM to explain.",
+            "Our application architecture follows the evidence from our experiments."
+        )}
+
+        <div class="grid3">
+
+            <div class="card">
+                <div class="number">01</div>
+                <h3>Prediction</h3>
+
+                <p>
+                    No tested method demonstrated
+                    a clear advantage over Framingham
+                    on the public Framingham dataset.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="number">02</div>
+                <h3>Data quality</h3>
+
+                <p>
+                    Available measurements appear to
+                    constrain performance. Richer data
+                    may offer more opportunity.
+                </p>
+            </div>
+
+            <div class="card featured">
+                <div class="number">03</div>
+                <h3>Practical design</h3>
+
+                <p>
+                    Logistic Regression estimates risk.
+                    The LLM supports communication,
+                    not independent diagnosis.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="card dark center">
+            <h2 style="color:#99f6e4">
+                The right tool for the right task.
+            </h2>
+
+            <p class="muted" style="margin-top:.8cqw">
+                Predict → Explain → Explore → Validate
+            </p>
+        </div>
+
+        <p class="small muted center">
+            Academic prototype · Not for clinical use
+        </p>
+    `,
+
+    source: "Source: CardioLens · Main experimental results and additional analysis",
+
+    notes: `Let us return to our original question.
+
+Is AI really better than the formula doctors already use?
+
+On the public Framingham dataset, none of our tested AI methods demonstrated a clear improvement over the Framingham formula.
+
+Logistic Regression achieved the highest observed AUC in the shared comparison, but the difference was small.
+
+The zero-shot language model was weaker. Fine-tuning improved it, but did not demonstrate an advantage over simpler machine learning.
+
+Our additional analysis suggests that the available patient information constrains the results. Increasing the training sample within our dataset or adding all available measurements produced limited additional improvement.
+
+Recalibration also showed that a relatively simple adjustment could bring average predicted risk closer to the observed event rate without improving discrimination.
+
+Published research suggests that larger and richer clinical datasets may provide opportunities for further improvement.
+
+We therefore designed CardioLens around a separation of responsibilities.
+
+Logistic Regression calculates the numerical prediction. The application explains contributing factors and allows users to explore model-based scenarios. The language model helps communicate results in plain language.
+
+Our project demonstrates that choosing an appropriate method can be more valuable than choosing the most complex method.
+
+Our final recommendation for this prototype is simple: use machine learning to predict and the language model to explain.`
+},
+
+/* ----------------------- SLIDE 19 ----------------------- */
+
+{
+    title: "Questions",
+    section: "Discussion",
+    cover: true,
+
+    html: `
+        <div>
+            <span class="tag">
+                END OF PRESENTATION
+            </span>
+        </div>
+
+        <div class="cover-title">
+            Thank <span>you.</span>
+        </div>
+
+        <p class="cover-subtitle">
+            Questions &amp; discussion
+        </p>
+
+        ${pulse}
+
+        <div class="team">
+            BABA Karim &nbsp; · &nbsp;
+            WONG Chun Yan &nbsp; · &nbsp;
+            WONG Yau Wai &nbsp; · &nbsp;
+            ZHANG Yaohui
+        </div>
+
+        <div class="tags">
+            <span class="tag">Model comparison</span>
+            <span class="tag">Responsible AI</span>
+            <span class="tag">Target risk calculator</span>
+            <span class="tag">Future research</span>
+        </div>
+
+        <p class="small" style="color:#cbe1e9">
+            CardioLens is an academic prototype
+            and is not intended for clinical use.
+        </p>
+    `,
+
+    source: "CardioLens · UFCE3P-30-3 · AY26/27",
+
+    notes: `Thank you for listening to our presentation.
+
+We welcome questions about our experimental design, machine learning models, LLM fine-tuning, responsible AI considerations or application implementation.
+
+Possible questions and answers:
+
+Why did you choose Logistic Regression?
+It was computationally efficient and achieved competitive observed discrimination. It also supports straightforward factor explanations.
+
+Why not use the LLM directly for prediction?
+The zero-shot model performed worse, and fine-tuning did not demonstrate a clear advantage over simpler methods.
+
+Why are there different AUC values on different slides?
+The primary comparison uses 294 shared patients. The additional analysis uses the full test set of 636 patients.
+
+Is your calculator giving medical advice?
+No. It explores hypothetical model inputs and outputs. It does not demonstrate causal treatment effects.
+
+Can CardioLens be used in Hong Kong hospitals?
+No. Independent local validation and clinical evaluation would be required.
+
+What would you improve next?
+We would reproduce all additional experiments, obtain richer and more representative data, evaluate calibration across risk levels, investigate subgroup performance and assess clinical utility.
+
+What is your main contribution?
+We performed a controlled comparison of five approaches and built an application that separates prediction, explanation and scenario exploration.
+
+Use the overview shortcut G to return to any slide during questions.`
+}
+
+];
+
+/* ============================================================
+   RENDER SLIDES
+   ============================================================ */
+
+const deck = document.getElementById("deck");
+
+deck.innerHTML = slides.map((slide, index) => `
+
+    <section class="slide ${slide.cover ? "cover" : ""}"
+             data-index="${index}"
+             aria-label="Slide ${index + 1}: ${slide.title}"
+             aria-hidden="true">
+
+        <header class="slide-top">
+
+            <div class="brand">
+                ${logo}
+                CardioLens
+            </div>
+
+            <div class="section">
+                ${slide.section}
+            </div>
+
+            <div class="counter">
+                ${pad(index + 1)} / ${slides.length}
+            </div>
+
+        </header>
+
+        <div class="content">
+            ${slide.html}
+        </div>
+
+        <footer class="slide-bottom">
+            <div class="source">${slide.source}</div>
+            <div class="footer-label">UFCE3P-30-3</div>
+        </footer>
+
+    </section>
+
+`).join("");
+
+const slideElements = [...document.querySelectorAll(".slide")];
+
+/* ============================================================
+   SVG CHARTS
+   ============================================================ */
+
+let currentMetric = "auc";
+
+const metricDescriptions = {
+    auc: {
+        title: "ROC-AUC",
+        insight: "Highest observed AUC, but only slightly above Framingham at 0.684."
+    },
+    precision: {
+        title: "Precision",
+        insight: "The highest observed proportion of true event cases among positive predictions."
+    },
+    recall: {
+        title: "Recall",
+        insight: "The highest observed proportion of event cases identified at the selected threshold."
+    },
+    f1: {
+        title: "F1 score",
+        insight: "The highest observed balance between precision and recall."
+    }
+};
+
+function renderMetricChart(metric = "auc") {
+
+    currentMetric = metric;
+
+    const left = 212;
+    const width = 430;
+    const top = 42;
+    const bottom = 275;
+
+    const x = value => left + value * width;
+
+    let svg = `
+        <svg class="chart metric-chart"
+             viewBox="0 0 735 315"
+             role="img"
+             aria-label="${metricDescriptions[metric].title}
+                         comparison across five prediction methods">
+    `;
+
+    [0, .25, .5, .75, 1].forEach(tick => {
+        svg += `
+            <line x1="${x(tick)}" y1="${top - 14}"
+                  x2="${x(tick)}" y2="${bottom}"
+                  stroke="#dce7ed" stroke-width="1.2"/>
+            <text x="${x(tick)}" y="301"
+                  text-anchor="middle">
+                ${tick.toFixed(2)}
+            </text>`;
+    });
+
+    models.forEach((model, index) => {
+
+        const y = top + index * 47;
+        const value = model[metric];
+
+        svg += `
+            <text x="${left - 12}" y="${y + 19}"
+                  text-anchor="end"
+                  class="strong">
+                ${model.name}
+            </text>
+
+            <rect x="${left}" y="${y}"
+                  width="${width}" height="26"
+                  rx="5" fill="#e9f0f4"/>
+
+            <rect class="bar"
+                  x="${left}" y="${y}"
+                  width="${value * width}" height="26"
+                  rx="5" fill="${model.color}">
+                <title>
+                    ${model.name}: ${value.toFixed(3)}
+                </title>
+            </rect>
+
+            <text x="${x(value) + 9}" y="${y + 19}"
+                  class="strong">
+                ${value.toFixed(3)}
+            </text>
+        `;
+    });
+
+    if (metric === "auc") {
+        svg += `
+            <line x1="${x(.5)}" y1="25"
+                  x2="${x(.5)}" y2="${bottom}"
+                  stroke="#374f62"
+                  stroke-width="2"
+                  stroke-dasharray="6 5"/>
+
+            <text x="${x(.5)}" y="17"
+                  text-anchor="middle">
+                0.500 · Coin toss
+            </text>
+        `;
+    }
+
+    svg += "</svg>";
+
+    document.getElementById("metricChart").innerHTML = svg;
+
+    const winner = [...models].sort(
+        (a, b) => b[metric] - a[metric]
+    )[0];
+
+    document.getElementById("metricValue").textContent =
+        winner[metric].toFixed(3);
+
+    document.getElementById("metricWinner").textContent =
+        winner.name;
+
+    document.getElementById("metricInsight").textContent =
+        metricDescriptions[metric].insight;
+
+    document.querySelectorAll("[data-metric]").forEach(button => {
+        const selected = button.dataset.metric === metric;
+        button.classList.toggle("selected", selected);
+        button.setAttribute("aria-pressed", String(selected));
+    });
+}
+
+function renderIntervalChart() {
+
+    const x = value => 220 + (value - .62) / .15 * 410;
+
+    let svg = `
+        <svg class="chart interval-chart"
+             viewBox="0 0 750 285"
+             role="img"
+             aria-label="AUC estimates and reported 95 percent ranges">
+    `;
+
+    [.64, .66, .68, .70, .72, .74, .76].forEach(tick => {
+        svg += `
+            <line x1="${x(tick)}" y1="22"
+                  x2="${x(tick)}" y2="242"
+                  stroke="#dce7ed"/>
+
+            <text x="${x(tick)}" y="269"
+                  text-anchor="middle">
+                ${tick.toFixed(2)}
+            </text>
+        `;
+    });
+
+    intervalData.forEach(([name, auc, low, high], index) => {
+
+        const y = 40 + index * 55;
+        const color = index < 2 ? "#2563a8" : "#0f766e";
+
+        svg += `
+            <text x="201" y="${y + 6}"
+                  text-anchor="end" class="strong">
+                ${name}
+            </text>
+
+            <line x1="${x(low)}" y1="${y}"
+                  x2="${x(high)}" y2="${y}"
+                  stroke="${color}"
+                  stroke-width="4"
+                  stroke-linecap="round"/>
+
+            <line x1="${x(low)}" y1="${y - 8}"
+                  x2="${x(low)}" y2="${y + 8}"
+                  stroke="${color}" stroke-width="2"/>
+
+            <line x1="${x(high)}" y1="${y - 8}"
+                  x2="${x(high)}" y2="${y + 8}"
+                  stroke="${color}" stroke-width="2"/>
+
+            <circle cx="${x(auc)}" cy="${y}"
+                    r="8" fill="${color}">
+                <title>
+                    ${name}: ${auc.toFixed(3)}
+                    (${low.toFixed(3)}–${high.toFixed(3)})
+                </title>
+            </circle>
+
+            <text x="650" y="${y + 6}" class="strong">
+                ${auc.toFixed(3)}
+            </text>
+
+            <text x="${x(auc)}" y="${y + 24}"
+                  text-anchor="middle"
+                  style="font-size:14px">
+                ${low.toFixed(3)}–${high.toFixed(3)}
+            </text>
+        `;
+    });
+
+    svg += "</svg>";
+
+    document.getElementById("intervalChart").innerHTML = svg;
+}
+
+function renderLearningChart() {
+
+    const x = value => 90 + (value - 296) / (2966 - 296) * 560;
+    const y = value => 280 - (value - .66) / .045 * 230;
+
+    let svg = `
+        <svg class="chart learning-chart"
+             viewBox="0 0 740 360"
+             role="img"
+             aria-label="Learning curve from 296 to 2966 training patients">
+    `;
+
+    [.66, .67, .68, .69, .70].forEach(tick => {
+        svg += `
+            <line x1="80" y1="${y(tick)}"
+                  x2="675" y2="${y(tick)}"
+                  stroke="#dbe6eb"/>
+
+            <text x="66" y="${y(tick) + 6}"
+                  text-anchor="end">
+                ${tick.toFixed(2)}
+            </text>
+        `;
+    });
+
+    svg += `
+        <text x="18" y="22" class="strong">Test AUC</text>
+
+        <line x1="80" y1="${y(.695)}"
+              x2="675" y2="${y(.695)}"
+              stroke="#2563a8"
+              stroke-width="2.5"
+              stroke-dasharray="8 6"/>
+
+        <text x="675" y="22"
+              text-anchor="end"
+              style="fill:#2563a8;font-weight:650">
+            Framingham reference: 0.695
+        </text>
+
+        <polyline points="${
+            learningData.map(([n, auc]) =>
+                `${x(n)},${y(auc)}`
+            ).join(" ")
+        }" fill="none" stroke="#0f766e"
+           stroke-width="5"
+           stroke-linecap="round"
+           stroke-linejoin="round"/>
+    `;
+
+    learningData.forEach(([n, auc], index) => {
+
+        const offset = index === 2 ? 29 : -17;
+
+        svg += `
+            <circle cx="${x(n)}" cy="${y(auc)}"
+                    r="8" fill="#0f766e"
+                    stroke="white" stroke-width="3">
+                <title>
+                    ${n.toLocaleString("en-US")} patients:
+                    ${auc.toFixed(3)} AUC
+                </title>
+            </circle>
+
+            <text x="${x(n)}" y="${y(auc) + offset}"
+                  text-anchor="middle" class="strong">
+                ${auc.toFixed(3)}
+            </text>
+
+            <text x="${x(n)}" y="310"
+                  text-anchor="middle">
+                ${n.toLocaleString("en-US")}
+            </text>
+        `;
+    });
+
+    svg += `
+        <text x="375" y="348"
+              text-anchor="middle" class="strong">
+            Training patients
+        </text>
+        </svg>
+    `;
+
+    document.getElementById("learningChart").innerHTML = svg;
+}
+
+function renderFeatureChart() {
+
+    document.getElementById("featureChart").innerHTML = `
+
+        <h3>Logistic Regression · Test AUC</h3>
+
+        ${featureData.map(([name, value], index) => `
+            <div class="progress-row">
+
+                <span>${name}</span>
+
+                <div class="track">
+                    <div class="fill ${index === 1 ? "blue" :
+                        index === 0 ? "slate" : ""}"
+                        style="width:${value * 100}%">
+                    </div>
+                </div>
+
+                <strong>${value.toFixed(3)}</strong>
+
+            </div>
+        `).join("")}
+
+        <div class="divider"></div>
+
+        <p class="small muted">
+            Measurements: 2 → 7 → 10 → 15.
+            Bars use the full 0–1 AUC scale.
+        </p>
+    `;
+}
+
+renderMetricChart();
+renderIntervalChart();
+renderLearningChart();
+renderFeatureChart();
+
+/* ============================================================
+   INTERACTIVE CHART AND CALCULATOR CONTROLS
+   ============================================================ */
+
+document.querySelectorAll("[data-metric]").forEach(button => {
+    button.addEventListener("click", () => {
+        renderMetricChart(button.dataset.metric);
+    });
+});
+
+/* ============================================================
+   CARDIOLENS V2.1
+   INTERACTIVE COUNTERFACTUAL WORKFLOW PREVIEW
+
+   Presentation-only animation.
+   No medical predictions are generated here.
+   ============================================================ */
+
+(function initialiseTargetCalculatorV21() {
+
+    const calculator =
+        document.getElementById("targetCalculatorV21");
+
+    if (!calculator) {
+        return;
+    }
+
+    const targetButtons = [
+        ...calculator.querySelectorAll("[data-target]")
+    ];
+
+    const workflowButtons = [
+        ...calculator.querySelectorAll("[data-stage]")
+    ];
+
+    const selectedRisk =
+        document.getElementById("selectedRiskV21");
+
+    const demoButton =
+        document.getElementById("demonstrateSearchV21");
+
+    const workflowProgress =
+        document.getElementById("workflowProgressV21");
+
+    const workflowText =
+        document.getElementById("workflowTextV21");
+
+    const workflowIcon =
+        document.getElementById("workflowIconV21");
+
+    const parentSlide = calculator.closest(".slide");
+
+    let selectedTarget = "10";
+    let activeStage = 0;
+    let isPlaying = false;
+    let demonstrationTimer = null;
+
+    /*
+       These durations control the presentation animation only.
+       They do not represent actual model search performance.
+    */
+
+    const stageDelays = [
+        1800,
+        3500,
+        2800
+    ];
+
+    function getWorkflowStages() {
+
+        return [
+
+            {
+                icon: "◎",
+
+                message:
+                    `Select a hypothetical ${selectedTarget}% ` +
+                    `target. The search direction depends on ` +
+                    `the original model prediction.`
+            },
+
+            {
+                icon: "⇄",
+
+                message:
+                    `Explore combinations of systolic BP, ` +
+                    `cholesterol, BMI and smoking to approach ` +
+                    `${selectedTarget}%. Age and sex remain fixed.`
+            },
+
+            {
+                icon: "≋",
+
+                message:
+                    `Compare candidate ML predictions with ` +
+                    `${selectedTarget}%. Identify the closest ` +
+                    `scenario and show the difference from the original.`
+            },
+
+            {
+                icon: "✓",
+
+                message:
+                    `The live app allows the user to apply the ` +
+                    `closest hypothetical scenario to the form ` +
+                    `and explore the updated model prediction.`
+            }
+
+        ];
+    }
+
+    /* ---------- Update target selection ---------- */
+
+    function updateTargetButtons() {
+
+        targetButtons.forEach(button => {
+
+            const selected =
+                button.dataset.target === selectedTarget;
+
+            button.classList.toggle("selected", selected);
+
+            button.setAttribute(
+                "aria-pressed",
+                String(selected)
+            );
+        });
+
+        selectedRisk.textContent = `${selectedTarget}%`;
+    }
+
+    /* ---------- Update workflow visualisation ---------- */
+
+    function displayStage(stage) {
+
+        activeStage = Math.max(
+            0,
+            Math.min(workflowButtons.length - 1, stage)
+        );
+
+        const stages = getWorkflowStages();
+        const current = stages[activeStage];
+
+        workflowButtons.forEach((button, index) => {
+
+            const isCurrent = index === activeStage;
+            const isCompleted = index < activeStage;
+
+            button.classList.toggle("current", isCurrent);
+
+            button.classList.toggle("completed", isCompleted);
+
+            button.setAttribute(
+                "aria-pressed",
+                String(isCurrent)
+            );
+
+            if (isCurrent) {
+                button.setAttribute("aria-current", "step");
+            } else {
+                button.removeAttribute("aria-current");
+            }
+
+            const number =
+                button.querySelector(".workflow-number");
+
+            number.textContent = isCompleted
+                ? "✓"
+                : String(index + 1).padStart(2, "0");
+        });
+
+        workflowProgress.style.width =
+            `${((activeStage + 1) / workflowButtons.length) * 100}%`;
+
+        workflowText.textContent = current.message;
+
+        workflowIcon.textContent = current.icon;
+
+        /*
+           Animate only the adjustable inputs during the
+           scenario search stage.
+        */
+
+        calculator.classList.toggle(
+            "searching",
+            activeStage === 1
+        );
+
+        calculator.dataset.stage = String(activeStage);
+    }
+
+    /* ---------- Stop automatic demonstration ---------- */
+
+    function stopDemonstration() {
+
+        if (demonstrationTimer !== null) {
+
+            window.clearTimeout(demonstrationTimer);
+
+            demonstrationTimer = null;
+        }
+
+        isPlaying = false;
+
+        demoButton.textContent =
+            activeStage === workflowButtons.length - 1
+                ? "↻ Replay demonstration"
+                : "▶ Demonstrate search";
+
+        demoButton.setAttribute("aria-pressed", "false");
+    }
+
+    /* ---------- Play automatic workflow ---------- */
+
+    function playDemonstration() {
+
+        stopDemonstration();
+
+        isPlaying = true;
+
+        demoButton.textContent = "Ⅱ Pause demonstration";
+
+        demoButton.setAttribute("aria-pressed", "true");
+
+        displayStage(0);
+
+        function advanceStage() {
+
+            if (!isPlaying) {
+                return;
+            }
+
+            if (!parentSlide.classList.contains("active")) {
+
+                stopDemonstration();
+
+                return;
+            }
+
+            if (activeStage < workflowButtons.length - 1) {
+
+                displayStage(activeStage + 1);
+            }
+
+            if (activeStage === workflowButtons.length - 1) {
+
+                stopDemonstration();
+
+                return;
+            }
+
+            demonstrationTimer = window.setTimeout(
+                advanceStage,
+                stageDelays[activeStage]
+            );
+        }
+
+        demonstrationTimer = window.setTimeout(
+            advanceStage,
+            stageDelays[0]
+        );
+    }
+
+    /* ---------- Target selection events ---------- */
+
+    targetButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            stopDemonstration();
+
+            selectedTarget = button.dataset.target;
+
+            updateTargetButtons();
+
+            displayStage(0);
+
+            demoButton.textContent = "▶ Demonstrate search";
+        });
+    });
+
+    /* ---------- Manual workflow explanation ---------- */
+
+    workflowButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            stopDemonstration();
+
+            const selectedStage = Number(
+                button.dataset.stage
+            );
+
+            displayStage(selectedStage);
+
+            demoButton.textContent =
+                selectedStage === workflowButtons.length - 1
+                    ? "↻ Replay demonstration"
+                    : "▶ Demonstrate search";
+        });
+    });
+
+    /* ---------- Demonstration button ---------- */
+
+    demoButton.addEventListener("click", () => {
+
+        if (isPlaying) {
+
+            stopDemonstration();
+
+            calculator.classList.remove("searching");
+
+            demoButton.textContent =
+                "▶ Restart demonstration";
+
+            return;
+        }
+
+        playDemonstration();
+    });
+
+    /* ---------- Stop animation when leaving Slide 15 ---------- */
+
+    const slideObserver = new MutationObserver(() => {
+
+        if (!parentSlide.classList.contains("active")) {
+
+            stopDemonstration();
+
+            displayStage(0);
+
+            demoButton.textContent = "▶ Demonstrate search";
+        }
+    });
+
+    slideObserver.observe(parentSlide, {
+        attributes: true,
+        attributeFilter: ["class"]
+    });
+
+    /* ---------- Stop automatic playback before PDF export ---------- */
+
+    window.addEventListener("beforeprint", () => {
+
+        stopDemonstration();
+
+        displayStage(0);
+
+        demoButton.textContent = "▶ Demonstrate search";
+    });
+
+    /* ---------- Initial state ---------- */
+
+    updateTargetButtons();
+
+    displayStage(0);
+
+    demoButton.setAttribute("aria-pressed", "false");
+
+})();
+
+/* ============================================================
+   PRESENTATION NAVIGATION
+   ============================================================ */
+
+const progress = document.getElementById("progress");
+const pageNumber = document.getElementById("pageNumber");
+
+const notesOverlay = document.getElementById("notesOverlay");
+const overviewOverlay = document.getElementById("overviewOverlay");
+
+let currentSlide = 0;
+
+progress.innerHTML = slides.map((slide, index) => `
+    <button class="progress-step"
+            data-go="${index}"
+            title="${index + 1}. ${slide.title}"
+            aria-label="Go to slide ${index + 1}">
+    </button>
+`).join("");
+
+document.getElementById("overviewGrid").innerHTML =
+    slides.map((slide, index) => `
+        <button class="overview-item" data-go="${index}">
+            <span>${pad(index + 1)}</span>
+            ${slide.title}
+        </button>
+    `).join("");
+
+function updateNotes() {
+    document.getElementById("notesTitle").textContent =
+        `Slide ${currentSlide + 1} — ${slides[currentSlide].title}`;
+
+    document.getElementById("notesText").textContent =
+        slides[currentSlide].notes;
+
+    notesOverlay.querySelector(".panel").scrollTop = 0;
+}
+
+function goTo(index) {
+
+    currentSlide = Math.max(
+        0,
+        Math.min(slides.length - 1, index)
+    );
+
+    slideElements.forEach((element, i) => {
+        const active = i === currentSlide;
+
+        element.classList.toggle("active", active);
+        element.setAttribute("aria-hidden", String(!active));
+    });
+
+    pageNumber.textContent =
+        `${pad(currentSlide + 1)} / ${slides.length}`;
+
+    document.getElementById("prevButton").disabled =
+        currentSlide === 0;
+
+    document.getElementById("nextButton").disabled =
+        currentSlide === slides.length - 1;
+
+    document.querySelectorAll(".progress-step")
+        .forEach((step, i) => {
+
+            step.classList.toggle("visited", i < currentSlide);
+            step.classList.toggle("current", i === currentSlide);
+
+            if (i === currentSlide) {
+                step.setAttribute("aria-current", "step");
+            } else {
+                step.removeAttribute("aria-current");
+            }
+        });
+
+    document.querySelectorAll(".overview-item")
+        .forEach((item, i) => {
+            item.classList.toggle("current", i === currentSlide);
+        });
+
+    document.title =
+        `${pad(currentSlide + 1)} · ` +
+        `${slides[currentSlide].title} | CardioLens`;
+
+    if (!notesOverlay.hidden) {
+        updateNotes();
+    }
+
+    if (currentSlide === 6) {
+        renderMetricChart(currentMetric);
+    }
+}
+
+function next() {
+    goTo(currentSlide + 1);
+}
+
+function previous() {
+    goTo(currentSlide - 1);
+}
+
+function closeOverlays() {
+    notesOverlay.hidden = true;
+    overviewOverlay.hidden = true;
+}
+
+function toggleNotes() {
+    const open = notesOverlay.hidden;
+
+    closeOverlays();
+
+    if (open) {
+        updateNotes();
+        notesOverlay.hidden = false;
+    }
+}
+
+function toggleOverview() {
+    const open = overviewOverlay.hidden;
+
+    closeOverlays();
+
+    if (open) {
+        overviewOverlay.hidden = false;
+
+        const active =
+            overviewOverlay.querySelector(".current");
+
+        if (active) {
+            active.scrollIntoView({block: "nearest"});
+        }
+    }
+}
+
+async function toggleFullscreen() {
+    try {
+        if (!document.fullscreenElement) {
+            if (document.documentElement.requestFullscreen) {
+                await document.documentElement.requestFullscreen();
+            } else {
+                alert("Use your browser's full-screen shortcut.");
+            }
+        } else {
+            await document.exitFullscreen();
+        }
+    } catch {
+        alert("Full screen unavailable. Try pressing F11.");
+    }
+}
+
+document.querySelectorAll("[data-go]").forEach(button => {
+    button.addEventListener("click", () => {
+        closeOverlays();
+        goTo(Number(button.dataset.go));
+        button.blur();
+    });
+});
+
+document.querySelectorAll("[data-close]").forEach(button => {
+    button.addEventListener("click", closeOverlays);
+});
+
+[notesOverlay, overviewOverlay].forEach(overlay => {
+    overlay.addEventListener("click", event => {
+        if (event.target === overlay) {
+            closeOverlays();
+        }
+    });
+});
+
+document.getElementById("prevButton")
+    .addEventListener("click", previous);
+
+document.getElementById("nextButton")
+    .addEventListener("click", next);
+
+document.getElementById("notesButton")
+    .addEventListener("click", toggleNotes);
+
+document.getElementById("overviewButton")
+    .addEventListener("click", toggleOverview);
+
+document.getElementById("fullscreenButton")
+    .addEventListener("click", toggleFullscreen);
+
+document.getElementById("printButton")
+    .addEventListener("click", () => window.print());
+
+document.addEventListener("fullscreenchange", () => {
+    document.getElementById("fullscreenButton").textContent =
+        document.fullscreenElement ?
+        "Exit full screen · F" :
+        "Full screen · F";
+});
+
+/* ============================================================
+   PRESENTATION TIMER
+   ============================================================ */
+
+const timerDisplay = document.getElementById("timer");
+
+let timerStarted = null;
+let elapsed = 0;
+
+function updateTimer() {
+
+    const duration =
+        elapsed + (timerStarted === null ?
+            0 : Date.now() - timerStarted);
+
+    const totalSeconds = Math.floor(duration / 1000);
+
+    timerDisplay.textContent =
+        `${pad(Math.floor(totalSeconds / 60))}:` +
+        `${pad(totalSeconds % 60)}`;
+}
+
+function toggleTimer() {
+
+    if (timerStarted === null) {
+        timerStarted = Date.now();
+        timerDisplay.hidden = false;
+
+        document.getElementById("timerButton").textContent =
+            "Pause · T";
+    } else {
+        elapsed += Date.now() - timerStarted;
+        timerStarted = null;
+
+        document.getElementById("timerButton").textContent =
+            "Resume · T";
+    }
+
+    updateTimer();
+}
+
+function resetTimer() {
+    timerStarted = null;
+    elapsed = 0;
+    timerDisplay.hidden = true;
+
+    document.getElementById("timerButton").textContent =
+        "Timer · T";
+
+    updateTimer();
+}
+
+document.getElementById("timerButton")
+    .addEventListener("click", toggleTimer);
+
+setInterval(updateTimer, 500);
+
+/* ============================================================
+   KEYBOARD SHORTCUTS
+   ============================================================ */
+
+document.addEventListener("keydown", event => {
+
+    if (event.ctrlKey || event.metaKey || event.altKey) {
+        return;
+    }
+
+    if (event.target.matches("input, textarea, select")) {
+        return;
+    }
+
+    const key = event.key.toLowerCase();
+
+    if (event.repeat && ["f","n","g","t","r"].includes(key)) {
+        return;
+    }
+
+    if (key === "escape") {
+        closeOverlays();
+        return;
+    }
+
+    if (key === "g") {
+        event.preventDefault();
+        toggleOverview();
+        return;
+    }
+
+    if (key === "n") {
+        event.preventDefault();
+        toggleNotes();
+        return;
+    }
+
+    if (!overviewOverlay.hidden) {
+        return;
+    }
+
+    switch (key) {
+
+        case "arrowright":
+        case "arrowdown":
+        case "pagedown":
+            event.preventDefault();
+            next();
+            break;
+
+        case " ":
+            if (event.target.matches("button,a")) {
+                return;
+            }
+
+            event.preventDefault();
+            next();
+            break;
+
+        case "arrowleft":
+        case "arrowup":
+        case "pageup":
+            event.preventDefault();
+            previous();
+            break;
+
+        case "home":
+            event.preventDefault();
+            goTo(0);
+            break;
+
+        case "end":
+            event.preventDefault();
+            goTo(slides.length - 1);
+            break;
+
+        case "f":
+            event.preventDefault();
+            toggleFullscreen();
+            break;
+
+        case "t":
+            event.preventDefault();
+            toggleTimer();
+            break;
+
+        case "r":
+            if (event.shiftKey) {
+                event.preventDefault();
+                resetTimer();
+            }
+            break;
+    }
+});
+
+/* ============================================================
+   TOUCH NAVIGATION
+   ============================================================ */
+
+let touchStartX = null;
+let touchStartY = null;
+
+deck.addEventListener("touchstart", event => {
+
+    if (event.target.closest("button,a")) {
+        return;
+    }
+
+    touchStartX = event.changedTouches[0].clientX;
+    touchStartY = event.changedTouches[0].clientY;
+
+}, {passive: true});
+
+deck.addEventListener("touchend", event => {
+
+    if (touchStartX === null || touchStartY === null) {
+        return;
+    }
+
+    const dx = event.changedTouches[0].clientX - touchStartX;
+    const dy = event.changedTouches[0].clientY - touchStartY;
+
+    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy)) {
+        dx < 0 ? next() : previous();
+    }
+
+    touchStartX = null;
+    touchStartY = null;
+
+}, {passive: true});
+
+/* ============================================================
+   INITIALISE
+   ============================================================ */
+
+goTo(0);
+
+</script>
+
+</body>
+</html>
