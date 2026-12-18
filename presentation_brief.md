@@ -122,10 +122,9 @@ of overfitting or of a small, noisy validation set.
 
 ## 7. New experiments run in this session (not yet in the repository)
 
-These 3 tests ran on the laptop with the project's `.venv`. Scripts are temporary at
-`/tmp/claude-1000/s/238885749705/scratchpad/` (`hybrid_test.py`, `learning_curve.py`,
-`feature_test.py`). They are **not** committed. If the deck shows them, label them as
-"additional analysis". Ask the team to add them to the repository before the presentation.
+These 3 tests are in `src/additional_analysis.py`. Run `python src/additional_analysis.py`
+(laptop, under 1 minute). Results: `results/additional/recalibration_hybrid.csv`,
+`learning_curve.csv` and `feature_sets.csv`. Label them as "additional analysis".
 
 ### 7.1 Hybrid and recalibration (full test set, 636 patients, 97 events)
 

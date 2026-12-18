@@ -605,6 +605,10 @@ tr.highlight {
     height: 20cqw;
 }
 
+.threshold-chart { height: 23cqw; }
+.compact-table td { padding: .62cqw .85cqw; }
+.split-detail { font-size: 1.02cqw; line-height: 1.35; font-weight: 400; color: var(--muted); }
+
 .progress-row {
     display: grid;
     grid-template-columns: 16cqw 1fr 5.5cqw;
@@ -717,458 +721,35 @@ tr.highlight {
     color: var(--muted);
 }
 
-/* ============================================================
-   CARDIOLENS V2.1 — INTERACTIVE TARGET RISK CALCULATOR
-   Slide 15 only
-   ============================================================ */
+/* ---------- Small helpers ---------- */
 
-.target-v21 {
-    display: flex;
-    flex-direction: column;
-    gap: .85cqw;
+.gap {
+    margin-top: .8cqw;
 }
 
-.target-v21 .card {
-    padding: 1.15cqw 1.35cqw;
-}
-
-.target-v21 .grid2 {
-    gap: 1.1cqw;
-}
-
-.target-v21 .targets {
-    margin: .7cqw 0;
-    gap: .65cqw;
-}
-
-.target-v21 .target {
-    padding: .65cqw;
-    font-size: 1.8cqw;
-    border-radius: .65cqw;
-    transition:
-        background .2s ease,
-        color .2s ease,
-        border-color .2s ease,
-        transform .2s ease;
-}
-
-.target-v21 .target:hover {
-    transform: translateY(-2px);
-}
-
-.target-v21 .target.selected {
-    box-shadow: 0 .3cqw .7cqw rgba(15,118,110,.18);
-}
-
-.target-v21 .target-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: .5cqw;
-    margin-bottom: .65cqw;
-}
-
-.target-v21 .target-heading h3 {
-    margin: 0;
-}
-
-.target-v21 .target-heading .tag {
-    font-size: .86cqw;
-}
-
-/* ---------- Risk relationship ---------- */
-
-.target-v21 .risk-relationship {
-    display: grid;
-    grid-template-columns: 1fr .65fr 1fr;
-    gap: .65cqw;
-    align-items: center;
-    background: #edf5f7;
-    padding: .75cqw;
-    border-radius: .75cqw;
-    margin: .65cqw 0;
-    border: 1px solid #dbe9ed;
-}
-
-.target-v21 .risk-side {
+.target {
     text-align: center;
 }
 
-.target-v21 .risk-caption {
-    font-size: .93cqw;
-    font-weight: 600;
-    color: var(--muted);
-    margin-bottom: .25cqw;
-}
-
-.target-v21 .risk-original {
-    color: var(--slate);
-    font-size: 1.22cqw;
-    font-weight: 750;
-    line-height: 1.25;
-}
-
-.target-v21 .risk-selected {
-    color: var(--teal);
-    font-size: 2.4cqw;
-    font-weight: 800;
-    letter-spacing: -.05em;
-    line-height: 1.05;
-}
-
-.target-v21 .risk-arrow {
-    font-size: 2.25cqw;
-    color: var(--teal);
-    font-weight: 750;
-    text-align: center;
-    line-height: 1;
-}
-
-.target-v21 .risk-arrow-label {
-    display: block;
-    font-size: .75cqw;
-    color: var(--muted);
-    font-weight: 600;
-    margin-top: .3cqw;
-}
-
-.target-v21.searching .risk-arrow-icon {
-    display: inline-block;
-    animation: bidirectionalMove 1.2s ease-in-out infinite;
-}
-
-@keyframes bidirectionalMove {
-    0%, 100% {
-        transform: translateX(0);
-    }
-
-    25% {
-        transform: translateX(-.4cqw);
-    }
-
-    75% {
-        transform: translateX(.4cqw);
-    }
-}
-
-/* ---------- Action buttons ---------- */
-
-.target-v21 .calculator-actions {
-    display: grid;
-    grid-template-columns: 1.1fr 1fr;
-    gap: .65cqw;
-    margin-top: .75cqw;
-}
-
-.target-v21 .search-demo-button,
-.target-v21 .open-calculator-button {
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    gap: .35cqw;
-    font-weight: 700;
-    font-size: 1cqw;
-    border-radius: .6cqw;
-    padding: .8cqw .4cqw;
-    text-decoration: none;
-    transition:
-        background .2s ease,
-        transform .2s ease,
-        box-shadow .2s ease;
-}
-
-.target-v21 .search-demo-button {
-    background: var(--teal);
-    border: 1px solid var(--teal);
-    color: white;
-}
-
-.target-v21 .search-demo-button:hover {
-    background: var(--teal-dark);
-    transform: translateY(-2px);
-    box-shadow: 0 .3cqw .7cqw rgba(15,118,110,.18);
-}
-
-.target-v21 .open-calculator-button {
-    border: 1px solid #a8cdc8;
-    color: var(--teal-dark);
-    background: white;
-}
-
-.target-v21 .open-calculator-button:hover {
-    background: var(--teal-light);
-    transform: translateY(-2px);
-    text-decoration: none;
-}
-
-/* ---------- Adjustable inputs ---------- */
-
-.target-v21 .factor-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: .6cqw;
-    margin: .55cqw 0 .75cqw;
-}
-
-.target-v21 .factor-item {
-    padding: .68cqw .75cqw;
-    background: #e9f6f3;
-    border: 1px solid #c7e7df;
-    border-radius: .6cqw;
-    display: flex;
-    align-items: center;
-    gap: .6cqw;
-    color: var(--teal-dark);
-    font-weight: 650;
-    font-size: 1.08cqw;
-    position: relative;
-    overflow: hidden;
-    transition:
-        background .25s ease,
-        border-color .25s ease;
-}
-
-.target-v21 .factor-icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.35cqw;
-    font-weight: 800;
-    color: var(--teal);
-    line-height: 1;
-}
-
-.target-v21 .factor-item.fixed {
-    background: #edf2f8;
-    border-color: #d6e2ee;
-    color: #34546d;
-}
-
-.target-v21 .lock-icon {
-    width: 1.1cqw;
-    height: 1.1cqw;
-    color: #56748c;
-    flex-shrink: 0;
-}
-
-.target-v21 .factor-group-label {
-    font-size: 1.05cqw;
-    color: var(--muted);
-    font-weight: 700;
-    margin-top: .35cqw;
-}
-
-.target-v21.searching .factor-item.adjustable {
-    border-color: #4eb8a9;
-    background: #d5f4ed;
-}
-
-.target-v21.searching .factor-item.adjustable::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        110deg,
-        transparent 25%,
-        rgba(255,255,255,.75) 50%,
-        transparent 75%
-    );
-    transform: translateX(-100%);
-    animation: scanFactor 1.1s ease-in-out infinite;
-}
-
-.target-v21.searching .factor-item.adjustable:nth-child(2)::after {
-    animation-delay: .15s;
-}
-
-.target-v21.searching .factor-item.adjustable:nth-child(3)::after {
-    animation-delay: .3s;
-}
-
-.target-v21.searching .factor-item.adjustable:nth-child(4)::after {
-    animation-delay: .45s;
-}
-
-@keyframes scanFactor {
-    from {
-        transform: translateX(-100%);
-    }
-
-    to {
-        transform: translateX(100%);
-    }
-}
-
-.target-v21.searching .factor-item.adjustable .factor-icon {
-    animation: factorMove .75s ease-in-out infinite;
-}
-
-@keyframes factorMove {
-    0%, 100% {
-        transform: translateY(-2px);
-    }
-
-    50% {
-        transform: translateY(2px);
-    }
-}
-
-/* ---------- Technical information ---------- */
-
-.target-v21 .technical-details {
+.chips {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: .45cqw;
+    gap: .6cqw;
     margin-top: .6cqw;
 }
 
-.target-v21 .technical-details .tag {
-    font-size: .87cqw;
-    padding: .32cqw .6cqw;
-}
-
-/* ---------- Interactive workflow ---------- */
-
-.target-v21 .workflow-v21 {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: .65cqw;
-}
-
-.target-v21 .workflow-step {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: .7cqw;
-    padding: .7cqw .8cqw;
-    min-width: 0;
-    border: 1px solid #d6e4ea;
-    background: #edf3f6;
-    border-radius: .7cqw;
+.chip {
+    padding: .5cqw 1cqw;
+    border-radius: 100px;
+    background: #edf2f8;
     color: var(--slate);
-    font-size: 1.07cqw;
-    font-weight: 700;
-    text-align: left;
-    transition: all .25s ease;
+    font-size: 1.2cqw;
+    font-weight: 650;
 }
 
-.target-v21 .workflow-step:hover {
-    border-color: var(--teal);
-    transform: translateY(-2px);
-}
-
-.target-v21 .workflow-number {
-    width: 1.8cqw;
-    height: 1.8cqw;
-    display: inline-flex;
-    justify-content: center;
-    align-items: center;
-    border-radius: 50%;
-    background: white;
-    font-weight: 750;
-    font-size: .96cqw;
-    color: var(--muted);
-    flex-shrink: 0;
-}
-
-.target-v21 .workflow-step.current {
-    background: var(--teal);
-    color: white;
-    border-color: var(--teal);
-    box-shadow: 0 .3cqw .75cqw rgba(15,118,110,.15);
-}
-
-.target-v21 .workflow-step.current .workflow-number {
-    background: white;
+.chip.on {
+    background: var(--teal-light);
     color: var(--teal-dark);
-}
-
-.target-v21 .workflow-step.completed {
-    background: #d9f4ef;
-    border-color: #a7dcd3;
-    color: var(--teal-dark);
-}
-
-.target-v21 .workflow-step.completed .workflow-number {
-    background: var(--teal);
-    color: white;
-}
-
-.target-v21 .workflow-track {
-    height: .38cqw;
-    background: #dce8ec;
-    border-radius: 100px;
-    overflow: hidden;
-}
-
-.target-v21 .workflow-progress {
-    width: 25%;
-    height: 100%;
-    background: var(--teal);
-    border-radius: 100px;
-    transition: width .65s ease;
-}
-
-.target-v21 .workflow-description {
-    background: #e4f5f1;
-    border: 1px solid #c7e8df;
-    border-radius: .65cqw;
-    display: flex;
-    align-items: center;
-    gap: .85cqw;
-    padding: .65cqw .9cqw;
-    min-height: 3.65cqw;
-}
-
-.target-v21 .workflow-description-icon {
-    font-size: 1.5cqw;
-    font-weight: 800;
-    color: var(--teal);
-    flex-shrink: 0;
-}
-
-.target-v21 .workflow-description-text {
-    color: var(--teal-dark);
-    font-weight: 600;
-    font-size: 1.08cqw;
-    line-height: 1.4;
-}
-
-.target-v21 .preview-disclaimer {
-    color: var(--muted);
-    font-size: .98cqw;
-    line-height: 1.35;
-    text-align: center;
-}
-
-.target-v21 .preview-disclaimer strong {
-    color: var(--teal-dark);
-}
-
-/* ---------- Reduced motion and PDF ---------- */
-
-@media (prefers-reduced-motion: reduce) {
-    .target-v21 *,
-    .target-v21 *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-}
-
-@media print {
-    .target-v21 *,
-    .target-v21 *::after {
-        animation: none !important;
-        transition: none !important;
-    }
-
-    .target-v21 .search-demo-button,
-    .target-v21 .open-calculator-button {
-        box-shadow: none;
-    }
 }
 
 /* ---------- Navigation ---------- */
@@ -1445,7 +1026,7 @@ tr.highlight {
         ← Previous
     </button>
 
-    <span id="pageNumber" aria-live="polite">01 / 19</span>
+    <span id="pageNumber" aria-live="polite">01 / 20</span>
 
     <div id="progress" aria-label="Slide navigation"></div>
 
@@ -1580,7 +1161,12 @@ const learningData = [
     [296, .667],
     [741, .689],
     [1483, .695],
+    [2224, .696],
     [2966, .697]
+];
+
+const thresholdData = [
+    [.5, .183], [.4, .309], [.3, .357], [.2, .432], [.1, .361]
 ];
 
 const featureData = [
@@ -1630,7 +1216,7 @@ const refs = {
     ada: "https://arxiv.org/html/2505.24655v1",
     weng: "https://doi.org/10.1371/journal.pone.0174944",
     hk: "https://www.hkmj.org/system/files/hkmj1804sp4p8.pdf",
-    crisps: "https://pubmed.ncbi.nlm.nih.gov/26350809/",
+    crisps: "https://www.healthbureau.gov.hk/phcc/rfs/src/pdfviewer/web/pdf/hypertensioncareforadults/en/10_en_professionals_HT_Module9.pdf",
     jiao: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4188120/",
     framingham: "https://doi.org/10.1161/CIRCULATIONAHA.107.699579",
     dca: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10243069/"
@@ -1674,7 +1260,7 @@ function pad(value) {
 
 const slides = [
 
-/* ----------------------- SLIDE 01 ----------------------- */
+/* ----------------------- 01 · TITLE ----------------------- */
 
 {
     title: "CardioLens",
@@ -1682,1907 +1268,737 @@ const slides = [
     cover: true,
 
     html: `
-        <div>
-            <span class="tag">
-                UFCE3P-30-3 · AY26/27
-            </span>
-        </div>
+        <div><span class="tag">UFCE3P-30-3 · Essentials and Applications of AI</span></div>
 
-        <div class="cover-title">
-            Cardio<span>Lens</span>
-        </div>
+        <div class="cover-title">Cardio<span>Lens</span></div>
 
         <p class="cover-subtitle">
-            A 10-year coronary heart disease
-            risk screening assistant
+            Is AI better than the doctors’ formula at predicting
+            10-year coronary heart disease risk?
         </p>
 
         ${pulse}
 
         <div class="team">
-            <strong>Essentials and Applications of AI</strong><br>
-            BABA Karim &nbsp; · &nbsp;
-            WONG Chun Yan &nbsp; · &nbsp;
-            WONG Yau Wai &nbsp; · &nbsp;
-            ZHANG Yaohui
-        </div>
-
-        <div>
-            <span class="tag">
-                Academic prototype — Not for clinical use
-            </span>
+            BABA Karim &nbsp;·&nbsp; WONG Chun Yan &nbsp;·&nbsp;
+            WONG Yau Wai &nbsp;·&nbsp; ZHANG Yaohui
         </div>
     `,
 
-    source: "CardioLens · Group project",
+    source: "Academic prototype · Not for clinical use",
 
     notes: `Good afternoon. Our project is CardioLens, a 10-year coronary heart disease risk screening assistant.
 
-Doctors already use a fixed formula, the Framingham Risk Score. AI and large language models are now promoted as better tools.
+Doctors already use a fixed formula, the Framingham Risk Score. AI and large language models are now promoted as better tools. We asked a simple question: are they really better?
 
-We asked a simple question: are they really better?
+We tested four AI methods against the formula on the same patients: two machine learning models, and a large language model, untrained and trained.
 
-We tested four AI methods against the formula on the same patients. These included two machine learning models and a large language model, both before and after task-specific training.
+We then built CardioLens on the evidence. It shows the risk, the factors behind it, what-if scenarios and a plain-language summary.
 
-We then built CardioLens on the evidence. It displays predicted risk, contributing factors, what-if scenarios and a plain-language summary.
-
-Our main finding is that, on the public Framingham dataset, no AI method demonstrated a clear advantage over the formula.
-
-This is an academic prototype, not a clinical system.`
+Our main finding is that Logistic Regression had the highest observed AUC, but its advantage over the formula was small. We will explain how we evaluated the models, what we learned, and why CardioLens uses Logistic Regression for prediction.`
 },
 
-/* ----------------------- SLIDE 02 ----------------------- */
+/* ----------------------- 02 · QUESTION ----------------------- */
 
 {
     title: "The research question",
-    section: "Research motivation",
+    section: "Motivation",
 
     html: `
-        ${heading(
-            "Is AI really better than the doctors’ formula?",
-            "A controlled comparison of traditional risk scoring, machine learning and LLMs."
-        )}
+        ${heading("Is AI really better than the doctors’ formula?")}
 
         <div class="grid2">
-
             <div class="card">
-                <span class="tag blue">BASELINE</span>
-
-                <h2 style="margin-top:1.1cqw">
-                    Framingham Risk Score
-                </h2>
-
-                <ul>
-                    <li>Established clinical formula</li>
-                    <li>Fixed mathematical relationship</li>
-                    <li>No training on our dataset required</li>
-                    <li>Limited explanation of individual factors</li>
-                </ul>
+                <span class="tag blue">Baseline</span>
+                <h2 class="gap">Framingham Risk Score</h2>
+                <p class="muted">A fixed clinical formula, used in practice for decades.</p>
             </div>
 
             <div class="card featured">
-                <span class="tag">CHALLENGERS</span>
-
-                <h2 style="margin-top:1.1cqw">
-                    Artificial intelligence
-                </h2>
-
-                <ul>
-                    <li>Logistic Regression</li>
-                    <li>Random Forest</li>
-                    <li>Zero-shot large language model</li>
-                    <li>Fine-tuned large language model</li>
-                </ul>
+                <span class="tag">Challengers</span>
+                <h2 class="gap">4 AI methods</h2>
+                <p class="muted">Logistic Regression · Random Forest ·
+                LLM untrained · LLM fine-tuned</p>
             </div>
-
         </div>
 
-        <div class="callout">
-            Same patients. Same outcome. A shared evaluation
-            set for all five methods.
-        </div>
+        <div class="callout">Compare all five methods on the same patients and observed CHD outcome.</div>
     `,
 
-    source: "CardioLens · Research question and experimental design",
+    source: "",
 
-    notes: `The motivation for this project is not simply to demonstrate that we can use AI.
+    notes: `A more complex method is not automatically a better predictor. So we compared the methods directly.
 
-We wanted to investigate whether AI actually provides a measurable advantage over an established mathematical formula.
+The baseline is the Framingham Risk Score, the fixed formula that doctors use.
 
-A traditional risk equation uses predefined relationships between risk factors. Machine learning learns relationships from observed examples. A large language model introduces a different approach by processing representations of patient information through a pretrained neural network.
+The challengers are two machine learning models, Logistic Regression and Random Forest, and one large language model in two versions: without training on our data, and fine-tuned on our data.
 
-However, a more complicated method is not automatically a better predictor.
-
-We therefore compare the methods on a common group of patients rather than comparing numbers obtained from different datasets.
-
-There is also an important distinction between prediction and explanation. Even when a language model does not improve prediction, it may still have a separate role in communicating results.
-
-That distinction becomes central to our application design.`
+Every method is scored on the same test patients, so the comparison is fair.`
 },
 
-/* ----------------------- SLIDE 03 ----------------------- */
+/* ----------------------- 03 · HONG KONG ----------------------- */
 
 {
-    title: "Why Hong Kong matters",
+    title: "Why it matters in Hong Kong",
     section: "Local relevance",
 
     html: `
-        ${heading(
-            "A risk formula may not travel well",
-            "A model developed in one population may give misleading estimates in another."
-        )}
+        ${heading("A risk formula may not travel well",
+            "Framingham was built on a US population.")}
 
         <div class="grid2">
-
             <div class="card dark">
-                <div class="tag">HONG KONG · 2018</div>
-
-                <div class="big teal" style="margin:1.1cqw 0">
-                    66,820
-                </div>
-
-                <h3>Older Chinese adults</h3>
-
-                <p class="muted">
-                    A Hong Kong study reported that
-                    Framingham overestimated cardiovascular
-                    risk, even after recalibration.
-                </p>
+                <div class="big teal">66,820</div>
+                <h3 class="gap">Older Hong Kong adults</h3>
+                <p class="muted">Framingham overestimated their risk, even after recalibration.</p>
             </div>
 
             <div class="card">
-                <span class="tag blue">CRISPS COHORT</span>
-
-                <h2 style="margin:1.1cqw 0">
-                    Population-specific performance
-                </h2>
-
-                <p>
-                    A local validation study found that
-                    Framingham required recalibration for men.
-                </p>
-
-                <p class="muted">
-                    Results can differ across populations
-                    and patient groups.
-                </p>
+                <div class="big teal">Men</div>
+                <h3 class="gap">Hong Kong Chinese population</h3>
+                <p class="muted">Local guidance cites overestimation and a need for recalibration in men.</p>
             </div>
-
         </div>
 
-        <div class="callout">
-            Before adding complex AI, ask whether the existing
-            formula needs local validation and adjustment.
-        </div>
+        <div class="callout">Before adding complex AI, check whether the existing formula fits the population.</div>
     `,
 
-    source: `Source:
-        ${ref(refs.hk, "Hong Kong Medical Journal, 2018")}
-        · ${ref(refs.crisps, "Hong Kong CRISPS validation study")}
-        · ${ref(refs.jiao, "Jiao et al., 2014")}`,
+    source: `Sources: ${ref(refs.hk, "Hong Kong Medical Journal, 2018")}, ${ref(refs.crisps, "HK Reference Framework for Hypertension Care")}`,
 
-    notes: `Why is this question relevant to Hong Kong?
+    notes: `Why does this matter for Hong Kong?
 
-The Framingham equation originated from a historical American population. A formula that works reasonably well in its original setting may not give accurate absolute risk estimates in another population.
+The Framingham formula comes from an American population. A formula that works in one population can give wrong absolute risk in another.
 
-A study published in the Hong Kong Medical Journal reported overestimation among older Chinese adults, even following recalibration. The study also had limitations involving available predictors and cardiovascular incidence information.
+A study in the Hong Kong Medical Journal followed 66,820 older Chinese adults. Framingham overestimated their risk, even after recalibration.
 
-A separate CRISPS validation study found that recalibration was needed for men.
+The Hong Kong Reference Framework for Hypertension Care also cites a local validation suggesting that Framingham needs recalibration in men due to overestimation.
 
-Another Hong Kong primary-care study compared cardiovascular risk functions in patients with diabetes. It showed that different formulas could produce different absolute estimates. However, that cross-sectional comparison could not establish which formula was most accurate against future clinical events.
-
-These studies do not show that every Chinese patient receives an incorrect estimate. They show why population-specific validation matters.
-
-Our own project does not validate CardioLens on contemporary Hong Kong patients. Instead, we investigate the principle of recalibration using our available dataset.`
+So the real problem is not only "which algorithm is best", but "does the tool fit the local population". Our project tests recalibration later, on our own data.`
 },
 
-/* ----------------------- SLIDE 04 ----------------------- */
+/* ----------------------- 04 · DATA ----------------------- */
 
 {
     title: "Data and fair testing",
-    section: "Experimental design",
+    section: "Method",
 
     html: `
-        ${heading(
-            "A fair comparison starts with the data",
-            "Kaggle Framingham Heart Study · TenYearCHD"
-        )}
+        ${heading("The data", "Kaggle Framingham Heart Study dataset · outcome: CHD within 10 years")}
 
         <div class="grid4">
             ${stat("4,238", "Patients")}
             ${stat("15", "Measurements")}
-            ${stat("≈15%", "CHD event rate")}
-            ${stat("582", "Rows with missing data")}
+            ${stat("15%", "Had a CHD event")}
+            ${stat("636", "Test patients")}
         </div>
 
         <div class="card">
             <div class="flow">
-
-                <div class="flow-item">
-                    Training<br>
-                    <strong>70% · 2,966</strong>
-                </div>
-
+                <div class="flow-item">Train<br><strong>70% (2,966)</strong><br><span class="split-detail">Fit model and preprocessing</span></div>
                 <span class="flow-arrow">→</span>
-
-                <div class="flow-item">
-                    Validation<br>
-                    <strong>15%</strong>
-                </div>
-
+                <div class="flow-item">Validate<br><strong>15% (636)</strong><br><span class="split-detail">Choose thresholds and settings</span></div>
                 <span class="flow-arrow">→</span>
-
-                <div class="flow-item">
-                    Testing<br>
-                    <strong>15% · 636</strong>
-                </div>
-
+                <div class="flow-item">Test<br><strong>15% (636)</strong><br><span class="split-detail">Evaluate unseen patients</span></div>
             </div>
         </div>
 
-        <div class="grid3">
+        <p class="muted center">Fit imputation on training data only. Select thresholds on validation data.</p>
+    `,
 
-            <div class="card">
-                <h3>Stratified split</h3>
-                <p class="small">
-                    Preserve class proportions.
-                    Random seed: 42.
-                </p>
-            </div>
+    source: "Source: data/processed/; src/preprocessing.py",
 
-            <div class="card">
-                <h3>Prevent leakage</h3>
-                <p class="small">
-                    Training-only median imputation.
-                    No test labels in LLM prompts.
-                </p>
-            </div>
+    notes: `The dataset has 4,238 patients with 15 measurements, such as age, sex, smoking, blood pressure, cholesterol, BMI and glucose. The target, TenYearCHD, is 1 if a coronary heart disease event occurred within ten years and 0 otherwise.
 
-            <div class="card">
-                <h3>Independent testing</h3>
-                <p class="small">
-                    Select classification thresholds
-                    using validation data only.
-                </p>
-            </div>
+Only about 15 percent had an event, so accuracy alone would be misleading.
 
+We split the data 70, 15, 15 with stratification, preserving the proportion of positive cases. We train the models and fit preprocessing on 2,966 patients, choose thresholds on 636 validation patients, then evaluate on 636 test patients. We impute numeric missing values with training medians and binary missing values with the training mode. For Logistic Regression we standardize numeric features using training statistics. Test labels never enter model training or LLM prompts. The later additional analyses revisit the test set and should be treated as exploratory.`
+},
+
+/* ----------------------- 05 · METHODS ----------------------- */
+
+{
+    title: "Five methods",
+    section: "Method",
+
+    html: `
+        ${heading("Five methods compared", "From a clinical formula to a fine-tuned language model")}
+
+        <div class="card table-card">
+            <table>
+                <thead>
+                    <tr><th>Method</th><th>How it works</th><th>Ran on</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Framingham Risk Score</strong></td><td>Fixed clinical equation (2008)</td><td>Laptop, no training</td></tr>
+                    <tr class="highlight"><td>Logistic Regression</td><td>Weighted features converted to a probability</td><td>Laptop, about 1 s</td></tr>
+                    <tr><td>Random Forest</td><td>Ensemble of decision trees</td><td>Laptop</td></tr>
+                    <tr><td>Qwen2.5-7B, zero-shot</td><td>Predict from patient text without task training</td><td>Colab T4 GPU</td></tr>
+                    <tr><td>Qwen2.5-7B, fine-tuned</td><td>Adapt the LLM using QLoRA</td><td>Colab T4 GPU, about 100 min</td></tr>
+                </tbody>
+            </table>
         </div>
     `,
 
-    source: "Source: data/raw/framingham.csv · CardioLens experiment design",
+    source: `Formula: ${ref(refs.framingham, "D’Agostino et al., 2008")}`,
 
-    notes: `Our dataset contains 4,238 patients, with 15 measurements and the target variable TenYearCHD.
+    notes: `We compared five methods.
 
-The target records whether a coronary heart disease event occurred within ten years.
+The baseline is the 2008 Framingham formula. It needs no training.
 
-The measurements include age, sex, education, smoking, cigarettes per day, blood pressure medication, previous stroke, hypertension, diabetes, total cholesterol, systolic and diastolic blood pressure, BMI, heart rate and glucose.
+Logistic Regression learns a weight for each feature and converts their weighted sum to a probability using the sigmoid function. Scott implemented and evaluated this baseline. It is also the model our app uses.
 
-Approximately 15 percent of patients experienced the outcome. This creates a class imbalance, meaning that the majority of patients did not experience an event.
+Random Forest combines many decision trees to capture non-linear relationships. Hui tuned its hyperparameters using GridSearchCV and ROC-AUC.
 
-There were 582 rows with missing measurements. Glucose accounted for 388 missing values, education for 105, blood pressure medication for 53 and total cholesterol for 50.
+The language model is Qwen 2.5 with 7 billion parameters, in 4-bit form. Zero-shot means we only asked it, with no training on our data. The fine-tuned version was trained with QLoRA on Google Colab, which took about 100 minutes on a GPU.
 
-We used median values calculated only from the training data to avoid leaking information from the test set.
-
-The data was divided into training, validation and testing partitions using a stratified split and random seed 42.
-
-Training data was used to develop the models. Validation data was used to select thresholds. Test data was reserved for evaluation.
-
-In particular, test labels were not included in the LLM prompts or fine-tuning examples.`
+Note one limit: this Framingham version predicts general cardiovascular disease, which is broader than our CHD outcome.`
 },
 
-/* ----------------------- SLIDE 05 ----------------------- */
+/* ----------------------- 06 · THRESHOLD OPTIMIZATION ----------------------- */
 
 {
-    title: "Five prediction methods",
+    title: "Threshold optimization",
     section: "Model development",
 
     html: `
-        ${heading(
-            "Five methods, different levels of complexity",
-            "From a fixed equation to a fine-tuned seven-billion-parameter language model."
-        )}
-
-        <div class="card table-card">
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Method</th>
-                        <th>Approach</th>
-                        <th>Environment / training</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>M1</td>
-                        <td><strong>Framingham</strong></td>
-                        <td>2008 BMI formula</td>
-                        <td>Laptop · No training</td>
-                    </tr>
-                    <tr class="highlight">
-                        <td>M2</td>
-                        <td>Logistic Regression</td>
-                        <td>Supervised ML · App model</td>
-                        <td>Laptop · ≈1 second</td>
-                    </tr>
-                    <tr>
-                        <td>M3</td>
-                        <td>Random Forest</td>
-                        <td>Decision-tree ensemble</td>
-                        <td>Laptop</td>
-                    </tr>
-                    <tr>
-                        <td>M4</td>
-                        <td>Qwen2.5-7B-Instruct</td>
-                        <td>Zero-shot · 4-bit</td>
-                        <td>Colab · T4 GPU</td>
-                    </tr>
-                    <tr>
-                        <td>M5</td>
-                        <td>Fine-tuned Qwen</td>
-                        <td>QLoRA · r=16 · α=32</td>
-                        <td>Colab · T4 · ≈100 min</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <div class="callout">
-            Does substantially greater computational effort
-            produce better predictions?
-        </div>
-
-        <p class="small muted">
-            Important: the Framingham BMI equation predicts
-            general CVD, a broader outcome than CHD.
-        </p>
-    `,
-
-    source: `Source: CardioLens model configuration ·
-        ${ref(refs.framingham, "D’Agostino et al., 2008")}`,
-
-    notes: `We compared five prediction methods.
-
-The baseline is the BMI-based Framingham equation published in 2008. It is a fixed formula, so it does not require training on our dataset.
-
-Logistic Regression is a supervised machine learning method. It estimates the probability of an event from a weighted combination of the input measurements. It is also the method used for prediction in our application.
-
-Random Forest combines multiple decision trees and can capture nonlinear relationships.
-
-For the language model experiments, we used Qwen2.5-7B-Instruct in a four-bit configuration.
-
-The zero-shot version uses the model without training it on our Framingham examples. This does not mean the model is completely untrained; it has already undergone general pretraining.
-
-The fine-tuned version uses QLoRA, which updates a relatively small set of additional trainable parameters instead of updating the entire model. Our configuration used rank 16 and alpha 32. The best checkpoint was at epoch two out of three.
-
-The computational difference is substantial. Logistic Regression took approximately one second on a laptop, while the reported LLM fine-tuning time was approximately 100 minutes on a Colab T4 GPU.
-
-These times describe different environments and are not a controlled hardware benchmark.
-
-Finally, the Framingham baseline predicts general cardiovascular disease, which is a broader endpoint than our CHD target. This is an important limitation of the comparison.`
-},
-
-/* ----------------------- SLIDE 06 ----------------------- */
-
-{
-    title: "Understanding AUC",
-    section: "Evaluation metrics",
-
-    html: `
-        ${heading(
-            "What does AUC actually measure?",
-            "How well does a model rank patients who experience an event above those who do not?"
-        )}
-
-        <div class="grid3">
-
-            <div class="card center">
-                <div class="number" style="color:#7895a7">
-                    0.500
-                </div>
-                <h3>Coin toss</h3>
-                <p class="small muted">
-                    No useful ranking ability.
-                </p>
-            </div>
-
-            <div class="card featured center">
-                <div class="number">≈0.700</div>
-                <h3>Moderate discrimination</h3>
-                <p class="small muted">
-                    The approximate level reached by
-                    our leading methods.
-                </p>
-            </div>
-
-            <div class="card center">
-                <div class="number">1.000</div>
-                <h3>Perfect ranking</h3>
-                <p class="small muted">
-                    All event cases rank above
-                    all non-event cases.
-                </p>
-            </div>
-
-        </div>
-
-        <div class="card">
-            <h3>Three different evaluation questions</h3>
-
-            <div class="grid3" style="margin-top:1cqw">
-                <p>
-                    <strong class="teal">Discrimination</strong><br>
-                    Who ranks higher?
-                </p>
-                <p>
-                    <strong class="teal">Calibration</strong><br>
-                    Are probabilities accurate?
-                </p>
-                <p>
-                    <strong class="teal">Clinical utility</strong><br>
-                    Would decisions improve?
-                </p>
-            </div>
-        </div>
-
-        <div class="callout">
-            AUC is not classification accuracy,
-            and it does not establish clinical usefulness.
-        </div>
-    `,
-
-    source: `Source: ROC-AUC definition ·
-        ${ref(refs.dca, "Vickers et al., decision curve analysis, 2023")}`,
-
-    notes: `Before looking at the results, we need to understand our main evaluation metric.
-
-ROC-AUC measures discrimination. Imagine selecting a patient who experienced a CHD event and another patient who did not. AUC describes how often the model ranks the event patient higher, accounting for tied scores.
-
-An AUC of 0.5 represents chance-level ranking, while an AUC of 1 represents perfect ranking.
-
-An AUC around 0.70 indicates moderate discrimination. It does not mean that 70 percent of patients receive a correct diagnosis.
-
-We also calculated precision, recall and F1. Precision asks how many patients classified as positive actually experienced an event. Recall asks how many event cases were successfully identified. F1 balances precision and recall.
-
-These metrics depend on a classification threshold, while ROC-AUC considers ranking across thresholds.
-
-Another concept is calibration. A model can rank patients well but still systematically overestimate or underestimate their absolute risks.
-
-Finally, clinical utility asks whether using a model improves practical decisions after accounting for consequences.
-
-Decision curve analysis is one possible method for investigating clinical utility. We did not conduct that analysis in this project, so our results should not be interpreted as evidence of clinical benefit.`
-},
-
-/* ----------------------- SLIDE 07 ----------------------- */
-
-{
-    title: "Main experimental results",
-    section: "Primary results",
-
-    html: `
-        ${heading(
-            "No clear winner over Framingham",
-            "294 shared test patients · 46 observed CHD events"
-        )}
+        ${heading("A lower threshold detects more CHD cases", "Logistic Regression validation set: 636 patients, 97 CHD events")}
 
         <div class="split">
+            <div class="card" id="thresholdChart"></div>
+            <div class="card featured">
+                <h3>Threshold: 0.50 to 0.20</h3>
+                <table class="compact-table">
+                    <thead><tr><th>Metric</th><th class="numeric">0.50</th><th class="numeric">0.20</th></tr></thead>
+                    <tbody>
+                        <tr><td>Recall</td><td class="numeric">10.3%</td><td class="numeric"><strong>57.7%</strong></td></tr>
+                        <tr><td>Precision</td><td class="numeric">83.3%</td><td class="numeric">34.6%</td></tr>
+                        <tr><td>F1</td><td class="numeric">0.183</td><td class="numeric"><strong>0.432</strong></td></tr>
+                    </tbody>
+                </table>
+                <p class="muted gap">More cases found, but more false positives.</p>
+            </div>
+        </div>
+        <div class="callout">Select 0.20 by validation F1, then keep it fixed for the test set.</div>
+    `,
 
+    source: "Source: Scott Wong, src/logistic_regression.py (PR #1), reproduced validation results",
+
+    notes: `Only about 15 percent of the dataset is positive. At the default threshold of 0.50, validation accuracy was 86.0 percent, but the model found only 10 of the 97 cases. Accuracy alone hides that problem.
+
+I tested different classification thresholds on the validation data. A threshold of 0.20 gave the best validation F1 over the grid from 0.05 to 0.90 in steps of 0.05. Recall increased to 56 out of 97 cases, while precision dropped. The chart shows five illustrative thresholds, not the entire grid.
+
+Changing the threshold changes the predicted class, not the underlying probability or ROC-AUC. We also tested class weighting. Balanced Logistic Regression had validation AUC of about 0.762, almost identical to the unweighted model, so the normal model was retained.
+
+On the held-out 636-patient test set at 0.20, recall was 36.1 percent, precision 24.3 percent, F1 0.290 and AUC 0.697. The validation improvement does not guarantee the same performance on unseen data. The threshold is an experimental decision rule, not a clinically validated cutoff.`
+},
+
+/* ----------------------- 07 · RESULTS ----------------------- */
+
+{
+    title: "Results",
+    section: "Results",
+
+    html: `
+        ${heading("Logistic Regression has the highest observed AUC",
+            "294 shared test patients · 46 CHD events · AUC: 0.5 = coin toss, 1.0 = perfect")}
+
+        <div class="split">
             <div class="card">
-
                 <div class="controls" id="metricControls">
-                    <button class="pill selected"
-                            data-metric="auc">ROC-AUC</button>
-                    <button class="pill"
-                            data-metric="precision">Precision</button>
-                    <button class="pill"
-                            data-metric="recall">Recall</button>
-                    <button class="pill"
-                            data-metric="f1">F1</button>
+                    <button class="pill selected" data-metric="auc">ROC-AUC</button>
+                    <button class="pill" data-metric="precision">Precision</button>
+                    <button class="pill" data-metric="recall">Recall</button>
+                    <button class="pill" data-metric="f1">F1</button>
                 </div>
-
                 <div id="metricChart"></div>
-
             </div>
 
             <div class="card dark">
-                <div class="tag">KEY FINDING</div>
-
-                <div class="big teal"
-                     id="metricValue"
-                     style="margin:1cqw 0">
-                    0.690
-                </div>
-
-                <h3 id="metricWinner">
-                    Logistic Regression
-                </h3>
-
-                <p class="muted small" id="metricInsight">
-                    Highest observed AUC, but only slightly
-                    above Framingham at 0.684.
-                </p>
-
-                <div class="divider"
-                     style="background:#36566a"></div>
-
-                <p class="small muted">
-                    Fine-tuned Qwen: 0.680 AUC<br>
-                    Zero-shot Qwen: 0.591 AUC
-                </p>
+                <div class="label" style="color:#c7dce7">Highest</div>
+                <div class="big teal" id="metricValue">0.690</div>
+                <h3 id="metricWinner">Logistic Regression</h3>
+                <p class="muted gap" id="metricInsight">Framingham: 0.684. A difference of 0.006.</p>
             </div>
-
-        </div>
-
-        <div class="callout">
-            Fine-tuning improves Qwen, but it does not
-            demonstrate an advantage over simple ML.
         </div>
     `,
 
-    source: "Source: results/comparison/common.csv · Shared test patients",
+    source: "Source: results/comparison/common.csv",
 
-    notes: `This is our main experimental comparison.
+    notes: `This is the main result. All five methods are scored on the same 294 test patients, 46 of whom had a CHD event. The language models ran on a 300-patient subset, so this is the set every method shares.
 
-Although the complete test set contains 636 patients, the LLM experiments used a stratified subset of 300 patients.
+AUC measures how well a method ranks sick patients above healthy ones. 0.5 is a coin toss, 1.0 is perfect.
 
-To ensure that we compare the methods on the same patients, we selected the 294 cases for which all five methods produced scores. Among these patients, 46 experienced CHD events.
+Logistic Regression scored 0.690. The Framingham formula scored 0.684. The fine-tuned LLM 0.680, Random Forest 0.676. The untrained LLM was clearly weaker at 0.591.
 
-Logistic Regression achieved the highest observed AUC, 0.690. The Framingham equation achieved 0.684. The fine-tuned LLM achieved 0.680, followed by Random Forest at 0.676.
+[Click Precision, Recall, F1.] No single method wins every metric. Framingham has the best recall and F1.
 
-The zero-shot model was clearly weaker, with an AUC of 0.591.
-
-The small difference between the leading methods should not be interpreted as convincing superiority, especially because there are only 46 event cases.
-
-Demonstration: select Precision. Random Forest has the highest observed precision at 0.245.
-
-Select Recall. Framingham has the highest recall at 0.543.
-
-Select F1. Framingham again has the highest result at 0.323.
-
-Return to ROC-AUC.
-
-These comparisons show why there is no single winner across all metrics.
-
-The separate LLM evaluation also reported a validation AUC of 0.751 and test AUC of 0.680 for the fine-tuned model. The zero-shot version reported 0.707 on validation and 0.590 on its test evaluation.
-
-The latter differs slightly from 0.591 in the shared-patient comparison because the evaluation sets differ.
-
-The validation-to-test decline is a warning about potential overfitting or sampling variability. It is not sufficient to establish the exact cause.`
+LR has the highest observed AUC, while Framingham has the best recall and F1 at the respective validation-selected thresholds. The AUC differences are small and we have not established that LR is superior. Fine-tuning improved the LLM's AUC compared with zero-shot, but did not clearly outperform simple ML.`
 },
 
-/* ----------------------- SLIDE 08 ----------------------- */
+/* ----------------------- 07 · UNCERTAINTY ----------------------- */
 
 {
-    title: "Statistical uncertainty",
+    title: "Is the difference real?",
     section: "Additional analysis",
 
     html: `
-        ${heading(
-            "The observed difference is uncertain",
-            "Full test set · 636 patients · 97 CHD events"
-        )}
-
-        <div class="tags">
-            ${analysisTag()}
-            <span class="tag blue">95% AUC RANGES</span>
-        </div>
+        ${heading("No clear AUC advantage over Framingham", "Exploratory analysis: full test set, 636 patients, 97 CHD events")}
 
         <div class="split">
-
             <div class="card" id="intervalChart"></div>
 
             <div class="card featured">
-                <h3>ML vs Framingham</h3>
-
-                <div class="number"
-                     style="margin:1cqw 0">
-                    +0.002
-                </div>
-
-                <p>Observed AUC difference</p>
-
-                <div class="divider"></div>
-
-                <h3>95% bootstrap range</h3>
-
-                <h2>−0.024 to +0.030</h2>
-
-                <p class="small muted">
-                    2,000 bootstrap samples.
-                    The range includes zero.
-                </p>
+                <div class="label">ML minus Framingham</div>
+                <div class="big teal">+0.002</div>
+                <p class="gap">95% bootstrap CI: <strong>−0.024 to +0.030</strong></p>
+                <p class="muted gap">The range includes zero.</p>
             </div>
-
-        </div>
-
-        <div class="callout">
-            No statistically clear improvement was detected.
-            This does not prove that the models are equivalent.
         </div>
     `,
 
-    source: "Source: Additional analysis · hybrid_test.py · Pending repository submission",
+    source: "Source: src/additional_analysis.py · 2,000 bootstrap samples",
 
-    notes: `The primary comparison shows that the leading models are close. But how confident can we be about those differences?
+    notes: `Is the small gap real? We used the full test set, 636 patients and 97 events, and resampled it 2,000 times.
 
-For this additional analysis, we used the full test set of 636 patients, containing 97 events. This analysis does not include the LLMs.
+Logistic Regression is 0.002 above Framingham. The 95 percent range of that difference goes from minus 0.024 to plus 0.030. It includes zero.
 
-The original Framingham equation achieved an AUC of 0.695. Logistic Regression achieved 0.697.
-
-The observed difference is positive 0.002.
-
-The team reports a bootstrap analysis using 2,000 samples. The resulting 95 percent range for the difference extends from negative 0.024 to positive 0.030.
-
-Because this range includes zero, the results are compatible with either method performing somewhat better.
-
-The horizontal intervals show uncertainty around the individual AUC estimates. The more relevant comparison is the bootstrap range for the difference between the methods.
-
-We should not conclude that the models are statistically identical. Demonstrating formal equivalence would require a predefined equivalence margin and an appropriate statistical procedure.
-
-The defensible conclusion is that our experiment did not detect a statistically clear improvement.
-
-Also notice that these figures differ slightly from the previous slide because this analysis uses the full test set rather than the shared LLM subset.
-
-These additional experiments are reported in our project brief and should be reproduced from committed scripts before the final presentation.`
+The interval includes zero. We cannot establish a statistically clear difference between LR and Framingham in this analysis. That does not prove equivalence. This is an exploratory re-analysis of the existing test set. The Framingham inputs are imputed using training medians to score all 636 patients, unlike the original complete-case baseline. This experiment refits LR with C=0.5 rather than the original LR's default C=1.0. It does not include the LLMs.`
 },
 
-/* ----------------------- SLIDE 09 ----------------------- */
+/* ----------------------- 08 · LEARNING CURVE ----------------------- */
 
 {
-    title: "Learning curve",
+    title: "More patients?",
     section: "Additional analysis",
 
     html: `
-        ${heading(
-            "Would more patients solve the problem?",
-            "Logistic Regression improves initially, then the learning curve flattens."
-        )}
-
-        <div class="tags">
-            ${analysisTag()}
-        </div>
+        ${heading("AUC gains level off in our training data", "Exploratory learning curve for Logistic Regression")}
 
         <div class="split">
-
             <div class="card" id="learningChart"></div>
 
-            <div class="card">
-                <div class="number">0.697</div>
-                <h3>Using all 2,966 training patients</h3>
-
-                <div class="divider"></div>
-
-                <p>
-                    At 1,483 training patients,
-                    the AUC had already reached
-                    <strong>0.695</strong>.
-                </p>
-
-                <div class="divider"></div>
-
-                <p class="muted small">
-                    The Framingham reference is 0.695
-                    on the full test set.
-                </p>
+            <div class="card featured">
+                <div class="big teal">≈1,500</div>
+                <p class="gap">AUC rises only from 0.695 to 0.697 beyond about 1,500 training patients.</p>
             </div>
-
-        </div>
-
-        <div class="callout">
-            More records of the same type produced little
-            additional improvement within the tested range.
         </div>
     `,
 
-    source: "Source: Additional analysis · learning_curve.py · Pending repository submission",
+    source: "Source: results/additional/learning_curve.csv; 20 random subsets per partial fraction, one full training set",
 
-    notes: `One possible explanation for our results is that the dataset is too small.
+    notes: `Maybe our dataset is just too small? We trained Logistic Regression on growing parts of the training data.
 
-To investigate this, the team trained Logistic Regression using progressively larger subsets of the training data.
+With about 300 patients, mean AUC was 0.667. With about 750, 0.689. With about 1,500, 0.695. With 2,224, 0.696. With all 2,966, 0.697.
 
-With 296 training patients, the test AUC was 0.667.
-
-With 741 training patients, the result improved to 0.689.
-
-At 1,483 patients, it reached 0.695, and using all 2,966 training patients produced an AUC of 0.697.
-
-The largest improvement happened earlier in the learning curve. Increasing the training sample from approximately 1,500 patients to the full training set resulted in only a small additional improvement.
-
-The dashed horizontal line represents the Framingham formula.
-
-This pattern suggests diminishing returns for Logistic Regression within our available dataset.
-
-It does not prove that substantially larger datasets would never improve performance. We only tested the available sample sizes, one modelling approach in this experiment and the recorded input measurements.
-
-It would also be useful to repeat the experiment across different random training subsets and assess the variability of each point.`
+Gains were small over the range we tested. More data beyond this range could still help, particularly if it contains new information. The partial fractions average 20 random subsets, while the full training set is fitted once. These models are scored repeatedly on the same test set, so the curve is exploratory.`
 },
 
-/* ----------------------- SLIDE 10 ----------------------- */
+/* ----------------------- 09 · AGE AND SEX ----------------------- */
 
 {
-    title: "Feature analysis",
+    title: "Age and sex",
     section: "Additional analysis",
 
     html: `
-        ${heading(
-            "Age and sex explain much of the ranking",
-            "How much discrimination remains when we remove other measurements?"
-        )}
-
-        <div class="tags">
-            ${analysisTag()}
-        </div>
+        ${heading("Age and sex capture much of the ranking signal", "Exploratory comparison of Logistic Regression feature sets")}
 
         <div class="split">
-
             <div class="card" id="featureChart"></div>
 
-            <div class="card featured">
-                <div class="number">0.678</div>
-                <h3>Age and sex alone</h3>
-
-                <div class="divider"></div>
-
-                <p>
-                    Seven Framingham inputs reached
-                    <strong>0.704</strong>.
-                </p>
-
-                <p>
-                    All 15 measurements reached
-                    <strong>0.697</strong>.
-                </p>
-
-                <p class="small muted">
-                    More available inputs did not
-                    automatically improve ranking.
-                </p>
+            <div class="card dark">
+                <div class="big teal">0.678</div>
+                <h3 class="gap">Age and sex alone</h3>
+                <p class="muted gap">Seven Framingham inputs gave the highest observed AUC (0.704).</p>
             </div>
-
-        </div>
-
-        <div class="callout">
-            The formula has a home advantage: it originated
-            from the same underlying Framingham study.
         </div>
     `,
 
-    source: "Source: Additional analysis · feature_test.py · results/comparison/by_group.csv",
+    source: "Source: src/additional_analysis.py",
 
-    notes: `Our second explanation is that the available measurements already contain most of the information captured by the Framingham formula.
+    notes: `Maybe the model needs more measurements? We trained Logistic Regression with 2, 7, 10 and 15 measurements.
 
-We therefore compared Logistic Regression models using different groups of features.
+Age and sex alone gave 0.678. The 7 Framingham inputs gave 0.704. Adding cholesterol, cigarettes per day and glucose, or all 15 measurements, gave 0.697.
 
-Using only age and sex produced an AUC of 0.678. That is already close to the result obtained using all available measurements.
+Adding the remaining measurements did not improve observed AUC in this exploratory comparison. This does not show that those features are irrelevant.
 
-Using the seven Framingham inputs produced an AUC of 0.704.
+There is also a home advantage: the formula was built on the Framingham Heart Study, the same study our dataset comes from.
 
-Adding total cholesterol, cigarettes per day and glucose produced 0.697. The full set of 15 measurements also produced 0.697.
-
-This does not mean that cholesterol, smoking or blood pressure are medically unimportant. It means that, in this specific experiment, additional measurements did not improve overall discrimination beyond the smaller feature set.
-
-There is another consideration. Our dataset is derived from the Framingham Heart Study, which is also the source population of the original formula. This may give the formula an advantage in this comparison.
-
-The group analysis provides supporting evidence. Among patients aged 55 and above, the reported AUCs are approximately 0.49 to 0.55.
-
-Restricting the age range reduces the amount of separation that age can provide. The remaining measurements may not be sufficiently informative in this sample.
-
-These observations suggest limitations in the available predictive information, but they do not establish an absolute performance ceiling.`
+These results suggest limited additional predictive information in the tested feature sets. The comparison is exploratory and the best feature set needs independent validation. The feature-set experiment uses median imputation and scaling for all selected inputs, slightly different from the original LR pipeline.`
 },
 
-/* ----------------------- SLIDE 11 ----------------------- */
+/* ----------------------- 10 · RECALIBRATION ----------------------- */
 
 {
-    title: "Hybrid models and recalibration",
+    title: "Improve the formula?",
     section: "Additional analysis",
 
     html: `
-        ${heading(
-            "Can we improve the formula without complex AI?",
-            "Recalibration changes the probability estimates without changing the ranking."
-        )}
-
-        <div class="tags">
-            ${analysisTag()}
-            <span class="tag blue">636 TEST PATIENTS</span>
-        </div>
+        ${heading("Recalibration improves average risk agreement", "Exploratory analysis: 636 test patients, observed CHD event rate 15.3%")}
 
         <div class="card table-card">
-
             <table>
                 <thead>
-                    <tr>
-                        <th>Method</th>
-                        <th class="numeric">AUC</th>
-                        <th class="numeric">Mean predicted risk</th>
-                        <th class="numeric">Observed CHD rate</th>
-                    </tr>
+                    <tr><th>Method</th><th class="numeric">AUC</th><th class="numeric">Average predicted risk</th><th class="numeric">Brier score</th></tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>Original Framingham</td>
-                        <td class="numeric">0.695</td>
-                        <td class="numeric">12.3%</td>
-                        <td class="numeric">15.3%</td>
-                    </tr>
-                    <tr class="highlight">
-                        <td>Recalibrated Framingham</td>
-                        <td class="numeric">0.695</td>
-                        <td class="numeric">14.9%</td>
-                        <td class="numeric">15.3%</td>
-                    </tr>
-                    <tr>
-                        <td>Logistic Regression</td>
-                        <td class="numeric">0.697</td>
-                        <td class="numeric">14.8%</td>
-                        <td class="numeric">15.3%</td>
-                    </tr>
-                    <tr>
-                        <td>Hybrid: Framingham + ML</td>
-                        <td class="numeric">0.697</td>
-                        <td class="numeric">14.8%</td>
-                        <td class="numeric">15.3%</td>
-                    </tr>
+                    <tr><td>Framingham, original</td><td class="numeric">0.695</td><td class="numeric">12.3%</td><td class="numeric">0.124</td></tr>
+                    <tr class="highlight"><td>Framingham, recalibrated</td><td class="numeric">0.695</td><td class="numeric">14.9%</td><td class="numeric">0.122</td></tr>
+                    <tr><td>Logistic Regression</td><td class="numeric">0.697</td><td class="numeric">14.8%</td><td class="numeric">0.123</td></tr>
+                    <tr><td>Hybrid: Framingham + ML</td><td class="numeric">0.697</td><td class="numeric">14.8%</td><td class="numeric">0.123</td></tr>
                 </tbody>
             </table>
-
         </div>
 
-        <div class="grid2">
-            <div class="card featured">
-                <h3>Recalibration</h3>
-                <p class="small">
-                    Moves the average prediction closer
-                    to the observed event rate.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>Hybrid model</h3>
-                <p class="small">
-                    No observed AUC improvement over
-                    Logistic Regression alone.
-                </p>
-            </div>
-        </div>
+        <div class="callout">The hybrid shows no observed AUC gain. Average agreement is not full calibration.</div>
     `,
 
-    source: "Source: Additional analysis · hybrid_test.py · Pending repository submission",
+    source: "Source: src/additional_analysis.py · all models fitted on training data only",
 
-    notes: `We also investigated two possible ways of improving the original formula.
+    notes: `Our original idea was to combine the formula with machine learning. We tested two ways.
 
-The first approach was to combine the Framingham score with machine learning using all 15 measurements.
+First, the hybrid: the Framingham score plus machine learning on all 15 measurements. It scored 0.697, the same as machine learning alone. No gain.
 
-The hybrid model achieved an AUC of 0.697, exactly the same reported AUC as Logistic Regression alone. We did not observe an additional improvement.
+Second, recalibration: a simple adjustment of the formula to our data, fitted on the training set. The original formula predicted 12.3 percent average risk, but the real rate was 15.3 percent. After recalibration it predicts 14.9 percent. The ranking, and so the AUC, stays the same.
 
-The second approach was recalibration.
-
-The original Framingham formula produced an average predicted risk of 12.3 percent. The observed CHD event rate was 15.3 percent.
-
-After recalibration, the average prediction changed to 14.9 percent, while the AUC remained 0.695.
-
-This illustrates the difference between discrimination and calibration.
-
-A monotonic adjustment can change the numerical probabilities without changing the ordering of patients.
-
-Logistic Regression and the hybrid model both produced a mean predicted risk of 14.8 percent.
-
-The recalibrated formula therefore achieved a similarly close average prediction without requiring a more complicated model.
-
-However, agreement between average predicted and observed risks does not establish good calibration across all risk levels.
-
-We must also remember that the original Framingham equation predicts a broader cardiovascular outcome than our CHD label.
-
-Before treating this as a confirmed result, the team should reproduce the analysis and verify that the recalibration parameters were estimated independently of the test set.`
+The Brier score is the mean squared error of the probability estimates, so lower is better. Recalibration slightly improves it here, but agreement in the mean and a Brier score do not establish calibration across risk groups. The original FRS targets broader CVD rather than CHD. Recalibration fits the CHD labels in our training set; local clinical use would require a separate validation study. These results are exploratory.`
 },
 
-/* ----------------------- SLIDE 12 ----------------------- */
+/* ----------------------- 11 · GROUPS ----------------------- */
 
 {
-    title: "Responsible AI and patient groups",
+    title: "Patient groups",
     section: "Responsible AI",
 
     html: `
-        ${heading(
-            "Performance is not consistent across groups",
-            "Full-test-set comparison of recall and discrimination."
-        )}
+        ${heading("Recall varies across patient groups", "CHD cases detected at each method's selected threshold")}
 
         <div class="card table-card">
             <table>
                 <thead>
-                    <tr>
-                        <th>Patient group</th>
-                        <th>Patients / events</th>
-                        <th>LR recall</th>
-                        <th>LR AUC</th>
-                        <th>Framingham recall</th>
-                    </tr>
+                    <tr><th>Group</th><th class="numeric">LR patients / events</th><th class="numeric">LR recall</th><th class="numeric">FRS patients / events</th><th class="numeric">FRS recall</th></tr>
                 </thead>
                 <tbody>
-                    <tr>
-                        <td>Women</td>
-                        <td>371 / 42</td>
-                        <td><strong>0.21</strong></td>
-                        <td>0.676</td>
-                        <td>0.32</td>
-                    </tr>
-                    <tr>
-                        <td>Men</td>
-                        <td>265 / 55</td>
-                        <td><strong>0.47</strong></td>
-                        <td>0.691</td>
-                        <td>0.76</td>
-                    </tr>
-                    <tr>
-                        <td>Age &lt; 45 †</td>
-                        <td>213 / 15</td>
-                        <td>0.07</td>
-                        <td>0.762</td>
-                        <td>0.20</td>
-                    </tr>
-                    <tr>
-                        <td>Age 55+</td>
-                        <td>200 / 49</td>
-                        <td>0.55</td>
-                        <td><strong>0.550</strong></td>
-                        <td>0.71</td>
-                    </tr>
+                    <tr><td>Women</td><td class="numeric">371 / 42</td><td class="numeric"><strong>0.21</strong></td><td class="numeric">363 / 41</td><td class="numeric">0.32</td></tr>
+                    <tr><td>Men</td><td class="numeric">265 / 55</td><td class="numeric"><strong>0.47</strong></td><td class="numeric">265 / 55</td><td class="numeric">0.76</td></tr>
+                    <tr><td>Age 55+</td><td class="numeric">200 / 49</td><td class="numeric">0.55</td><td class="numeric">197 / 48</td><td class="numeric">0.71</td></tr>
+                    <tr><td>Age under 45</td><td class="numeric">213 / 15</td><td class="numeric">0.07</td><td class="numeric">211 / 15</td><td class="numeric">0.20</td></tr>
                 </tbody>
             </table>
         </div>
 
-        <div class="grid2">
-
-            <div class="card featured">
-                <h3>Uneven recall</h3>
-                <p class="small">
-                    The displayed models identify a smaller
-                    proportion of event cases among women.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>Small subgroups</h3>
-                <p class="small">
-                    † Only 15 events below age 45.
-                    These estimates are not reliable.
-                </p>
-            </div>
-
-        </div>
-
-        <div class="callout warning">
-            Group differences require investigation.
-            They do not establish fairness or its absence.
-        </div>
+        <p class="muted center">FRS excludes 8 test patients with missing inputs. Under 45: only 15 events, so estimates are uncertain.</p>
     `,
 
-    source: "Source: results/comparison/by_group.csv · LR = Logistic Regression",
+    source: "Source: results/comparison/by_group.csv",
 
-    notes: `An overall performance score can hide important differences between groups.
+    notes: `An overall score can hide differences between groups.
 
-We therefore examined results separately for women, men and selected age groups.
+Logistic Regression finds 21 percent of the sick women, but 47 percent of the sick men. The Framingham formula shows the same pattern: 32 percent against 76 percent.
 
-For Logistic Regression, recall was 0.21 among women and 0.47 among men.
+The LR and FRS columns have separate denominators because the original FRS analysis excludes eight patients with missing inputs. Their recall values are not paired comparisons on identical groups. The under-45 group has only 15 events, so its estimates are uncertain.
 
-For the Framingham equation, recall was 0.32 among women and 0.76 among men.
-
-At the chosen classification thresholds, a smaller proportion of event cases was identified among women.
-
-Notice that AUC and recall tell different stories. Logistic Regression has relatively similar AUC values for women and men, yet the recall values differ considerably.
-
-This can occur because recall depends on the classification threshold and the distribution of predicted risks.
-
-Among patients aged 55 and above, Logistic Regression achieved an AUC of only 0.550.
-
-The under-45 group appears to have a higher AUC, but this subgroup contains only 15 events. The estimate is marked as unreliable.
-
-We should not claim that the system has passed a fairness evaluation. Nor can these numbers alone establish the cause of group differences.
-
-A responsible next step would examine uncertainty, calibration within groups, threshold selection and whether the data adequately represents the intended population.`
+This does not prove the system is unfair, but it shows where it is weaker and where more checks are needed before any real use.`
 },
 
-/* ----------------------- SLIDE 13 ----------------------- */
+/* ----------------------- 12 · PUBLISHED RESEARCH ----------------------- */
 
 {
     title: "Published research",
     section: "Related work",
 
     html: `
-        ${heading(
-            "How do our findings compare with larger studies?",
-            "Published evidence shows that model complexity alone does not guarantee better results."
-        )}
+        ${heading("Published studies put our results in context")}
 
         <div class="grid3">
+            <div class="card">
+                <span class="tag blue">Han et al. · 2024</span>
+                <h3 class="gap">GPT-4 · 47,468 UK patients</h3>
+                <p class="gap">GPT-4 <strong>0.725</strong></p>
+                <p>Framingham <strong>0.728</strong></p>
+                <p class="muted gap">Similar observed AUCs.</p>
+            </div>
 
             <div class="card">
-
-                <span class="tag blue">
-                    HAN ET AL. · 2024
-                </span>
-
-                <h3 style="margin-top:1cqw">
-                    GPT-4 · UK Biobank
-                </h3>
-
-                <div class="number">47,468</div>
-
-                <p class="small">Participants</p>
-
-                <div class="divider"></div>
-
-                <p>GPT-4: <strong>0.725</strong></p>
-                <p>Framingham: <strong>0.728</strong></p>
-                <p>ACC/AHA: <strong>0.733</strong></p>
-
+                <span class="tag blue">AdaCVD · 2025 preprint</span>
+                <h3 class="gap">Fine-tuned LLM · UK Biobank</h3>
+                <p class="gap">AdaCVD and boosted trees both scored <strong>0.738</strong> with base features.</p>
+                <p class="muted gap">Richer inputs improved AdaCVD to 0.774.</p>
             </div>
 
             <div class="card featured">
-
-                <span class="tag">
-                    ADACVD · 2025 PREPRINT
-                </span>
-
-                <h3 style="margin-top:1cqw">
-                    Fine-tuned LLM
-                </h3>
-
-                <div class="divider"></div>
-
-                <p>
-                    Outperformed established clinical
-                    scores in its benchmark.
-                </p>
-
-                <p>
-                    Matched strong tabular ML using
-                    base risk factors.
-                </p>
-
+                <span class="tag">Weng et al. · 2017</span>
+                <h3 class="gap">ML · 378,000 UK patients</h3>
+                <p class="gap">Neural network <strong>0.764</strong></p>
+                <p>ACC/AHA baseline <strong>0.728</strong></p>
+                <p class="muted gap">ML improved on this clinical baseline.</p>
             </div>
-
-            <div class="card">
-
-                <span class="tag blue">
-                    WENG ET AL. · 2017
-                </span>
-
-                <h3 style="margin-top:1cqw">
-                    UK primary care
-                </h3>
-
-                <div class="number">≈378k</div>
-
-                <p class="small">Patients</p>
-
-                <div class="divider"></div>
-
-                <p>Neural network: <strong>0.764</strong></p>
-                <p>ACC/AHA: <strong>0.728</strong></p>
-
-            </div>
-
-        </div>
-
-        <div class="callout">
-            Compare the patterns, not the raw AUC values:
-            cohorts, inputs and clinical outcomes differ.
         </div>
     `,
 
-    source: `Source:
-        ${ref(refs.han, "Han et al., iScience")}
-        · ${ref(refs.ada, "Lübeck et al., AdaCVD v1")}
-        · ${ref(refs.weng, "Weng et al., PLOS ONE")}`,
+    source: `Sources: ${ref(refs.han, "Han et al., iScience 2024")} · ${ref(refs.ada, "AdaCVD, arXiv 2025")} · ${ref(refs.weng, "Weng et al., PLOS ONE 2017")}`,
 
-    notes: `We compared the pattern in our results with external research.
+    notes: `How do our results compare with large studies?
 
-Han and colleagues published a study evaluating GPT-4 for ten-year cardiovascular risk prediction using the UK Biobank and Korean KoGES cohorts.
+Han and colleagues tested GPT-4 on 47,468 UK Biobank participants. GPT-4 scored 0.725, Framingham 0.728. The observed AUCs were similar.
 
-Among 47,468 UK Biobank participants, GPT-4 achieved an AUC of 0.725, Framingham achieved 0.728 and ACC/AHA achieved 0.733.
+In the 2025 AdaCVD preprint, the fine-tuned model and gradient-boosted trees both achieved 0.738 on base risk factors. AdaCVD reached 0.774 with broader patient information.
 
-In the Korean cohort, GPT-4 achieved 0.664 compared with 0.674 for ACC/AHA.
+Weng and colleagues used about 378,000 UK patients. Their neural network scored 0.764 against 0.728 for the ACC/AHA baseline, which is different from the Framingham baseline used by CardioLens.
 
-These findings are consistent with our observation that an LLM does not automatically outperform established clinical formulas.
-
-A more recent study, AdaCVD, takes a different approach. The authors extensively fine-tuned a language model using UK Biobank information.
-
-Their preprint reports that the model outperformed established clinical scores while matching strong tabular machine learning when using base risk factors.
-
-This supports an important distinction between general-purpose language models and task-specific fine-tuning.
-
-However, there is also evidence that machine learning can outperform established formulas.
-
-Weng and colleagues studied approximately 378,000 UK patients. Their best neural network achieved an AUC of 0.764 compared with 0.728 for the ACC/AHA algorithm.
-
-Therefore, the literature does not support a universal conclusion that AI is either always better or always worse.
-
-The datasets, clinical endpoints, input measurements and evaluation designs are different. We use these studies to contextualise our findings, not to create a direct leaderboard.`
+The cohorts differ, so we compare the patterns, not the exact numbers.`
 },
 
-/* ----------------------- SLIDE 14 ----------------------- */
+/* ----------------------- 13 · WHAT AI NEEDS ----------------------- */
 
 {
     title: "What AI needs",
-    section: "Research interpretation",
+    section: "Interpretation",
 
     html: `
-        ${heading(
-            "What could give AI a stronger advantage?",
-            "More informative data may matter more than a more complicated algorithm."
-        )}
+        ${heading("What could improve the next study", "Test these directions on independent, representative data")}
 
         <div class="grid3">
-
             <div class="card">
-                <span class="tag blue">SCALE</span>
-
-                <h2 style="margin:1cqw 0">
-                    More patients
-                </h2>
-
-                <p>
-                    Hundreds of thousands of records
-                    and many more observed events.
-                </p>
+                <h2>Scale</h2>
+                <p class="muted gap">Larger cohorts with more observed CHD events.</p>
             </div>
-
             <div class="card featured">
-                <span class="tag">RICHNESS</span>
-
-                <h2 style="margin:1cqw 0">
-                    30+ factors
-                </h2>
-
-                <p>
-                    Medical history, kidney disease,
-                    medications, family history,
-                    ethnicity and deprivation.
-                </p>
+                <h2>Richer information</h2>
+                <p class="muted gap">Additional factors, such as medical history and medications.</p>
             </div>
-
             <div class="card">
-                <span class="tag blue">TIME</span>
-
-                <h2 style="margin:1cqw 0">
-                    Repeated visits
-                </h2>
-
-                <p>
-                    Longitudinal records may capture
-                    changes that a single baseline
-                    measurement cannot show.
-                </p>
-            </div>
-
-        </div>
-
-        <div class="card dark">
-            <h3>Example from published research</h3>
-
-            <div class="flow" style="margin-top:1cqw">
-                <div class="center" style="flex:1">
-                    <div class="big">0.728</div>
-                    <p class="small muted">ACC/AHA</p>
-                </div>
-
-                <span class="flow-arrow" style="color:#99f6e4">
-                    →
-                </span>
-
-                <div class="center" style="flex:1">
-                    <div class="big teal">0.764</div>
-                    <p class="small muted">Neural network</p>
-                </div>
+                <h2>Time</h2>
+                <p class="muted gap">Repeated visits to capture changes in risk factors.</p>
             </div>
         </div>
+
+        <div class="callout">Priorities: independent validation, richer data and assessment of local populations.</div>
     `,
 
-    source: `Source:
-        ${ref(refs.weng, "Weng et al., 2017")}
-        · ${ref(refs.ada, "AdaCVD, 2025 preprint")}`,
+    source: `Source: ${ref(refs.weng, "Weng et al., 2017")}`,
 
-    notes: `What makes some large-scale studies different from our experiment?
+    notes: `What could we investigate in a follow-up study?
 
-The first difference is scale. A much larger population provides more observed events and allows models to learn from a wider variety of patient profiles.
+First, larger cohorts with more observed CHD events, to investigate whether additional patterns can be learned reliably.
 
-The second difference is the richness of the measurements.
+Second, richer information, such as kidney disease, atrial fibrillation, medications and family history. Our dataset is limited to a relatively small set of basic risk factors.
 
-Our dataset contains 15 measurements. Larger clinical databases can provide more than 30 factors, including additional diagnoses, medication history, kidney disease, atrial fibrillation, rheumatoid arthritis, family history, ethnicity and socioeconomic circumstances.
+Third, time: many visits per patient, so the model can see changes.
 
-The third difference is time.
-
-Our project primarily uses baseline measurements. Electronic health records may include repeated visits and changes in patient characteristics.
-
-These differences provide additional opportunities for machine learning to identify useful relationships.
-
-The study by Weng and colleagues illustrates that improvements are possible, although the gain in AUC was still moderate.
-
-AdaCVD also highlights the potential value of heterogeneous patient information and flexible input formats.
-
-Access is a practical limitation. Hospital and general-practitioner records are generally protected, and resources such as the UK Biobank require research approval.
-
-Our conclusion is not that a particular dataset size guarantees success. Rather, adding meaningful information and validating across diverse populations may be more useful than simply increasing model complexity.`
+We did not test these proposed improvements. Large and rich data can help, but our study does not establish a necessary dataset size or guarantee that another method will outperform a clinical score.`
 },
 
-/* ----------------------- SLIDE 15 ----------------------- */
+/* ----------------------- 14 · TARGET CALCULATOR ----------------------- */
 
 {
-    title: "Bidirectional target risk calculator",
-    section: "Application innovation · PR #9",
+    title: "Target risk calculator",
+    section: "The app",
 
     html: `
-        ${heading(
-            "What must change to reach a target risk?",
-            "From manual what-if sliders to interactive counterfactual exploration."
-        )}
+        ${heading("Which inputs approach a target estimate?", "Target Risk Calculator by WONG Yau Wai")}
 
-        <div class="target-v21" id="targetCalculatorV21">
-
-            <div class="grid2">
-
-                <!-- LEFT: INTERACTIVE TARGET SELECTION -->
-
-                <div class="card">
-
-                    <div class="target-heading">
-
-                        <span class="tag">
-                            WONG Yau Wai · PR #9
-                        </span>
-
-                        <span class="tag blue">
-                            CONCEPT PREVIEW
-                        </span>
-
-                    </div>
-
-                    <h3>Select a hypothetical target risk</h3>
-
-                    <div class="targets"
-                         role="group"
-                         aria-label="Select a hypothetical target risk">
-
-                        <button class="target selected"
-                                data-target="10"
-                                aria-pressed="true">
-                            10%
-                        </button>
-
-                        <button class="target"
-                                data-target="20"
-                                aria-pressed="false">
-                            20%
-                        </button>
-
-                        <button class="target"
-                                data-target="30"
-                                aria-pressed="false">
-                            30%
-                        </button>
-
-                    </div>
-
-                    <div class="risk-relationship">
-
-                        <div class="risk-side">
-
-                            <div class="risk-caption">
-                                Original risk
-                            </div>
-
-                            <div class="risk-original">
-                                Patient prediction
-                            </div>
-
-                        </div>
-
-                        <div class="risk-arrow">
-
-                            <span class="risk-arrow-icon">
-                                ⇄
-                            </span>
-
-                            <span class="risk-arrow-label">
-                                Bidirectional
-                            </span>
-
-                        </div>
-
-                        <div class="risk-side">
-
-                            <div class="risk-caption">
-                                Target risk
-                            </div>
-
-                            <div class="risk-selected"
-                                 id="selectedRiskV21">
-                                10%
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                    <div class="calculator-actions">
-
-                        <button class="search-demo-button"
-                                id="demonstrateSearchV21">
-
-                            ▶ Demonstrate search
-
-                        </button>
-
-                        <a class="open-calculator-button"
-                           href="${appURL}/?example=2"
-                           target="_blank"
-                           rel="noopener noreferrer"
-                           title="Open CardioLens with a higher-risk example">
-
-                            Open live calculator ↗
-
-                        </a>
-
-                    </div>
-
+        <div class="grid2">
+            <div class="card">
+                <h3>1. Pick a target</h3>
+                <div class="targets">
+                    <span class="target">10%</span>
+                    <span class="target selected">20%</span>
+                    <span class="target">30%</span>
                 </div>
+                <h3>2. The app searches</h3>
+                <p class="muted">It tries many combinations and shows the closest one.</p>
+            </div>
 
-                <!-- RIGHT: MODEL INPUT EXPLORATION -->
-
-                <div class="card">
-
-                    <div class="target-heading">
-
-                        <h3>Model input exploration</h3>
-
-                        <span class="tag">
-                            ML ONLY
-                        </span>
-
-                    </div>
-
-                    <div class="factor-group-label">
-                        Adjustable model inputs
-                    </div>
-
-                    <div class="factor-grid">
-
-                        <div class="factor-item adjustable">
-
-                            <span class="factor-icon">↕</span>
-
-                            Systolic BP
-
-                        </div>
-
-                        <div class="factor-item adjustable">
-
-                            <span class="factor-icon">↕</span>
-
-                            Cholesterol
-
-                        </div>
-
-                        <div class="factor-item adjustable">
-
-                            <span class="factor-icon">↕</span>
-
-                            BMI
-
-                        </div>
-
-                        <div class="factor-item adjustable">
-
-                            <span class="factor-icon">⇄</span>
-
-                            Smoking
-
-                        </div>
-
-                    </div>
-
-                    <div class="factor-group-label">
-                        Fixed inputs — never changed
-                    </div>
-
-                    <div class="factor-grid">
-
-                        <div class="factor-item fixed">
-
-                            <svg class="lock-icon"
-                                 viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round"
-                                 aria-hidden="true">
-
-                                <rect x="4" y="10"
-                                      width="16" height="11"
-                                      rx="2"/>
-
-                                <path d="M7 10V7a5 5 0 0 1 10 0v3"/>
-
-                                <path d="M12 14v3"/>
-
-                            </svg>
-
-                            Age
-
-                        </div>
-
-                        <div class="factor-item fixed">
-
-                            <svg class="lock-icon"
-                                 viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round"
-                                 aria-hidden="true">
-
-                                <rect x="4" y="10"
-                                      width="16" height="11"
-                                      rx="2"/>
-
-                                <path d="M7 10V7a5 5 0 0 1 10 0v3"/>
-
-                                <path d="M12 14v3"/>
-
-                            </svg>
-
-                            Sex
-
-                        </div>
-
-                    </div>
-
-                    <div class="technical-details">
-
-                        <span class="tag">
-                            Logistic Regression
-                        </span>
-
-                        <span class="tag blue">
-                            No Ollama required
-                        </span>
-
-                        <span class="tag risk">
-                            Above 50%: warning
-                        </span>
-
-                    </div>
-
+            <div class="card">
+                <h3>Changes</h3>
+                <div class="chips">
+                    <span class="chip on">Blood pressure</span>
+                    <span class="chip on">Cholesterol</span>
+                    <span class="chip on">BMI</span>
+                    <span class="chip on">Smoking</span>
                 </div>
-
-            </div>
-
-            <!-- INTERACTIVE ALGORITHM WORKFLOW -->
-
-            <div class="workflow-v21"
-                 role="group"
-                 aria-label="Counterfactual search workflow">
-
-                <button class="workflow-step current"
-                        data-stage="0"
-                        aria-pressed="true">
-
-                    <span class="workflow-number">01</span>
-
-                    Select target
-
-                </button>
-
-                <button class="workflow-step"
-                        data-stage="1"
-                        aria-pressed="false">
-
-                    <span class="workflow-number">02</span>
-
-                    Search scenarios
-
-                </button>
-
-                <button class="workflow-step"
-                        data-stage="2"
-                        aria-pressed="false">
-
-                    <span class="workflow-number">03</span>
-
-                    Compare results
-
-                </button>
-
-                <button class="workflow-step"
-                        data-stage="3"
-                        aria-pressed="false">
-
-                    <span class="workflow-number">04</span>
-
-                    Apply scenario
-
-                </button>
-
-            </div>
-
-            <!-- VISUAL WORKFLOW PROGRESS -->
-
-            <div class="workflow-track"
-                 aria-hidden="true">
-
-                <div class="workflow-progress"
-                     id="workflowProgressV21">
+                <h3 class="gap">Never changes</h3>
+                <div class="chips">
+                    <span class="chip">Age</span>
+                    <span class="chip">Sex</span>
                 </div>
-
             </div>
-
-            <!-- DYNAMIC EXPLANATION -->
-
-            <div class="workflow-description"
-                 aria-live="polite">
-
-                <span class="workflow-description-icon"
-                      id="workflowIconV21"
-                      aria-hidden="true">
-                    ◎
-                </span>
-
-                <div class="workflow-description-text"
-                     id="workflowTextV21">
-
-                    Select a hypothetical 10% target.
-                    The search direction depends on the
-                    original model prediction.
-
-                </div>
-
-            </div>
-
-            <!-- RESPONSIBLE AI DISCLAIMER -->
-
-            <div class="preview-disclaimer">
-
-                <strong>Concept preview only.</strong>
-
-                Actual predictions require the live app.
-                Model responses are not proven treatment effects.
-
-            </div>
-
         </div>
+
+        <div class="callout">Hypothetical model scenarios only. Changes do not establish treatment effects.</div>
     `,
 
-    source: "Source: CardioLens · WONG Yau Wai · Pull request #9 · 17 December 2026",
+    source: "Source: CardioLens app · pull request #9",
 
-    notes: `I will now introduce my individual contribution to CardioLens: the bidirectional target risk calculator and dynamic risk comparison.
+    notes: `The original what-if sliders answer one question: if I change a measurement, how does the risk change?
 
-The original what-if sliders answer a forward question: if we change a measurement, how does the model prediction change?
+The target calculator reverses this. The user picks a target risk, 10, 20 or 30 percent. The app tries many combinations of blood pressure, cholesterol, BMI and smoking, and shows the combination that comes closest to the target. Age and sex never change.
 
-My feature reverses this question.
+The user can then apply that scenario to the form. It also works in the other direction, to show how the model reacts when risk factors get worse.
 
-Instead of manually adjusting several measurements, the user can select a hypothetical target risk of 10 percent, 20 percent or 30 percent.
-
-[INTERACTION: Select the 20 percent target.]
-
-The selected target is now displayed on the right-hand side of the relationship diagram.
-
-The double-headed arrow represents bidirectional exploration. The required direction depends on whether the selected target is above or below the original model prediction.
-
-[INTERACTION: Click Demonstrate search.]
-
-The algorithm can be explained in four stages.
-
-First, the user selects a target risk.
-
-Second, the actual application explores combinations of four adjustable inputs: systolic blood pressure, total cholesterol, BMI and smoking status.
-
-Notice that age and sex remain fixed. These are not modified during the search.
-
-Third, the application uses the Logistic Regression prediction endpoint to compare candidate scenarios and identify the prediction closest to the selected target.
-
-The application displays the predicted risk difference and the changes to the input measurements.
-
-Fourth, the user can apply the selected hypothetical scenario to the original form for further exploration.
-
-[INTERACTION: Click individual workflow stages if more explanation is needed.]
-
-This is a simple form of counterfactual explanation. Instead of only explaining why a model produced a particular output, we explore what alternative inputs could change that output.
-
-The feature uses the existing machine learning prediction endpoint. It does not depend on the language model or Ollama.
-
-I also implemented a visual warning banner when predicted risk exceeds 50 percent.
-
-From a technical perspective, the calculator generates multiple prediction requests and compares the results against the selected target.
-
-The animation displayed on this presentation slide is an illustration of the algorithm, not a real calculation.
-
-The actual calculator runs in our CardioLens application, which I will demonstrate next.
-
-It is important to emphasise that changing inputs in a prediction model does not establish the real-world effect of treatment. These scenarios illustrate model behaviour, not medical recommendations.
-
-[INTERACTION: Click Open live calculator, or continue to Slide 16 for the full demonstration.]`
+This is a simple form of counterfactual explanation. It shows how the model responds, not the proven effect of treatment. I will show it live now.`
 },
 
-/* ----------------------- SLIDE 16 ----------------------- */
+/* ----------------------- 15 · DEMO ----------------------- */
 
 {
     title: "Live demonstration",
-    section: "CardioLens application",
+    section: "The app",
 
     html: `
-        ${heading(
-            "Live demonstration",
-            "From patient information to prediction, explanation and scenario exploration."
-        )}
+        ${heading("Live demonstration")}
 
         <div class="grid3">
-
-            <a class="demo-link"
-               href="${appURL}/?example=0"
-               target="_blank" rel="noopener">
-                <strong>Lower-risk example ↗</strong>
-                <span>Open the first demonstration case</span>
+            <a class="demo-link" href="${appURL}/?example=1" target="_blank" rel="noopener">
+                <strong>1. Patient and risk ↗</strong>
+                <span>Input, risk, factors, what-if</span>
             </a>
-
-            <a class="demo-link"
-               href="${appURL}/?example=1"
-               target="_blank" rel="noopener">
-                <strong>Average example ↗</strong>
-                <span>Inspect the prediction and factors</span>
+            <a class="demo-link" href="${appURL}/?example=2" target="_blank" rel="noopener">
+                <strong>2. Target calculator ↗</strong>
+                <span>Higher-risk patient</span>
             </a>
-
-            <a class="demo-link"
-               href="${appURL}/?example=2"
-               target="_blank" rel="noopener">
-                <strong>Higher-risk example ↗</strong>
-                <span>Explore target-risk scenarios</span>
+            <a class="demo-link" href="${appURL}/?example=1&summary=1" target="_blank" rel="noopener">
+                <strong>3. Summary ↗</strong>
+                <span>Plain-language text by the local LLM</span>
             </a>
-
         </div>
 
-        <div class="grid2">
-
-            <a class="demo-link"
-               href="${appURL}/?example=1&summary=1"
-               target="_blank" rel="noopener">
-                <strong>Plain-language summary ↗</strong>
-                <span>Ollama or template fallback</span>
-            </a>
-
-            <a class="demo-link"
-               href="${appURL}/#evidence"
-               target="_blank" rel="noopener">
-                <strong>Model evidence ↗</strong>
-                <span>Compare methods and patient groups</span>
-            </a>
-
-        </div>
-
-        <div class="card dark">
-            <h3>Demonstration sequence</h3>
-
-            <p class="muted" style="margin-top:.6cqw">
-                Input validation → Risk prediction →
-                Factor explanation → What-if sliders →
-                Target calculator → Summary → Evidence
-            </p>
-        </div>
-
-        <div class="callout warning">
-            The live application requires a running local backend.
-            Offline fallback: explain the workflow using this slide
-            and the target calculator preview.
-        </div>
+        <a class="demo-link" href="${appURL}/#evidence" target="_blank" rel="noopener">
+            <strong>4. Model evidence ↗</strong>
+            <span>The comparison and patient groups, inside the app</span>
+        </a>
     `,
 
-    source: "Source: CardioLens application · DEMO.md · Local server: 127.0.0.1:8000",
+    source: "Runs locally at 127.0.0.1:8000",
 
-    notes: `We will now demonstrate the working application.
+    notes: `Open the average example. Show the input check, the risk estimate, and the factors that push the risk up or down. Move one what-if slider.
 
-Start with the average example and explain how patient information is entered and validated.
+Open the higher-risk example. Run the target calculator, show the closest scenario and the changed inputs, and apply it.
 
-Generate the ten-year risk estimate. Point out that Logistic Regression produces the numerical prediction.
+Open the summary. The language model only writes the text; Logistic Regression makes the prediction. If Ollama is not running, the app shows a template text instead: say so.
 
-Show the factor explanation and describe how individual measurements move the model estimate relative to an average patient.
+Finally, open the evidence view with the comparison and the patient groups.
 
-Next, demonstrate the manual what-if sliders. Change an input and observe how the estimate responds.
-
-Now introduce the target risk calculator.
-
-Choose a hypothetical target from the available options. Allow the application to search for scenarios. Show the original risk, closest model estimate and changed inputs.
-
-Explain which inputs remain fixed. Demonstrate the comparison and apply the selected scenario.
-
-Where appropriate, demonstrate the opposite direction using another target or example patient. Only report values actually produced by the application.
-
-Next, request the plain-language summary. Explain that the language model communicates the prediction rather than calculating it.
-
-If Ollama is unavailable, acknowledge that the application is using its template fallback.
-
-Finally, open the evidence section to show the model comparison and subgroup results.
-
-Remind the audience that the example cases are for demonstration only.
-
-If the backend is unavailable, do not invent outputs. Return to the previous slide and explain the implemented workflow and limitations.`
+If the app does not start, do not invent results. Go back to the previous slide and explain it there.`
 },
 
-/* ----------------------- SLIDE 17 ----------------------- */
+/* ----------------------- 16 · LIMITATIONS ----------------------- */
 
 {
-    title: "Limitations and ethics",
+    title: "Limitations",
     section: "Critical evaluation",
 
     html: `
-        ${heading(
-            "What our system cannot establish",
-            "A working prototype is not the same as a clinically validated medical tool."
-        )}
+        ${heading("Limitations and risks", "Findings apply to this academic prototype and dataset")}
 
         <div class="grid2">
-
-            <div class="card">
-                <h3>Dataset limitations</h3>
-                <p>
-                    Historical US population from the
-                    1950s–1960s. Results cannot be
-                    assumed to transfer to Hong Kong today.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>Prediction uncertainty</h3>
-                <p>
-                    Moderate AUC around 0.69.
-                    Only 46–97 test events.
-                    Small differences are uncertain.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>Experimental limitations</h3>
-                <p>
-                    Broader CVD baseline versus CHD outcome.
-                    LLM testing used a 300-patient subset
-                    and a 4-bit model.
-                </p>
-            </div>
-
-            <div class="card">
-                <h3>Responsible use</h3>
-                <p>
-                    Uneven subgroup performance.
-                    What-if results show associations,
-                    not treatment effects.
-                </p>
-            </div>
-
+            <div class="card"><h3>Population mismatch</h3><p class="muted gap">Historical US cohort. No external Hong Kong validation.</p></div>
+            <div class="card"><h3>Class imbalance and uncertainty</h3><p class="muted gap">About 15% positives. Only 46 shared test events.</p></div>
+            <div class="card"><h3>Different outcomes</h3><p class="muted gap">FRS predicts broader CVD. Our dataset labels CHD.</p></div>
+            <div class="card"><h3>Generalization risk</h3><p class="muted gap">LR AUC: 0.762 validation, 0.697 full test. Additional analyses reuse the test set.</p></div>
+            <div class="card"><h3>Scenario interpretation</h3><p class="muted gap">Model associations do not establish treatment effects.</p></div>
+            <div class="card"><h3>Clinical readiness</h3><p class="muted gap">No clinical thresholds or LLM summary quality validated.</p></div>
         </div>
 
-        <div class="callout warning">
-            Academic prototype only. Not for clinical use,
-            diagnosis or treatment decisions.
-        </div>
+        <div class="callout warning">Academic prototype. Not for clinical use.</div>
     `,
 
-    source: "Source: CardioLens · Experimental limitations and responsible AI assessment",
+    source: "",
 
-    notes: `It is important to be clear about what this system can and cannot establish.
+    notes: `We want to be clear about the limits.
 
-First, the dataset is historical. It comes from an American population studied decades ago, and we cannot assume that its relationships are representative of contemporary Hong Kong patients.
+The data is from an American study of the 1950s and 60s. It does not represent Hong Kong patients today.
 
-Second, discrimination is moderate. The leading methods achieve AUC values around 0.69, and the relatively small number of observed events creates uncertainty.
+Only about 15 percent of patients had an event. The shared test set has 46 events, and the full test set has 97, so small performance differences are uncertain. The validation-to-test drop in LR AUC may indicate overfitting or sampling variability. A new dataset is needed to confirm the exploratory findings because we evaluated several feature sets on the same test patients.
 
-Third, the baseline formula and our target do not describe exactly the same outcome. The BMI-based Framingham equation predicts general cardiovascular disease, while our dataset label concerns coronary heart disease.
+The Framingham version we used predicts general cardiovascular disease, while our label is coronary heart disease only.
 
-Fourth, the language model evaluation was restricted to a smaller patient subset and used a four-bit model. Different models, training configurations and larger samples could produce different results.
+The language model was tested on a 300-patient subset and in 4-bit form.
 
-Fifth, the patient-group findings show potentially important differences in performance. Further assessment is necessary before making any fairness claims.
+What-if results show how the model reacts, not the effect of real treatment.
 
-Finally, factor explanations and what-if scenarios describe how the statistical model responds to inputs. They cannot establish causal treatment effects.
+We did not validate the LLM-generated summaries for clinical quality. A threshold selected by F1 is an experimental decision rule and not a treatment threshold.
 
-Even the plain-language summary may contain inaccuracies, so the language model should not be treated as an independent medical authority.
-
-Further work would require independent validation, appropriate calibration assessment, investigation of subgroup performance and evaluation of practical clinical utility.
-
-CardioLens is an academic prototype and should not be used for medical decisions.`
+CardioLens is an academic prototype and is not for clinical use.`
 },
 
-/* ----------------------- SLIDE 18 ----------------------- */
+/* ----------------------- 17 · CONCLUSION ----------------------- */
 
 {
     title: "Conclusion",
-    section: "Key findings",
+    section: "Conclusion",
 
     html: `
-        ${heading(
-            "Use simple ML to predict. Use the LLM to explain.",
-            "Our application architecture follows the evidence from our experiments."
-        )}
+        ${heading("What we learned from CardioLens")}
 
         <div class="grid3">
-
             <div class="card">
-                <div class="number">01</div>
-                <h3>Prediction</h3>
-
-                <p>
-                    No tested method demonstrated
-                    a clear advantage over Framingham
-                    on the public Framingham dataset.
-                </p>
+                <div class="number">1</div>
+                <h3>Comparable AUCs</h3>
+                <p class="muted gap">LR ranked highest. No clear AUC advantage over Framingham was established.</p>
             </div>
-
             <div class="card">
-                <div class="number">02</div>
-                <h3>Data quality</h3>
-
-                <p>
-                    Available measurements appear to
-                    constrain performance. Richer data
-                    may offer more opportunity.
-                </p>
+                <div class="number">2</div>
+                <h3>Limited evidence</h3>
+                <p class="muted gap">Exploratory gains were small. Independent validation is needed.</p>
             </div>
-
             <div class="card featured">
-                <div class="number">03</div>
-                <h3>Practical design</h3>
-
-                <p>
-                    Logistic Regression estimates risk.
-                    The LLM supports communication,
-                    not independent diagnosis.
-                </p>
+                <div class="number">3</div>
+                <h3>Practical prototype</h3>
+                <p class="muted gap">LR predicts risk. The LLM writes plain-language summaries.</p>
             </div>
-
         </div>
-
-        <div class="card dark center">
-            <h2 style="color:#99f6e4">
-                The right tool for the right task.
-            </h2>
-
-            <p class="muted" style="margin-top:.8cqw">
-                Predict → Explain → Explore → Validate
-            </p>
-        </div>
-
-        <p class="small muted center">
-            Academic prototype · Not for clinical use
-        </p>
     `,
 
-    source: "Source: CardioLens · Main experimental results and additional analysis",
+    source: "",
 
-    notes: `Let us return to our original question.
+    notes: `Back to our question: is AI better than the doctors' formula?
 
-Is AI really better than the formula doctors already use?
+On our public Framingham dataset, Logistic Regression achieved the highest observed AUC, but our exploratory comparison did not establish a clear improvement over the formula. Framingham achieved the highest F1 and recall on the shared test set. Fine-tuning improved the LLM compared with zero-shot.
 
-On the public Framingham dataset, none of our tested AI methods demonstrated a clear improvement over the Framingham formula.
+The learning curve shows diminishing gains within the sample sizes tested. Our feature and hybrid experiments did not show a consistent AUC improvement, and recalibration improved average risk agreement. We should confirm these patterns on independent, more representative data.
 
-Logistic Regression achieved the highest observed AUC in the shared comparison, but the difference was small.
+So CardioLens uses the right tool for each task. Simple machine learning makes the prediction. The app explains the factors and lets the user explore scenarios. The language model only writes the summary text.
 
-The zero-shot language model was weaker. Fine-tuning improved it, but did not demonstrate an advantage over simpler machine learning.
-
-Our additional analysis suggests that the available patient information constrains the results. Increasing the training sample within our dataset or adding all available measurements produced limited additional improvement.
-
-Recalibration also showed that a relatively simple adjustment could bring average predicted risk closer to the observed event rate without improving discrimination.
-
-Published research suggests that larger and richer clinical datasets may provide opportunities for further improvement.
-
-We therefore designed CardioLens around a separation of responsibilities.
-
-Logistic Regression calculates the numerical prediction. The application explains contributing factors and allows users to explore model-based scenarios. The language model helps communicate results in plain language.
-
-Our project demonstrates that choosing an appropriate method can be more valuable than choosing the most complex method.
-
-Our final recommendation for this prototype is simple: use machine learning to predict and the language model to explain.`
+We selected LR for its observed ranking performance, speed and interpretability. Its imperfect recall, subgroup differences and limited validation prevent clinical use.`
 },
 
-/* ----------------------- SLIDE 19 ----------------------- */
+/* ----------------------- TEAM CONTRIBUTIONS ----------------------- */
+
+{
+    title: "Team contributions",
+    section: "Project delivery",
+
+    html: `
+        ${heading("Team contributions", "Four members, one integrated research prototype")}
+        <div class="grid2">
+            <div class="card">
+                <h3>WONG Chun Yan (Scott)</h3>
+                <p class="muted">Logistic Regression, validation threshold tuning, class weighting experiments and final test evaluation.</p>
+                <p class="small gap">PR #1: baseline model and results.</p>
+            </div>
+            <div class="card">
+                <h3>ZHANG Yaohui (Hui)</h3>
+                <p class="muted">Random Forest, grid search, validation and test evaluation.</p>
+                <p class="small gap">PR #2: Random Forest model and results.</p>
+            </div>
+            <div class="card">
+                <h3>BABA Karim</h3>
+                <p class="muted">Shared preprocessing, Framingham benchmark, LLM experiments and integration. Additional exploratory analyses.</p>
+                <p class="small gap">PR #12: learning curve, feature sets, hybrid and recalibration.</p>
+            </div>
+            <div class="card">
+                <h3>WONG Yau Wai (Jason)</h3>
+                <p class="muted">UI enhancements, bidirectional target calculator, risk comparison and scenario interaction.</p>
+                <p class="small gap">PR #9: calculator and frontend changes.</p>
+            </div>
+        </div>
+    `,
+    source: "Source: CardioLens repository, PRs #1, #2, #9 and #12; contribution summary",
+    notes: `These are the main technical contributions. The members worked together to integrate the model outputs into one prototype. Scott implemented the original LR baseline and threshold experiments; Karim's separate additional analysis refits LR for further research. Hui implemented and tuned the Random Forest. Jason implemented the target calculator.`
+},
+
+/* ----------------------- 18 · QUESTIONS ----------------------- */
 
 {
     title: "Questions",
@@ -3590,72 +2006,39 @@ Our final recommendation for this prototype is simple: use machine learning to p
     cover: true,
 
     html: `
-        <div>
-            <span class="tag">
-                END OF PRESENTATION
-            </span>
-        </div>
-
-        <div class="cover-title">
-            Thank <span>you.</span>
-        </div>
-
-        <p class="cover-subtitle">
-            Questions &amp; discussion
-        </p>
-
+        <div class="cover-title">Thank <span>you.</span></div>
+        <p class="cover-subtitle">Questions and discussion</p>
         ${pulse}
-
         <div class="team">
-            BABA Karim &nbsp; · &nbsp;
-            WONG Chun Yan &nbsp; · &nbsp;
-            WONG Yau Wai &nbsp; · &nbsp;
-            ZHANG Yaohui
+            BABA Karim &nbsp;·&nbsp; WONG Chun Yan &nbsp;·&nbsp;
+            WONG Yau Wai &nbsp;·&nbsp; ZHANG Yaohui
         </div>
-
-        <div class="tags">
-            <span class="tag">Model comparison</span>
-            <span class="tag">Responsible AI</span>
-            <span class="tag">Target risk calculator</span>
-            <span class="tag">Future research</span>
-        </div>
-
-        <p class="small" style="color:#cbe1e9">
-            CardioLens is an academic prototype
-            and is not intended for clinical use.
-        </p>
     `,
 
-    source: "CardioLens · UFCE3P-30-3 · AY26/27",
+    source: "Academic prototype · Not for clinical use",
 
-    notes: `Thank you for listening to our presentation.
+    notes: `Possible questions:
 
-We welcome questions about our experimental design, machine learning models, LLM fine-tuning, responsible AI considerations or application implementation.
+Why Logistic Regression in the app?
+It has the highest observed AUC on the shared test set, is fast, and its coefficients make factor-level interpretation possible. No clear superiority was established.
 
-Possible questions and answers:
+Why not use the LLM to predict?
+Zero-shot Qwen had the lowest observed AUC. Fine-tuning improved it, but its observed AUC was still close to the simpler models and training required a GPU.
 
-Why did you choose Logistic Regression?
-It was computationally efficient and achieved competitive observed discrimination. It also supports straightforward factor explanations.
+Why do AUC values differ between slides?
+The main comparison uses the 294 patients all methods share. The additional analysis uses the full test set of 636, imputes missing Framingham inputs, and refits LR with C=0.5 for the hybrid experiment.
 
-Why not use the LLM directly for prediction?
-The zero-shot model performed worse, and fine-tuning did not demonstrate a clear advantage over simpler methods.
+Did you use the test set for model selection?
+Original thresholds were chosen on validation data. The additional feature and learning-curve experiments revisit the test set, so their results are exploratory and should be confirmed independently.
 
-Why are there different AUC values on different slides?
-The primary comparison uses 294 shared patients. The additional analysis uses the full test set of 636 patients.
+Is the target calculator medical advice?
+No. It shows how the model reacts to changes, not the effect of treatment.
 
-Is your calculator giving medical advice?
-No. It explores hypothetical model inputs and outputs. It does not demonstrate causal treatment effects.
+Could CardioLens be used in Hong Kong?
+Not without local data, recalibration and clinical validation.
 
-Can CardioLens be used in Hong Kong hospitals?
-No. Independent local validation and clinical evaluation would be required.
-
-What would you improve next?
-We would reproduce all additional experiments, obtain richer and more representative data, evaluate calibration across risk levels, investigate subgroup performance and assess clinical utility.
-
-What is your main contribution?
-We performed a controlled comparison of five approaches and built an application that separates prediction, explanation and scenario exploration.
-
-Use the overview shortcut G to return to any slide during questions.`
+What would you do next?
+Test on larger, richer and local data, and check calibration and group performance there.`
 }
 
 ];
@@ -3714,19 +2097,19 @@ let currentMetric = "auc";
 const metricDescriptions = {
     auc: {
         title: "ROC-AUC",
-        insight: "Highest observed AUC, but only slightly above Framingham at 0.684."
+        insight: "Framingham: 0.684. A difference of 0.006."
     },
     precision: {
         title: "Precision",
-        insight: "The highest observed proportion of true event cases among positive predictions."
+        insight: "Share of flagged patients who really had a CHD event."
     },
     recall: {
         title: "Recall",
-        insight: "The highest observed proportion of event cases identified at the selected threshold."
+        insight: "Share of CHD cases found. The formula finds the most."
     },
     f1: {
         title: "F1 score",
-        insight: "The highest observed balance between precision and recall."
+        insight: "Balance of precision and recall. The formula is best."
     }
 };
 
@@ -3957,7 +2340,7 @@ function renderLearningChart() {
 
     learningData.forEach(([n, auc], index) => {
 
-        const offset = index === 2 ? 29 : -17;
+        const offset = index === 2 || index === 4 ? 29 : -17;
 
         svg += `
             <circle cx="${x(n)}" cy="${y(auc)}"
@@ -4015,12 +2398,6 @@ function renderFeatureChart() {
             </div>
         `).join("")}
 
-        <div class="divider"></div>
-
-        <p class="small muted">
-            Measurements: 2 → 7 → 10 → 15.
-            Bars use the full 0–1 AUC scale.
-        </p>
     `;
 }
 
@@ -4028,6 +2405,28 @@ renderMetricChart();
 renderIntervalChart();
 renderLearningChart();
 renderFeatureChart();
+
+function renderThresholdChart() {
+    const x = i => 105 + i * 132;
+    const y = f => 285 - f / .5 * 220;
+    let svg = `<svg class="chart threshold-chart" viewBox="0 0 735 355" role="img" aria-label="Validation F1 at five classification thresholds">
+        <text x="20" y="24" class="strong">Validation F1-score</text>`;
+    [0, .1, .2, .3, .4, .5].forEach(v => {
+        svg += `<line x1="80" y1="${y(v)}" x2="685" y2="${y(v)}" stroke="#dbe6eb"/>
+            <text x="65" y="${y(v)+6}" text-anchor="end">${v.toFixed(1)}</text>`;
+    });
+    svg += `<polyline points="${thresholdData.map(([,f],i)=>`${x(i)},${y(f)}`).join(" ")}" fill="none" stroke="#0f766e" stroke-width="4" stroke-linejoin="round"/>`;
+    thresholdData.forEach(([t,f],i) => {
+        const selected = t === .2;
+        svg += `<circle cx="${x(i)}" cy="${y(f)}" r="${selected?10:7}" fill="${selected?'#0f766e':'#648597'}" stroke="white" stroke-width="2"/>
+            <text x="${x(i)}" y="${y(f)-17}" class="strong" text-anchor="middle">${f.toFixed(3)}</text>
+            <text x="${x(i)}" y="315" class="${selected?'strong':''}" text-anchor="middle">${t.toFixed(2)}</text>`;
+    });
+    svg += `<text x="375" y="345" class="strong" text-anchor="middle">Classification threshold</text></svg>`;
+    document.getElementById("thresholdChart").innerHTML = svg;
+}
+
+renderThresholdChart();
 
 /* ============================================================
    INTERACTIVE CHART AND CALCULATOR CONTROLS
@@ -4038,357 +2437,6 @@ document.querySelectorAll("[data-metric]").forEach(button => {
         renderMetricChart(button.dataset.metric);
     });
 });
-
-/* ============================================================
-   CARDIOLENS V2.1
-   INTERACTIVE COUNTERFACTUAL WORKFLOW PREVIEW
-
-   Presentation-only animation.
-   No medical predictions are generated here.
-   ============================================================ */
-
-(function initialiseTargetCalculatorV21() {
-
-    const calculator =
-        document.getElementById("targetCalculatorV21");
-
-    if (!calculator) {
-        return;
-    }
-
-    const targetButtons = [
-        ...calculator.querySelectorAll("[data-target]")
-    ];
-
-    const workflowButtons = [
-        ...calculator.querySelectorAll("[data-stage]")
-    ];
-
-    const selectedRisk =
-        document.getElementById("selectedRiskV21");
-
-    const demoButton =
-        document.getElementById("demonstrateSearchV21");
-
-    const workflowProgress =
-        document.getElementById("workflowProgressV21");
-
-    const workflowText =
-        document.getElementById("workflowTextV21");
-
-    const workflowIcon =
-        document.getElementById("workflowIconV21");
-
-    const parentSlide = calculator.closest(".slide");
-
-    let selectedTarget = "10";
-    let activeStage = 0;
-    let isPlaying = false;
-    let demonstrationTimer = null;
-
-    /*
-       These durations control the presentation animation only.
-       They do not represent actual model search performance.
-    */
-
-    const stageDelays = [
-        1800,
-        3500,
-        2800
-    ];
-
-    function getWorkflowStages() {
-
-        return [
-
-            {
-                icon: "◎",
-
-                message:
-                    `Select a hypothetical ${selectedTarget}% ` +
-                    `target. The search direction depends on ` +
-                    `the original model prediction.`
-            },
-
-            {
-                icon: "⇄",
-
-                message:
-                    `Explore combinations of systolic BP, ` +
-                    `cholesterol, BMI and smoking to approach ` +
-                    `${selectedTarget}%. Age and sex remain fixed.`
-            },
-
-            {
-                icon: "≋",
-
-                message:
-                    `Compare candidate ML predictions with ` +
-                    `${selectedTarget}%. Identify the closest ` +
-                    `scenario and show the difference from the original.`
-            },
-
-            {
-                icon: "✓",
-
-                message:
-                    `The live app allows the user to apply the ` +
-                    `closest hypothetical scenario to the form ` +
-                    `and explore the updated model prediction.`
-            }
-
-        ];
-    }
-
-    /* ---------- Update target selection ---------- */
-
-    function updateTargetButtons() {
-
-        targetButtons.forEach(button => {
-
-            const selected =
-                button.dataset.target === selectedTarget;
-
-            button.classList.toggle("selected", selected);
-
-            button.setAttribute(
-                "aria-pressed",
-                String(selected)
-            );
-        });
-
-        selectedRisk.textContent = `${selectedTarget}%`;
-    }
-
-    /* ---------- Update workflow visualisation ---------- */
-
-    function displayStage(stage) {
-
-        activeStage = Math.max(
-            0,
-            Math.min(workflowButtons.length - 1, stage)
-        );
-
-        const stages = getWorkflowStages();
-        const current = stages[activeStage];
-
-        workflowButtons.forEach((button, index) => {
-
-            const isCurrent = index === activeStage;
-            const isCompleted = index < activeStage;
-
-            button.classList.toggle("current", isCurrent);
-
-            button.classList.toggle("completed", isCompleted);
-
-            button.setAttribute(
-                "aria-pressed",
-                String(isCurrent)
-            );
-
-            if (isCurrent) {
-                button.setAttribute("aria-current", "step");
-            } else {
-                button.removeAttribute("aria-current");
-            }
-
-            const number =
-                button.querySelector(".workflow-number");
-
-            number.textContent = isCompleted
-                ? "✓"
-                : String(index + 1).padStart(2, "0");
-        });
-
-        workflowProgress.style.width =
-            `${((activeStage + 1) / workflowButtons.length) * 100}%`;
-
-        workflowText.textContent = current.message;
-
-        workflowIcon.textContent = current.icon;
-
-        /*
-           Animate only the adjustable inputs during the
-           scenario search stage.
-        */
-
-        calculator.classList.toggle(
-            "searching",
-            activeStage === 1
-        );
-
-        calculator.dataset.stage = String(activeStage);
-    }
-
-    /* ---------- Stop automatic demonstration ---------- */
-
-    function stopDemonstration() {
-
-        if (demonstrationTimer !== null) {
-
-            window.clearTimeout(demonstrationTimer);
-
-            demonstrationTimer = null;
-        }
-
-        isPlaying = false;
-
-        demoButton.textContent =
-            activeStage === workflowButtons.length - 1
-                ? "↻ Replay demonstration"
-                : "▶ Demonstrate search";
-
-        demoButton.setAttribute("aria-pressed", "false");
-    }
-
-    /* ---------- Play automatic workflow ---------- */
-
-    function playDemonstration() {
-
-        stopDemonstration();
-
-        isPlaying = true;
-
-        demoButton.textContent = "Ⅱ Pause demonstration";
-
-        demoButton.setAttribute("aria-pressed", "true");
-
-        displayStage(0);
-
-        function advanceStage() {
-
-            if (!isPlaying) {
-                return;
-            }
-
-            if (!parentSlide.classList.contains("active")) {
-
-                stopDemonstration();
-
-                return;
-            }
-
-            if (activeStage < workflowButtons.length - 1) {
-
-                displayStage(activeStage + 1);
-            }
-
-            if (activeStage === workflowButtons.length - 1) {
-
-                stopDemonstration();
-
-                return;
-            }
-
-            demonstrationTimer = window.setTimeout(
-                advanceStage,
-                stageDelays[activeStage]
-            );
-        }
-
-        demonstrationTimer = window.setTimeout(
-            advanceStage,
-            stageDelays[0]
-        );
-    }
-
-    /* ---------- Target selection events ---------- */
-
-    targetButtons.forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            stopDemonstration();
-
-            selectedTarget = button.dataset.target;
-
-            updateTargetButtons();
-
-            displayStage(0);
-
-            demoButton.textContent = "▶ Demonstrate search";
-        });
-    });
-
-    /* ---------- Manual workflow explanation ---------- */
-
-    workflowButtons.forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            stopDemonstration();
-
-            const selectedStage = Number(
-                button.dataset.stage
-            );
-
-            displayStage(selectedStage);
-
-            demoButton.textContent =
-                selectedStage === workflowButtons.length - 1
-                    ? "↻ Replay demonstration"
-                    : "▶ Demonstrate search";
-        });
-    });
-
-    /* ---------- Demonstration button ---------- */
-
-    demoButton.addEventListener("click", () => {
-
-        if (isPlaying) {
-
-            stopDemonstration();
-
-            calculator.classList.remove("searching");
-
-            demoButton.textContent =
-                "▶ Restart demonstration";
-
-            return;
-        }
-
-        playDemonstration();
-    });
-
-    /* ---------- Stop animation when leaving Slide 15 ---------- */
-
-    const slideObserver = new MutationObserver(() => {
-
-        if (!parentSlide.classList.contains("active")) {
-
-            stopDemonstration();
-
-            displayStage(0);
-
-            demoButton.textContent = "▶ Demonstrate search";
-        }
-    });
-
-    slideObserver.observe(parentSlide, {
-        attributes: true,
-        attributeFilter: ["class"]
-    });
-
-    /* ---------- Stop automatic playback before PDF export ---------- */
-
-    window.addEventListener("beforeprint", () => {
-
-        stopDemonstration();
-
-        displayStage(0);
-
-        demoButton.textContent = "▶ Demonstrate search";
-    });
-
-    /* ---------- Initial state ---------- */
-
-    updateTargetButtons();
-
-    displayStage(0);
-
-    demoButton.setAttribute("aria-pressed", "false");
-
-})();
 
 /* ============================================================
    PRESENTATION NAVIGATION
@@ -4477,7 +2525,7 @@ function goTo(index) {
         updateNotes();
     }
 
-    if (currentSlide === 6) {
+    if (slideElements[currentSlide].querySelector("#metricChart")) {
         renderMetricChart(currentMetric);
     }
 }
@@ -4529,13 +2577,13 @@ async function toggleFullscreen() {
             if (document.documentElement.requestFullscreen) {
                 await document.documentElement.requestFullscreen();
             } else {
-                alert("Use your browser's full-screen shortcut.");
+                /* browser has no full-screen API */
             }
         } else {
             await document.exitFullscreen();
         }
     } catch {
-        alert("Full screen unavailable. Try pressing F11.");
+        /* full screen refused */
     }
 }
 

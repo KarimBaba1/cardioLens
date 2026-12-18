@@ -1,0 +1,5 @@
+measurement_set,measurements,roc_auc
+Age and sex,2,0.6784423235085975
+Framingham inputs,7,0.7040720693150737
+"Framingham inputs + cholesterol, cigarettes per day, glucose",10,0.6968230591205555
+All 15 measurements,15,0.69737773272383
