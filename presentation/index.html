@@ -605,6 +605,10 @@ tr.highlight {
     height: 20cqw;
 }
 
+.threshold-chart { height: 23cqw; }
+.compact-table td { padding: .62cqw .85cqw; }
+.split-detail { font-size: 1.02cqw; line-height: 1.35; font-weight: 400; color: var(--muted); }
+
 .progress-row {
     display: grid;
     grid-template-columns: 16cqw 1fr 5.5cqw;
@@ -1022,7 +1026,7 @@ tr.highlight {
         ← Previous
     </button>
 
-    <span id="pageNumber" aria-live="polite">01 / 18</span>
+    <span id="pageNumber" aria-live="polite">01 / 20</span>
 
     <div id="progress" aria-label="Slide navigation"></div>
 
@@ -1157,7 +1161,12 @@ const learningData = [
     [296, .667],
     [741, .689],
     [1483, .695],
+    [2224, .696],
     [2966, .697]
+];
+
+const thresholdData = [
+    [.5, .183], [.4, .309], [.3, .357], [.2, .432], [.1, .361]
 ];
 
 const featureData = [
@@ -1207,7 +1216,7 @@ const refs = {
     ada: "https://arxiv.org/html/2505.24655v1",
     weng: "https://doi.org/10.1371/journal.pone.0174944",
     hk: "https://www.hkmj.org/system/files/hkmj1804sp4p8.pdf",
-    crisps: "https://pubmed.ncbi.nlm.nih.gov/26350809/",
+    crisps: "https://www.healthbureau.gov.hk/phcc/rfs/src/pdfviewer/web/pdf/hypertensioncareforadults/en/10_en_professionals_HT_Module9.pdf",
     jiao: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4188120/",
     framingham: "https://doi.org/10.1161/CIRCULATIONAHA.107.699579",
     dca: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10243069/"
@@ -1286,7 +1295,7 @@ We tested four AI methods against the formula on the same patients: two machine 
 
 We then built CardioLens on the evidence. It shows the risk, the factors behind it, what-if scenarios and a plain-language summary.
 
-Our main finding: on the public Framingham dataset, no method beat the formula. We will show you why, and what AI needs to do better.`
+Our main finding is that Logistic Regression had the highest observed AUC, but its advantage over the formula was small. We will explain how we evaluated the models, what we learned, and why CardioLens uses Logistic Regression for prediction.`
 },
 
 /* ----------------------- 02 · QUESTION ----------------------- */
@@ -1313,7 +1322,7 @@ Our main finding: on the public Framingham dataset, no method beat the formula. 
             </div>
         </div>
 
-        <div class="callout">Same patients, same outcome, same test for all 5 methods.</div>
+        <div class="callout">Compare all five methods on the same patients and observed CHD outcome.</div>
     `,
 
     source: "",
@@ -1346,15 +1355,15 @@ Every method is scored on the same test patients, so the comparison is fair.`
 
             <div class="card">
                 <div class="big teal">Men</div>
-                <h3 class="gap">Hong Kong adults, 25 to 74</h3>
-                <p class="muted">Framingham needed local recalibration for men.</p>
+                <h3 class="gap">Hong Kong Chinese population</h3>
+                <p class="muted">Local guidance cites overestimation and a need for recalibration in men.</p>
             </div>
         </div>
 
         <div class="callout">Before adding complex AI, check whether the existing formula fits the population.</div>
     `,
 
-    source: `Sources: ${ref(refs.hk, "Hong Kong Medical Journal, 2018")} · ${ref(refs.crisps, "CRISPS validation")}`,
+    source: `Sources: ${ref(refs.hk, "Hong Kong Medical Journal, 2018")}, ${ref(refs.crisps, "HK Reference Framework for Hypertension Care")}`,
 
     notes: `Why does this matter for Hong Kong?
 
@@ -1362,7 +1371,7 @@ The Framingham formula comes from an American population. A formula that works i
 
 A study in the Hong Kong Medical Journal followed 66,820 older Chinese adults. Framingham overestimated their risk, even after recalibration.
 
-A second Hong Kong study, the CRISPS cohort, found that Framingham needed local recalibration for men.
+The Hong Kong Reference Framework for Hypertension Care also cites a local validation suggesting that Framingham needs recalibration in men due to overestimation.
 
 So the real problem is not only "which algorithm is best", but "does the tool fit the local population". Our project tests recalibration later, on our own data.`
 },
@@ -1385,24 +1394,24 @@ So the real problem is not only "which algorithm is best", but "does the tool fi
 
         <div class="card">
             <div class="flow">
-                <div class="flow-item">Train<br><strong>70%</strong></div>
+                <div class="flow-item">Train<br><strong>70% (2,966)</strong><br><span class="split-detail">Fit model and preprocessing</span></div>
                 <span class="flow-arrow">→</span>
-                <div class="flow-item">Validate<br><strong>15%</strong></div>
+                <div class="flow-item">Validate<br><strong>15% (636)</strong><br><span class="split-detail">Choose thresholds and settings</span></div>
                 <span class="flow-arrow">→</span>
-                <div class="flow-item">Test<br><strong>15%</strong></div>
+                <div class="flow-item">Test<br><strong>15% (636)</strong><br><span class="split-detail">Evaluate unseen patients</span></div>
             </div>
         </div>
 
-        <p class="muted center">Training-only imputation · thresholds set on validation data · no test labels in LLM prompts</p>
+        <p class="muted center">Fit imputation on training data only. Select thresholds on validation data.</p>
     `,
 
-    source: "",
+    source: "Source: data/processed/; src/preprocessing.py",
 
-    notes: `The dataset has 4,238 patients with 15 measurements, such as age, sex, smoking, blood pressure, cholesterol, BMI and glucose. The outcome is whether the patient had a coronary heart disease event within 10 years.
+    notes: `The dataset has 4,238 patients with 15 measurements, such as age, sex, smoking, blood pressure, cholesterol, BMI and glucose. The target, TenYearCHD, is 1 if a coronary heart disease event occurred within ten years and 0 otherwise.
 
 Only about 15 percent had an event, so accuracy alone would be misleading.
 
-We split the data 70, 15, 15 with stratification. Missing values were filled using training data only. Thresholds were chosen on the validation set. The test set was kept separate, and test labels never went into the LLM prompts or fine-tuning data.`
+We split the data 70, 15, 15 with stratification, preserving the proportion of positive cases. We train the models and fit preprocessing on 2,966 patients, choose thresholds on 636 validation patients, then evaluate on 636 test patients. We impute numeric missing values with training medians and binary missing values with the training mode. For Logistic Regression we standardize numeric features using training statistics. Test labels never enter model training or LLM prompts. The later additional analyses revisit the test set and should be treated as exploratory.`
 },
 
 /* ----------------------- 05 · METHODS ----------------------- */
@@ -1412,19 +1421,19 @@ We split the data 70, 15, 15 with stratification. Missing values were filled usi
     section: "Method",
 
     html: `
-        ${heading("Five methods, from a formula to a 7-billion-parameter LLM")}
+        ${heading("Five methods compared", "From a clinical formula to a fine-tuned language model")}
 
         <div class="card table-card">
             <table>
                 <thead>
-                    <tr><th>Method</th><th>Type</th><th>Ran on</th></tr>
+                    <tr><th>Method</th><th>How it works</th><th>Ran on</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td><strong>Framingham Risk Score</strong></td><td>Clinical formula (2008)</td><td>Laptop · no training</td></tr>
-                    <tr class="highlight"><td>Logistic Regression</td><td>Machine learning · used in the app</td><td>Laptop · about 1 s</td></tr>
-                    <tr><td>Random Forest</td><td>Machine learning</td><td>Laptop</td></tr>
-                    <tr><td>Qwen2.5-7B, zero-shot</td><td>LLM, not trained on our data</td><td>Colab T4 GPU</td></tr>
-                    <tr><td>Qwen2.5-7B, fine-tuned</td><td>LLM, QLoRA training</td><td>Colab T4 GPU · about 100 min</td></tr>
+                    <tr><td><strong>Framingham Risk Score</strong></td><td>Fixed clinical equation (2008)</td><td>Laptop, no training</td></tr>
+                    <tr class="highlight"><td>Logistic Regression</td><td>Weighted features converted to a probability</td><td>Laptop, about 1 s</td></tr>
+                    <tr><td>Random Forest</td><td>Ensemble of decision trees</td><td>Laptop</td></tr>
+                    <tr><td>Qwen2.5-7B, zero-shot</td><td>Predict from patient text without task training</td><td>Colab T4 GPU</td></tr>
+                    <tr><td>Qwen2.5-7B, fine-tuned</td><td>Adapt the LLM using QLoRA</td><td>Colab T4 GPU, about 100 min</td></tr>
                 </tbody>
             </table>
         </div>
@@ -1436,23 +1445,61 @@ We split the data 70, 15, 15 with stratification. Missing values were filled usi
 
 The baseline is the 2008 Framingham formula. It needs no training.
 
-Logistic Regression is the simplest machine learning model. It trains in about one second on a laptop, and it is the model our app uses.
+Logistic Regression learns a weight for each feature and converts their weighted sum to a probability using the sigmoid function. Scott implemented and evaluated this baseline. It is also the model our app uses.
 
-Random Forest combines many decision trees.
+Random Forest combines many decision trees to capture non-linear relationships. Hui tuned its hyperparameters using GridSearchCV and ROC-AUC.
 
 The language model is Qwen 2.5 with 7 billion parameters, in 4-bit form. Zero-shot means we only asked it, with no training on our data. The fine-tuned version was trained with QLoRA on Google Colab, which took about 100 minutes on a GPU.
 
 Note one limit: this Framingham version predicts general cardiovascular disease, which is broader than our CHD outcome.`
 },
 
-/* ----------------------- 06 · RESULTS ----------------------- */
+/* ----------------------- 06 · THRESHOLD OPTIMIZATION ----------------------- */
+
+{
+    title: "Threshold optimization",
+    section: "Model development",
+
+    html: `
+        ${heading("A lower threshold detects more CHD cases", "Logistic Regression validation set: 636 patients, 97 CHD events")}
+
+        <div class="split">
+            <div class="card" id="thresholdChart"></div>
+            <div class="card featured">
+                <h3>Threshold: 0.50 to 0.20</h3>
+                <table class="compact-table">
+                    <thead><tr><th>Metric</th><th class="numeric">0.50</th><th class="numeric">0.20</th></tr></thead>
+                    <tbody>
+                        <tr><td>Recall</td><td class="numeric">10.3%</td><td class="numeric"><strong>57.7%</strong></td></tr>
+                        <tr><td>Precision</td><td class="numeric">83.3%</td><td class="numeric">34.6%</td></tr>
+                        <tr><td>F1</td><td class="numeric">0.183</td><td class="numeric"><strong>0.432</strong></td></tr>
+                    </tbody>
+                </table>
+                <p class="muted gap">More cases found, but more false positives.</p>
+            </div>
+        </div>
+        <div class="callout">Select 0.20 by validation F1, then keep it fixed for the test set.</div>
+    `,
+
+    source: "Source: Scott Wong, src/logistic_regression.py (PR #1), reproduced validation results",
+
+    notes: `Only about 15 percent of the dataset is positive. At the default threshold of 0.50, validation accuracy was 86.0 percent, but the model found only 10 of the 97 cases. Accuracy alone hides that problem.
+
+I tested different classification thresholds on the validation data. A threshold of 0.20 gave the best validation F1 over the grid from 0.05 to 0.90 in steps of 0.05. Recall increased to 56 out of 97 cases, while precision dropped. The chart shows five illustrative thresholds, not the entire grid.
+
+Changing the threshold changes the predicted class, not the underlying probability or ROC-AUC. We also tested class weighting. Balanced Logistic Regression had validation AUC of about 0.762, almost identical to the unweighted model, so the normal model was retained.
+
+On the held-out 636-patient test set at 0.20, recall was 36.1 percent, precision 24.3 percent, F1 0.290 and AUC 0.697. The validation improvement does not guarantee the same performance on unseen data. The threshold is an experimental decision rule, not a clinically validated cutoff.`
+},
+
+/* ----------------------- 07 · RESULTS ----------------------- */
 
 {
     title: "Results",
     section: "Results",
 
     html: `
-        ${heading("No method beat the formula",
+        ${heading("Logistic Regression has the highest observed AUC",
             "294 shared test patients · 46 CHD events · AUC: 0.5 = coin toss, 1.0 = perfect")}
 
         <div class="split">
@@ -1485,7 +1532,7 @@ Logistic Regression scored 0.690. The Framingham formula scored 0.684. The fine-
 
 [Click Precision, Recall, F1.] No single method wins every metric. Framingham has the best recall and F1.
 
-So: the untrained LLM fails, fine-tuning brings it up to the level of simple ML, but nothing beats the formula.`
+LR has the highest observed AUC, while Framingham has the best recall and F1 at the respective validation-selected thresholds. The AUC differences are small and we have not established that LR is superior. Fine-tuning improved the LLM's AUC compared with zero-shot, but did not clearly outperform simple ML.`
 },
 
 /* ----------------------- 07 · UNCERTAINTY ----------------------- */
@@ -1495,7 +1542,7 @@ So: the untrained LLM fails, fine-tuning brings it up to the level of simple ML,
     section: "Additional analysis",
 
     html: `
-        ${heading("The difference is within chance", "Full test set · 636 patients · 97 CHD events")}
+        ${heading("No clear AUC advantage over Framingham", "Exploratory analysis: full test set, 636 patients, 97 CHD events")}
 
         <div class="split">
             <div class="card" id="intervalChart"></div>
@@ -1503,7 +1550,7 @@ So: the untrained LLM fails, fine-tuning brings it up to the level of simple ML,
             <div class="card featured">
                 <div class="label">ML minus Framingham</div>
                 <div class="big teal">+0.002</div>
-                <p class="gap">95% range: <strong>−0.024 to +0.030</strong></p>
+                <p class="gap">95% bootstrap CI: <strong>−0.024 to +0.030</strong></p>
                 <p class="muted gap">The range includes zero.</p>
             </div>
         </div>
@@ -1515,7 +1562,7 @@ So: the untrained LLM fails, fine-tuning brings it up to the level of simple ML,
 
 Logistic Regression is 0.002 above Framingham. The 95 percent range of that difference goes from minus 0.024 to plus 0.030. It includes zero.
 
-So with this data we cannot tell the two apart. The honest conclusion is: no detectable improvement.`
+The interval includes zero. We cannot establish a statistically clear difference between LR and Framingham in this analysis. That does not prove equivalence. This is an exploratory re-analysis of the existing test set. The Framingham inputs are imputed using training medians to score all 636 patients, unlike the original complete-case baseline. This experiment refits LR with C=0.5 rather than the original LR's default C=1.0. It does not include the LLMs.`
 },
 
 /* ----------------------- 08 · LEARNING CURVE ----------------------- */
@@ -1525,25 +1572,25 @@ So with this data we cannot tell the two apart. The honest conclusion is: no det
     section: "Additional analysis",
 
     html: `
-        ${heading("More patients do not help", "Logistic Regression trained on more and more patients")}
+        ${heading("AUC gains level off in our training data", "Exploratory learning curve for Logistic Regression")}
 
         <div class="split">
             <div class="card" id="learningChart"></div>
 
             <div class="card featured">
                 <div class="big teal">≈1,500</div>
-                <p class="gap">After about 1,500 patients, the curve is flat at the level of the formula.</p>
+                <p class="gap">AUC rises only from 0.695 to 0.697 beyond about 1,500 training patients.</p>
             </div>
         </div>
     `,
 
-    source: "Source: src/additional_analysis.py · mean of 20 random subsets per point",
+    source: "Source: results/additional/learning_curve.csv; 20 random subsets per partial fraction, one full training set",
 
     notes: `Maybe our dataset is just too small? We trained Logistic Regression on growing parts of the training data.
 
-With about 300 patients, AUC was 0.667. With about 750, 0.689. With about 1,500, 0.695. With all 2,966, 0.697.
+With about 300 patients, mean AUC was 0.667. With about 750, 0.689. With about 1,500, 0.695. With 2,224, 0.696. With all 2,966, 0.697.
 
-After about 1,500 patients the curve is flat, at the same level as the formula. More patients of the same kind do not help.`
+Gains were small over the range we tested. More data beyond this range could still help, particularly if it contains new information. The partial fractions average 20 random subsets, while the full training set is fitted once. These models are scored repeatedly on the same test set, so the curve is exploratory.`
 },
 
 /* ----------------------- 09 · AGE AND SEX ----------------------- */
@@ -1553,7 +1600,7 @@ After about 1,500 patients the curve is flat, at the same level as the formula. 
     section: "Additional analysis",
 
     html: `
-        ${heading("Age and sex give almost all of the result", "Logistic Regression with more and more measurements")}
+        ${heading("Age and sex capture much of the ranking signal", "Exploratory comparison of Logistic Regression feature sets")}
 
         <div class="split">
             <div class="card" id="featureChart"></div>
@@ -1561,7 +1608,7 @@ After about 1,500 patients the curve is flat, at the same level as the formula. 
             <div class="card dark">
                 <div class="big teal">0.678</div>
                 <h3 class="gap">Age and sex alone</h3>
-                <p class="muted gap">The formula was built on this same study, so it already uses the useful information.</p>
+                <p class="muted gap">Seven Framingham inputs gave the highest observed AUC (0.704).</p>
             </div>
         </div>
     `,
@@ -1572,11 +1619,11 @@ After about 1,500 patients the curve is flat, at the same level as the formula. 
 
 Age and sex alone gave 0.678. The 7 Framingham inputs gave 0.704. Adding cholesterol, cigarettes per day and glucose, or all 15 measurements, gave 0.697.
 
-So the extra measurements in this dataset add nothing. Age and sex do most of the work.
+Adding the remaining measurements did not improve observed AUC in this exploratory comparison. This does not show that those features are irrelevant.
 
 There is also a home advantage: the formula was built on the Framingham Heart Study, the same study our dataset comes from.
 
-This explains why every method ends up near 0.70: the limit is the data, not the method.`
+These results suggest limited additional predictive information in the tested feature sets. The comparison is exploratory and the best feature set needs independent validation. The feature-set experiment uses median imputation and scaling for all selected inputs, slightly different from the original LR pipeline.`
 },
 
 /* ----------------------- 10 · RECALIBRATION ----------------------- */
@@ -1586,23 +1633,23 @@ This explains why every method ends up near 0.70: the limit is the data, not the
     section: "Additional analysis",
 
     html: `
-        ${heading("A simple adjustment works as well as AI", "636 test patients · observed CHD rate 15.3%")}
+        ${heading("Recalibration improves average risk agreement", "Exploratory analysis: 636 test patients, observed CHD event rate 15.3%")}
 
         <div class="card table-card">
             <table>
                 <thead>
-                    <tr><th>Method</th><th class="numeric">AUC</th><th class="numeric">Average predicted risk</th></tr>
+                    <tr><th>Method</th><th class="numeric">AUC</th><th class="numeric">Average predicted risk</th><th class="numeric">Brier score</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>Framingham, original</td><td class="numeric">0.695</td><td class="numeric">12.3%</td></tr>
-                    <tr class="highlight"><td>Framingham, recalibrated</td><td class="numeric">0.695</td><td class="numeric">14.9%</td></tr>
-                    <tr><td>Logistic Regression</td><td class="numeric">0.697</td><td class="numeric">14.8%</td></tr>
-                    <tr><td>Hybrid: Framingham + ML</td><td class="numeric">0.697</td><td class="numeric">14.8%</td></tr>
+                    <tr><td>Framingham, original</td><td class="numeric">0.695</td><td class="numeric">12.3%</td><td class="numeric">0.124</td></tr>
+                    <tr class="highlight"><td>Framingham, recalibrated</td><td class="numeric">0.695</td><td class="numeric">14.9%</td><td class="numeric">0.122</td></tr>
+                    <tr><td>Logistic Regression</td><td class="numeric">0.697</td><td class="numeric">14.8%</td><td class="numeric">0.123</td></tr>
+                    <tr><td>Hybrid: Framingham + ML</td><td class="numeric">0.697</td><td class="numeric">14.8%</td><td class="numeric">0.123</td></tr>
                 </tbody>
             </table>
         </div>
 
-        <div class="callout">Recalibration fixes the average risk. Adding ML gives nothing more.</div>
+        <div class="callout">The hybrid shows no observed AUC gain. Average agreement is not full calibration.</div>
     `,
 
     source: "Source: src/additional_analysis.py · all models fitted on training data only",
@@ -1613,7 +1660,7 @@ First, the hybrid: the Framingham score plus machine learning on all 15 measurem
 
 Second, recalibration: a simple adjustment of the formula to our data, fitted on the training set. The original formula predicted 12.3 percent average risk, but the real rate was 15.3 percent. After recalibration it predicts 14.9 percent. The ranking, and so the AUC, stays the same.
 
-This is the same step a Hong Kong hospital would need to adapt the formula to local patients. A simple adjustment does as well as adding AI.`
+The Brier score is the mean squared error of the probability estimates, so lower is better. Recalibration slightly improves it here, but agreement in the mean and a Brier score do not establish calibration across risk groups. The original FRS targets broader CVD rather than CHD. Recalibration fits the CHD labels in our training set; local clinical use would require a separate validation study. These results are exploratory.`
 },
 
 /* ----------------------- 11 · GROUPS ----------------------- */
@@ -1623,23 +1670,23 @@ This is the same step a Hong Kong hospital would need to adapt the formula to lo
     section: "Responsible AI",
 
     html: `
-        ${heading("Every method misses more sick women", "Share of CHD cases found (recall), full test set")}
+        ${heading("Recall varies across patient groups", "CHD cases detected at each method's selected threshold")}
 
         <div class="card table-card">
             <table>
                 <thead>
-                    <tr><th>Group</th><th class="numeric">Patients / events</th><th class="numeric">Logistic Regression</th><th class="numeric">Framingham</th></tr>
+                    <tr><th>Group</th><th class="numeric">LR patients / events</th><th class="numeric">LR recall</th><th class="numeric">FRS patients / events</th><th class="numeric">FRS recall</th></tr>
                 </thead>
                 <tbody>
-                    <tr><td>Women</td><td class="numeric">371 / 42</td><td class="numeric"><strong>0.21</strong></td><td class="numeric">0.32</td></tr>
-                    <tr><td>Men</td><td class="numeric">265 / 55</td><td class="numeric"><strong>0.47</strong></td><td class="numeric">0.76</td></tr>
-                    <tr><td>Age 55+</td><td class="numeric">200 / 49</td><td class="numeric">0.55</td><td class="numeric">0.71</td></tr>
-                    <tr><td>Age under 45</td><td class="numeric">213 / 15</td><td class="numeric">0.07</td><td class="numeric">0.20</td></tr>
+                    <tr><td>Women</td><td class="numeric">371 / 42</td><td class="numeric"><strong>0.21</strong></td><td class="numeric">363 / 41</td><td class="numeric">0.32</td></tr>
+                    <tr><td>Men</td><td class="numeric">265 / 55</td><td class="numeric"><strong>0.47</strong></td><td class="numeric">265 / 55</td><td class="numeric">0.76</td></tr>
+                    <tr><td>Age 55+</td><td class="numeric">200 / 49</td><td class="numeric">0.55</td><td class="numeric">197 / 48</td><td class="numeric">0.71</td></tr>
+                    <tr><td>Age under 45</td><td class="numeric">213 / 15</td><td class="numeric">0.07</td><td class="numeric">211 / 15</td><td class="numeric">0.20</td></tr>
                 </tbody>
             </table>
         </div>
 
-        <p class="muted center">Under 45: only 15 events, too few to trust.</p>
+        <p class="muted center">FRS excludes 8 test patients with missing inputs. Under 45: only 15 events, so estimates are uncertain.</p>
     `,
 
     source: "Source: results/comparison/by_group.csv",
@@ -1648,7 +1695,7 @@ This is the same step a Hong Kong hospital would need to adapt the formula to lo
 
 Logistic Regression finds 21 percent of the sick women, but 47 percent of the sick men. The Framingham formula shows the same pattern: 32 percent against 76 percent.
 
-The under-45 group has only 15 events, so its numbers are not reliable.
+The LR and FRS columns have separate denominators because the original FRS analysis excludes eight patients with missing inputs. Their recall values are not paired comparisons on identical groups. The under-45 group has only 15 events, so its estimates are uncertain.
 
 This does not prove the system is unfair, but it shows where it is weaker and where more checks are needed before any real use.`
 },
@@ -1660,7 +1707,7 @@ This does not prove the system is unfair, but it shows where it is weaker and wh
     section: "Related work",
 
     html: `
-        ${heading("Large studies found the same pattern")}
+        ${heading("Published studies put our results in context")}
 
         <div class="grid3">
             <div class="card">
@@ -1668,22 +1715,22 @@ This does not prove the system is unfair, but it shows where it is weaker and wh
                 <h3 class="gap">GPT-4 · 47,468 UK patients</h3>
                 <p class="gap">GPT-4 <strong>0.725</strong></p>
                 <p>Framingham <strong>0.728</strong></p>
-                <p class="muted gap">LLM equals the formula.</p>
+                <p class="muted gap">Similar observed AUCs.</p>
             </div>
 
             <div class="card">
                 <span class="tag blue">AdaCVD · 2025 preprint</span>
                 <h3 class="gap">Fine-tuned LLM · UK Biobank</h3>
-                <p class="gap">Beat the clinical scores, but only <strong>matched</strong> standard ML.</p>
-                <p class="muted gap">Trained LLM equals ML.</p>
+                <p class="gap">AdaCVD and boosted trees both scored <strong>0.738</strong> with base features.</p>
+                <p class="muted gap">Richer inputs improved AdaCVD to 0.774.</p>
             </div>
 
             <div class="card featured">
                 <span class="tag">Weng et al. · 2017</span>
                 <h3 class="gap">ML · 378,000 UK patients</h3>
                 <p class="gap">Neural network <strong>0.764</strong></p>
-                <p>Clinical formula <strong>0.728</strong></p>
-                <p class="muted gap">ML wins with very large, rich data.</p>
+                <p>ACC/AHA baseline <strong>0.728</strong></p>
+                <p class="muted gap">ML improved on this clinical baseline.</p>
             </div>
         </div>
     `,
@@ -1692,11 +1739,11 @@ This does not prove the system is unfair, but it shows where it is weaker and wh
 
     notes: `How do our results compare with large studies?
 
-Han and colleagues tested GPT-4 on 47,468 UK Biobank participants. GPT-4 scored 0.725, Framingham 0.728. The same result as ours: the LLM equals the formula, it does not beat it.
+Han and colleagues tested GPT-4 on 47,468 UK Biobank participants. GPT-4 scored 0.725, Framingham 0.728. The observed AUCs were similar.
 
-AdaCVD, a 2025 preprint, fine-tuned an LLM on UK Biobank. It beat the clinical scores, but only matched standard machine learning. Again the same as ours: a trained LLM reaches the level of ML, not above it.
+In the 2025 AdaCVD preprint, the fine-tuned model and gradient-boosted trees both achieved 0.738 on base risk factors. AdaCVD reached 0.774 with broader patient information.
 
-Weng and colleagues used about 378,000 UK patients. Their best machine learning model scored 0.764 against 0.728 for the clinical formula. So ML can win, but with very large and rich data.
+Weng and colleagues used about 378,000 UK patients. Their neural network scored 0.764 against 0.728 for the ACC/AHA baseline, which is different from the Framingham baseline used by CardioLens.
 
 The cohorts differ, so we compare the patterns, not the exact numbers.`
 },
@@ -1708,37 +1755,37 @@ The cohorts differ, so we compare the patterns, not the exact numbers.`
     section: "Interpretation",
 
     html: `
-        ${heading("What AI needs to beat the formula", "Better data matters more than a bigger model.")}
+        ${heading("What could improve the next study", "Test these directions on independent, representative data")}
 
         <div class="grid3">
             <div class="card">
                 <h2>Scale</h2>
-                <p class="muted gap">Hundreds of thousands of patients, not 4,000.</p>
+                <p class="muted gap">Larger cohorts with more observed CHD events.</p>
             </div>
             <div class="card featured">
                 <h2>Richer information</h2>
-                <p class="muted gap">30+ factors: other diseases, medications, family history.</p>
+                <p class="muted gap">Additional factors, such as medical history and medications.</p>
             </div>
             <div class="card">
                 <h2>Time</h2>
-                <p class="muted gap">Many visits over years, not 1.</p>
+                <p class="muted gap">Repeated visits to capture changes in risk factors.</p>
             </div>
         </div>
 
-        <div class="callout">Such data is usually private: hospital records or UK Biobank, with an approved application.</div>
+        <div class="callout">Priorities: independent validation, richer data and assessment of local populations.</div>
     `,
 
     source: `Source: ${ref(refs.weng, "Weng et al., 2017")}`,
 
-    notes: `What do the large studies have that we did not?
+    notes: `What could we investigate in a follow-up study?
 
-First, scale: hundreds of thousands of patients, so rare patterns can be found.
+First, larger cohorts with more observed CHD events, to investigate whether additional patterns can be learned reliably.
 
-Second, richer information: 30 or more factors, such as kidney disease, atrial fibrillation, medications and family history. Our dataset has only the basic factors the formula already uses.
+Second, richer information, such as kidney disease, atrial fibrillation, medications and family history. Our dataset is limited to a relatively small set of basic risk factors.
 
 Third, time: many visits per patient, so the model can see changes.
 
-This kind of data is usually private. That is why we could not test this ourselves, and it is the natural next step.`
+We did not test these proposed improvements. Large and rich data can help, but our study does not establish a necessary dataset size or guarantee that another method will outperform a clinical score.`
 },
 
 /* ----------------------- 14 · TARGET CALCULATOR ----------------------- */
@@ -1748,7 +1795,7 @@ This kind of data is usually private. That is why we could not test this ourselv
     section: "The app",
 
     html: `
-        ${heading("What must change to reach a target risk?", "New app feature by WONG Yau Wai")}
+        ${heading("Which inputs approach a target estimate?", "Target Risk Calculator by WONG Yau Wai")}
 
         <div class="grid2">
             <div class="card">
@@ -1778,7 +1825,7 @@ This kind of data is usually private. That is why we could not test this ourselv
             </div>
         </div>
 
-        <div class="callout">The sliders ask "what if?". The calculator asks "what must change?"</div>
+        <div class="callout">Hypothetical model scenarios only. Changes do not establish treatment effects.</div>
     `,
 
     source: "Source: CardioLens app · pull request #9",
@@ -1842,13 +1889,15 @@ If the app does not start, do not invent results. Go back to the previous slide 
     section: "Critical evaluation",
 
     html: `
-        ${heading("Limitations")}
+        ${heading("Limitations and risks", "Findings apply to this academic prototype and dataset")}
 
         <div class="grid2">
-            <div class="card"><h3>Old US data</h3><p class="muted gap">1950s–60s cohort. Not Hong Kong patients today.</p></div>
-            <div class="card"><h3>Small test set</h3><p class="muted gap">46 to 97 events. Small differences are noise.</p></div>
-            <div class="card"><h3>Different outcomes</h3><p class="muted gap">The formula predicts all heart disease, our label is CHD only.</p></div>
-            <div class="card"><h3>Not causal</h3><p class="muted gap">What-if results show how the model reacts, not treatment effects.</p></div>
+            <div class="card"><h3>Population mismatch</h3><p class="muted gap">Historical US cohort. No external Hong Kong validation.</p></div>
+            <div class="card"><h3>Class imbalance and uncertainty</h3><p class="muted gap">About 15% positives. Only 46 shared test events.</p></div>
+            <div class="card"><h3>Different outcomes</h3><p class="muted gap">FRS predicts broader CVD. Our dataset labels CHD.</p></div>
+            <div class="card"><h3>Generalization risk</h3><p class="muted gap">LR AUC: 0.762 validation, 0.697 full test. Additional analyses reuse the test set.</p></div>
+            <div class="card"><h3>Scenario interpretation</h3><p class="muted gap">Model associations do not establish treatment effects.</p></div>
+            <div class="card"><h3>Clinical readiness</h3><p class="muted gap">No clinical thresholds or LLM summary quality validated.</p></div>
         </div>
 
         <div class="callout warning">Academic prototype. Not for clinical use.</div>
@@ -1860,13 +1909,15 @@ If the app does not start, do not invent results. Go back to the previous slide 
 
 The data is from an American study of the 1950s and 60s. It does not represent Hong Kong patients today.
 
-The test set is small, 46 to 97 events, so small differences are noise.
+Only about 15 percent of patients had an event. The shared test set has 46 events, and the full test set has 97, so small performance differences are uncertain. The validation-to-test drop in LR AUC may indicate overfitting or sampling variability. A new dataset is needed to confirm the exploratory findings because we evaluated several feature sets on the same test patients.
 
 The Framingham version we used predicts general cardiovascular disease, while our label is coronary heart disease only.
 
 The language model was tested on a 300-patient subset and in 4-bit form.
 
 What-if results show how the model reacts, not the effect of real treatment.
+
+We did not validate the LLM-generated summaries for clinical quality. A threshold selected by F1 is an experimental decision rule and not a treatment threshold.
 
 CardioLens is an academic prototype and is not for clinical use.`
 },
@@ -1878,23 +1929,23 @@ CardioLens is an academic prototype and is not for clinical use.`
     section: "Conclusion",
 
     html: `
-        ${heading("The right tool for each task")}
+        ${heading("What we learned from CardioLens")}
 
         <div class="grid3">
             <div class="card">
                 <div class="number">1</div>
-                <h3>No method beat the formula</h3>
-                <p class="muted gap">On the public Framingham dataset.</p>
+                <h3>Comparable AUCs</h3>
+                <p class="muted gap">LR ranked highest. No clear AUC advantage over Framingham was established.</p>
             </div>
             <div class="card">
                 <div class="number">2</div>
-                <h3>The data is the limit</h3>
-                <p class="muted gap">AI needs larger, richer data to win.</p>
+                <h3>Limited evidence</h3>
+                <p class="muted gap">Exploratory gains were small. Independent validation is needed.</p>
             </div>
             <div class="card featured">
                 <div class="number">3</div>
-                <h3>Simple ML predicts</h3>
-                <p class="muted gap">The LLM only writes the summary text.</p>
+                <h3>Practical prototype</h3>
+                <p class="muted gap">LR predicts risk. The LLM writes plain-language summaries.</p>
             </div>
         </div>
     `,
@@ -1903,13 +1954,48 @@ CardioLens is an academic prototype and is not for clinical use.`
 
     notes: `Back to our question: is AI better than the doctors' formula?
 
-On the public Framingham dataset, no. No method beat the formula. The untrained LLM was clearly weaker, and fine-tuning only brought it to the level of simple machine learning.
+On our public Framingham dataset, Logistic Regression achieved the highest observed AUC, but our exploratory comparison did not establish a clear improvement over the formula. Framingham achieved the highest F1 and recall on the shared test set. Fine-tuning improved the LLM compared with zero-shot.
 
-Why? The data is the limit. More patients and more measurements from this dataset did not help, and a simple recalibration did as well as adding AI. Large published studies agree: AI wins only with much larger and richer data.
+The learning curve shows diminishing gains within the sample sizes tested. Our feature and hybrid experiments did not show a consistent AUC improvement, and recalibration improved average risk agreement. We should confirm these patterns on independent, more representative data.
 
 So CardioLens uses the right tool for each task. Simple machine learning makes the prediction. The app explains the factors and lets the user explore scenarios. The language model only writes the summary text.
 
-Thank you.`
+We selected LR for its observed ranking performance, speed and interpretability. Its imperfect recall, subgroup differences and limited validation prevent clinical use.`
+},
+
+/* ----------------------- TEAM CONTRIBUTIONS ----------------------- */
+
+{
+    title: "Team contributions",
+    section: "Project delivery",
+
+    html: `
+        ${heading("Team contributions", "Four members, one integrated research prototype")}
+        <div class="grid2">
+            <div class="card">
+                <h3>WONG Chun Yan (Scott)</h3>
+                <p class="muted">Logistic Regression, validation threshold tuning, class weighting experiments and final test evaluation.</p>
+                <p class="small gap">PR #1: baseline model and results.</p>
+            </div>
+            <div class="card">
+                <h3>ZHANG Yaohui (Hui)</h3>
+                <p class="muted">Random Forest, grid search, validation and test evaluation.</p>
+                <p class="small gap">PR #2: Random Forest model and results.</p>
+            </div>
+            <div class="card">
+                <h3>BABA Karim</h3>
+                <p class="muted">Shared preprocessing, Framingham benchmark, LLM experiments and integration. Additional exploratory analyses.</p>
+                <p class="small gap">PR #12: learning curve, feature sets, hybrid and recalibration.</p>
+            </div>
+            <div class="card">
+                <h3>WONG Yau Wai (Jason)</h3>
+                <p class="muted">UI enhancements, bidirectional target calculator, risk comparison and scenario interaction.</p>
+                <p class="small gap">PR #9: calculator and frontend changes.</p>
+            </div>
+        </div>
+    `,
+    source: "Source: CardioLens repository, PRs #1, #2, #9 and #12; contribution summary",
+    notes: `These are the main technical contributions. The members worked together to integrate the model outputs into one prototype. Scott implemented the original LR baseline and threshold experiments; Karim's separate additional analysis refits LR for further research. Hui implemented and tuned the Random Forest. Jason implemented the target calculator.`
 },
 
 /* ----------------------- 18 · QUESTIONS ----------------------- */
@@ -1934,13 +2020,16 @@ Thank you.`
     notes: `Possible questions:
 
 Why Logistic Regression in the app?
-It is as good as the other methods, fast, and easy to explain factor by factor.
+It has the highest observed AUC on the shared test set, is fast, and its coefficients make factor-level interpretation possible. No clear superiority was established.
 
 Why not use the LLM to predict?
-Untrained, it was clearly weaker. Fine-tuned, it only equalled simple ML, at a much higher cost.
+Zero-shot Qwen had the lowest observed AUC. Fine-tuning improved it, but its observed AUC was still close to the simpler models and training required a GPU.
 
 Why do AUC values differ between slides?
-The main comparison uses the 294 patients all methods share. The additional analysis uses the full test set of 636.
+The main comparison uses the 294 patients all methods share. The additional analysis uses the full test set of 636, imputes missing Framingham inputs, and refits LR with C=0.5 for the hybrid experiment.
+
+Did you use the test set for model selection?
+Original thresholds were chosen on validation data. The additional feature and learning-curve experiments revisit the test set, so their results are exploratory and should be confirmed independently.
 
 Is the target calculator medical advice?
 No. It shows how the model reacts to changes, not the effect of treatment.
@@ -2251,7 +2340,7 @@ function renderLearningChart() {
 
     learningData.forEach(([n, auc], index) => {
 
-        const offset = index === 2 ? 29 : -17;
+        const offset = index === 2 || index === 4 ? 29 : -17;
 
         svg += `
             <circle cx="${x(n)}" cy="${y(auc)}"
@@ -2316,6 +2405,28 @@ renderMetricChart();
 renderIntervalChart();
 renderLearningChart();
 renderFeatureChart();
+
+function renderThresholdChart() {
+    const x = i => 105 + i * 132;
+    const y = f => 285 - f / .5 * 220;
+    let svg = `<svg class="chart threshold-chart" viewBox="0 0 735 355" role="img" aria-label="Validation F1 at five classification thresholds">
+        <text x="20" y="24" class="strong">Validation F1-score</text>`;
+    [0, .1, .2, .3, .4, .5].forEach(v => {
+        svg += `<line x1="80" y1="${y(v)}" x2="685" y2="${y(v)}" stroke="#dbe6eb"/>
+            <text x="65" y="${y(v)+6}" text-anchor="end">${v.toFixed(1)}</text>`;
+    });
+    svg += `<polyline points="${thresholdData.map(([,f],i)=>`${x(i)},${y(f)}`).join(" ")}" fill="none" stroke="#0f766e" stroke-width="4" stroke-linejoin="round"/>`;
+    thresholdData.forEach(([t,f],i) => {
+        const selected = t === .2;
+        svg += `<circle cx="${x(i)}" cy="${y(f)}" r="${selected?10:7}" fill="${selected?'#0f766e':'#648597'}" stroke="white" stroke-width="2"/>
+            <text x="${x(i)}" y="${y(f)-17}" class="strong" text-anchor="middle">${f.toFixed(3)}</text>
+            <text x="${x(i)}" y="315" class="${selected?'strong':''}" text-anchor="middle">${t.toFixed(2)}</text>`;
+    });
+    svg += `<text x="375" y="345" class="strong" text-anchor="middle">Classification threshold</text></svg>`;
+    document.getElementById("thresholdChart").innerHTML = svg;
+}
+
+renderThresholdChart();
 
 /* ============================================================
    INTERACTIVE CHART AND CALCULATOR CONTROLS
