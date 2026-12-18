@@ -1011,6 +1011,8 @@ tr.highlight {
     }
 }
 
+.presenter { color: #0f766e; font-weight: 700; }
+.cover .presenter { color: #5eead4; }
 </style>
 </head>
 
@@ -1258,6 +1260,18 @@ function pad(value) {
    SLIDE CONTENT
    ============================================================ */
 
+/* Who presents each slide (slide number: name). Change freely. */
+const presenters = {
+    1: "Karim", 2: "Karim", 3: "Karim", 4: "Karim", 5: "Karim",
+    6: "Scott", 7: "Scott",
+    8: "Hui",
+    9: "Karim", 10: "Karim", 11: "Karim", 12: "Karim", 13: "Karim",
+    14: "Karim", 15: "Karim", 16: "Karim", 17: "Karim", 18: "Karim",
+    19: "Jason", 20: "Jason",
+    21: "Karim", 22: "Karim",
+    23: "All", 24: "All"
+};
+
 const slides = [
 
 /* ----------------------- 01 · TITLE ----------------------- */
@@ -1287,15 +1301,21 @@ const slides = [
 
     source: "Academic prototype · Not for clinical use",
 
-    notes: `Good afternoon. Our project is CardioLens, a 10-year coronary heart disease risk screening assistant.
+    notes: `Good afternoon. We are Karim, Scott, Hui and Jason, and our project is CardioLens.
 
-Doctors already use a fixed formula, the Framingham Risk Score. AI and large language models are now promoted as better tools. We asked a simple question: are they really better?
+Heart disease is one of the top causes of death in Hong Kong. Doctors already estimate a patient's 10-year risk with a fixed formula, the Framingham Risk Score, published in 2008. Today, AI and large language models are promoted as better tools. We asked one simple question: are they really better than the doctors' formula?
 
-We tested four AI methods against the formula on the same patients: two machine learning models, and a large language model, untrained and trained.
+To answer it, we gave every method the same patients and the same rules. Each of us owned one part.
 
-We then built CardioLens on the evidence. It shows the risk, the factors behind it, what-if scenarios and a plain-language summary.
+Scott built the Logistic Regression model and tuned its decision threshold.
 
-Our main finding is that Logistic Regression had the highest observed AUC, but its advantage over the formula was small. We will explain how we evaluated the models, what we learned, and why CardioLens uses Logistic Regression for prediction.`
+Hui built the Random Forest and tuned its settings with cross-validation.
+
+I prepared the shared data split, coded the Framingham formula as our benchmark, ran the large language model experiments on Google Colab, and wrote the evaluation that compares all methods on the same patients.
+
+Jason built the user interface and the target risk calculator in our app.
+
+Our honest answer: on this public data, no method clearly beat the formula. In the next 20 minutes we show how we tested this, why the data is the limit, and how we used the results to build CardioLens.`
 },
 
 /* ----------------------- 02 · QUESTION ----------------------- */
@@ -1600,6 +1620,104 @@ To choose the number of trees, I used 5-fold cross-validation on the training se
 After fixing the number of trees at 182, I used 10-fold GridSearchCV on the training data, again with ROC-AUC, to tune max_depth, max_features and min_samples_split. The selected settings I obtained were depth 8, square root of the number of features, and a minimum of two samples required to split a node. These are the best settings within the tested search, not necessarily the global optimum.
 
 Finally, I chose a threshold of 0.25 based on the best validation F1 on the tested grid, without using test labels to select it. On the 294 shared test patients, precision was 0.245, recall was 0.261, F1 was 0.253 and ROC-AUC was 0.676. The shared test set allows us to compare the models on the same patients. The next slide shows how Random Forest compares with the other methods.`
+},
+
+/* ----------------------- FRAMINGHAM BENCHMARK ----------------------- */
+
+{
+    title: "Framingham benchmark",
+    section: "Model development",
+
+    html: `
+        ${heading("Framingham benchmark", "Karim Baba: shared data split, clinical baseline and common evaluation")}
+
+        <div class="grid2">
+            <div class="card">
+                <h3>Published formula, coded in Python</h3>
+                <p>D’Agostino 2008, office-based version: no blood test needed.</p>
+                <p class="muted small gap">Inputs: sex, age, BMI, systolic BP, BP treatment, smoking, diabetes.</p>
+                <p class="muted small">Separate coefficients for men and women. Checked against 2 independent sources.</p>
+            </div>
+            <div class="card featured">
+                <h3>Same rules as every model</h3>
+                <table class="compact-table">
+                    <tbody>
+                        <tr><td>Training</td><td class="numeric">None</td></tr>
+                        <tr><td>Threshold (best validation F1)</td><td class="numeric"><strong>0.12</strong></td></tr>
+                        <tr><td>Test patients scored</td><td class="numeric">628 of 636</td></tr>
+                        <tr><td>Test ROC-AUC</td><td class="numeric"><strong>0.690</strong></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="callout">One shared split and one evaluation script: all 5 methods are scored on the same 294 patients.</div>
+    `,
+
+    source: `Source: Karim Baba (PR #4); src/prepare_data.py; src/framingham_score.py; src/evaluate.py · ${ref(refs.framingham, "D’Agostino et al., 2008")}`,
+
+    notes: `My first job was the shared data preparation. I cleaned the Kaggle data and made one fixed, stratified 70, 15, 15 split with seed 42. Every team member used the same files, so every model is tested on the same patients.
+
+Then I built the benchmark: the Framingham Risk Score. I used the 2008 office-based version from D'Agostino and colleagues. It uses BMI instead of cholesterol, so no blood test is needed. The inputs are sex, age, BMI, systolic blood pressure, blood-pressure treatment, smoking and diabetes. Men and women have separate coefficients. I checked the coefficients against 2 independent sources.
+
+The formula needs no training. I gave it the same rules as the other models: the threshold comes from the validation set only. The best validation F1 was at 0.12. I did not fill in missing inputs for the formula, so 8 test patients were left out. On the other 628 test patients, the ROC-AUC was 0.690.
+
+Last, I wrote one shared evaluation script. It scores all 5 methods on the same 294 patients. These are the 300-patient LLM test subset, without the 6 patients who have missing Framingham inputs. It also reports the results by sex and age group.`
+},
+
+/* ----------------------- LLM EXPERIMENTS ----------------------- */
+
+{
+    title: "LLM experiments",
+    section: "Model development",
+
+    html: `
+        ${heading("Language model experiments", "Karim Baba: Qwen2.5-7B-Instruct, 4-bit, on a Google Colab T4 GPU")}
+
+        <div class="card">
+            <div class="flow">
+                <div class="flow-item">Patient row<br><strong>Text record</strong><br><span class="split-detail">15 values, no label</span></div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-item">Question<br><strong>CHD in 10 years?</strong><br><span class="split-detail">Answer Yes or No</span></div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-item">Risk score<br><strong>P(Yes)</strong><br><span class="split-detail">From next-token probabilities</span></div>
+            </div>
+        </div>
+
+        <div class="grid2">
+            <div class="card">
+                <h3>Fine-tuning with QLoRA</h3>
+                <p class="muted small">Same model, prompt and scoring as zero-shot.</p>
+                <p class="muted small gap">Train set only · LoRA r = 16, alpha = 32 · 3 epochs</p>
+                <p class="muted small">Positive cases weighted 5.6× · best epoch (2) chosen on validation</p>
+            </div>
+            <div class="card featured">
+                <table class="compact-table">
+                    <thead><tr><th>Version</th><th class="numeric">Validation AUC</th><th class="numeric">Test AUC</th></tr></thead>
+                    <tbody>
+                        <tr><td>Zero-shot</td><td class="numeric">0.707</td><td class="numeric">0.591</td></tr>
+                        <tr><td>Fine-tuned</td><td class="numeric">0.751</td><td class="numeric"><strong>0.680</strong></td></tr>
+                        <tr><td>Framingham</td><td class="numeric">—</td><td class="numeric">0.684</td></tr>
+                    </tbody>
+                </table>
+                <p class="muted small gap">Test: 294 shared patients (46 CHD events)</p>
+            </div>
+        </div>
+        <div class="callout">Fine-tuning added about 0.09 AUC, but the LLM only matched the formula.</div>
+    `,
+
+    source: "Source: Karim Baba (PR #4); src/llm_zero_shot.py; src/llm_finetune.py; results/llm_zero_shot/; results/llm_finetuned/; results/comparison/common.csv",
+
+    notes: `My second part was the language model experiments. I used Qwen 2.5 Instruct with 7 billion parameters. I loaded it in 4-bit so it fits on the free Google Colab T4 GPU.
+
+First, I turned each patient row into a short text record, for example: sex male, age 52, smoker yes, systolic BP 140. The record never contains the answer. Then I asked the model: will this patient have a coronary heart disease event within 10 years? Answer Yes or No.
+
+I did not take the written answer. I read the probability of the word Yes against the word No. This gives a real risk score from 0 to 1, so I can calculate ROC-AUC like for the other models.
+
+Zero-shot means no training: the model only uses what it already knows. It reached 0.707 on validation, but only 0.591 on the test patients.
+
+Then I fine-tuned the same model with QLoRA. QLoRA trains only small extra layers, so it fits on one GPU. I used the training set only, for 3 epochs, about 100 minutes. Only 15 percent of patients are positive, so I gave positive cases 5.6 times more weight. I kept the epoch with the best validation AUC, which was epoch 2. The threshold also came from validation.
+
+The fine-tuned model reached 0.680 on the test patients. That is about 0.09 better than zero-shot, but it only matches Framingham at 0.684. Both LLM versions also dropped from validation to test, so the validation numbers were too optimistic. My conclusion: a large language model does not add accuracy on this data. In the app, we use it only to write a plain-language summary.`
 },
 
 /* ----------------------- 07 · RESULTS ----------------------- */
@@ -2095,7 +2213,7 @@ We selected LR for its observed ranking performance, speed and interpretability.
             <div class="card">
                 <h3>BABA Karim</h3>
                 <p class="muted">Shared preprocessing, Framingham benchmark, LLM experiments and integration. Additional exploratory analyses.</p>
-                <p class="small gap">PR #12: learning curve, feature sets, hybrid and recalibration.</p>
+                <p class="small gap">PR #4: data split, Framingham, LLMs, evaluation. PR #12: additional analyses.</p>
             </div>
             <div class="card">
                 <h3>WONG Yau Wai (Jason)</h3>
@@ -2104,7 +2222,7 @@ We selected LR for its observed ranking performance, speed and interpretability.
             </div>
         </div>
     `,
-    source: "Source: CardioLens repository, PRs #1, #2, #9 and #12; contribution summary",
+    source: "Source: CardioLens repository, PRs #1, #2, #4, #9 and #12; contribution summary",
     notes: `These are the main technical contributions. The members worked together to integrate the model outputs into one prototype. Scott implemented the original LR baseline and threshold experiments; Karim's separate additional analysis refits LR for further research. Hui implemented and tuned the Random Forest. Jason implemented the target calculator.`
 },
 
@@ -2174,7 +2292,7 @@ deck.innerHTML = slides.map((slide, index) => `
             </div>
 
             <div class="section">
-                ${slide.section}
+                ${slide.section}${presenters[index + 1] ? ` · <span class="presenter">${presenters[index + 1]}</span>` : ""}
             </div>
 
             <div class="counter">
@@ -2803,6 +2921,9 @@ setInterval(updateTimer, 500);
    KEYBOARD SHORTCUTS
    ============================================================ */
 
+let jumpBuffer = "";
+let jumpTimer = null;
+
 document.addEventListener("keydown", event => {
 
     if (event.ctrlKey || event.metaKey || event.altKey) {
@@ -2814,6 +2935,23 @@ document.addEventListener("keydown", event => {
     }
 
     const key = event.key.toLowerCase();
+
+    /* Type a slide number, then press Enter, to jump to it. */
+    if (/^[0-9]$/.test(key)) {
+        jumpBuffer += key;
+        clearTimeout(jumpTimer);
+        jumpTimer = setTimeout(() => { jumpBuffer = ""; }, 2000);
+        return;
+    }
+    if (key === "enter" && jumpBuffer) {
+        event.preventDefault();
+        const target = parseInt(jumpBuffer, 10);
+        jumpBuffer = "";
+        if (target >= 1 && target <= slides.length) {
+            goTo(target - 1);
+        }
+        return;
+    }
 
     if (event.repeat && ["f","n","g","t","r"].includes(key)) {
         return;
