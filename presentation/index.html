@@ -1454,6 +1454,60 @@ The language model is Qwen 2.5 with 7 billion parameters, in 4-bit form. Zero-sh
 Note one limit: this Framingham version predicts general cardiovascular disease, which is broader than our CHD outcome.`
 },
 
+/* ----------------------- LOGISTIC REGRESSION DEVELOPMENT ----------------------- */
+
+{
+    title: "Logistic Regression development",
+    section: "Model development",
+
+    html: `
+        ${heading("Logistic Regression development", "Scott Wong: baseline model and class weighting experiments")}
+
+        <div class="card">
+            <div class="flow">
+                <div class="flow-item">Training data<br><strong>2,966 patients</strong></div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-item">Preprocessing<br><strong>Impute + scale</strong></div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-item">Logistic Regression<br><strong>Fit coefficients</strong></div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-item">Validation<br><strong>CHD probability</strong></div>
+            </div>
+        </div>
+
+        <div class="grid2">
+            <div class="card">
+                <h3>Baseline implementation</h3>
+                <p>Shared preprocessing inside an sklearn Pipeline, fitted on training data only.</p>
+                <p class="muted small gap">Numeric median imputation and StandardScaler; binary mode imputation.</p>
+                <p class="muted small">max_iter = 1000, random_state = 42</p>
+            </div>
+            <div class="card featured">
+                <h3>Class weighting experiment</h3>
+                <table class="compact-table">
+                    <thead><tr><th>Model</th><th class="numeric">Validation ROC-AUC</th></tr></thead>
+                    <tbody>
+                        <tr><td>Standard LR</td><td class="numeric"><strong>0.7621</strong></td></tr>
+                        <tr><td>Balanced LR</td><td class="numeric">0.7619</td></tr>
+                    </tbody>
+                </table>
+                <p class="muted small gap">Nearly identical ranking performance. Standard LR retained.</p>
+            </div>
+        </div>
+        <div class="callout">Scott next compared five manual thresholds on validation data to address low recall.</div>
+    `,
+
+    source: "Source: Scott Wong, PR #1; src/logistic_regression.py; src/preprocessing.py; reproduced validation results",
+
+    notes: `My first contribution was implementing the Logistic Regression baseline using the team's shared training, validation and test splits. Logistic Regression learns coefficients for the 15 input features and applies a sigmoid function to produce an estimated probability of a CHD event within ten years. It provides a simple and interpretable baseline for comparison with the other methods.
+
+I used an sklearn Pipeline combining the shared preprocessor with the classifier. Numeric missing values are imputed using training medians and then standardized. Binary missing values are imputed using the most frequent training value. The pipeline is fitted only on the training data, which avoids leakage from validation and test data. I used max_iter=1000 and random_state=42.
+
+I also trained a separate model with class_weight="balanced" to give more weight to the minority class. On the validation set, the standard model achieved ROC-AUC 0.7621 and the balanced model achieved 0.7619. This comparison shows nearly identical ranking performance, not that all metrics or calibration are identical. We retained the standard model for the original final evaluation.
+
+My original PR #1 compared five manually specified thresholds: 0.50, 0.40, 0.30, 0.20 and 0.10. The next slide explains that experiment and Karim's subsequent automation in PR #3.`
+},
+
 /* ----------------------- 06 · THRESHOLD OPTIMIZATION ----------------------- */
 
 {
@@ -1478,18 +1532,18 @@ Note one limit: this Framingham version predicts general cardiovascular disease,
                 <p class="muted gap">More cases found, but more false positives.</p>
             </div>
         </div>
-        <div class="callout">Select 0.20 by validation F1, then keep it fixed for the test set.</div>
+        <div class="callout">Scott: five manual thresholds (PR #1). Karim: automated validation search (PR #3). Both selected 0.20.</div>
     `,
 
-    source: "Source: Scott Wong, src/logistic_regression.py (PR #1), reproduced validation results",
+    source: "Source: Scott Wong (PR #1); Karim Baba (PR #3); src/logistic_regression.py; results/logistic_regression/",
 
     notes: `Only about 15 percent of the dataset is positive. At the default threshold of 0.50, validation accuracy was 86.0 percent, but the model found only 10 of the 97 cases. Accuracy alone hides that problem.
 
-I tested different classification thresholds on the validation data. A threshold of 0.20 gave the best validation F1 over the grid from 0.05 to 0.90 in steps of 0.05. Recall increased to 56 out of 97 cases, while precision dropped. The chart shows five illustrative thresholds, not the entire grid.
+I originally tested five manually specified thresholds on the validation data: 0.50, 0.40, 0.30, 0.20 and 0.10. Threshold 0.20 had the highest F1 among those five, so I fixed it for the test evaluation in PR #1. Karim later automated threshold selection in PR #3 (commit 6d6a7cd), searching 0.05 to 0.90 in steps of 0.05 and maximizing validation F1. The automated search also selected 0.20. Neither method used test labels to choose the threshold. Recall increased to 56 out of 97 validation cases, while precision dropped. The chart shows my five original thresholds.
 
 Changing the threshold changes the predicted class, not the underlying probability or ROC-AUC. We also tested class weighting. Balanced Logistic Regression had validation AUC of about 0.762, almost identical to the unweighted model, so the normal model was retained.
 
-On the held-out 636-patient test set at 0.20, recall was 36.1 percent, precision 24.3 percent, F1 0.290 and AUC 0.697. The validation improvement does not guarantee the same performance on unseen data. The threshold is an experimental decision rule, not a clinically validated cutoff.`
+On the held-out full test set of 636 patients at threshold 0.20, the confusion matrix is [[430, 109], [62, 35]] (rows actual negative/positive, columns predicted negative/positive): TN=430, FP=109, FN=62, TP=35. There were 97 actual CHD events and 539 non-events. The model identified 35 of 97 cases and missed 62. Accuracy was 73.1 percent, recall 36.1 percent, precision 24.3 percent, F1 0.290 and AUC 0.697. These counts come from results/logistic_regression/predictions.csv and agree with metrics.csv. This is the full test set, not the 294-patient shared model comparison subset. The validation improvement does not guarantee the same performance on unseen data. The threshold is an experimental decision rule, not a clinically validated cutoff.`
 },
 
 /* ----------------------- RANDOM FOREST OPTIMIZATION ----------------------- */
